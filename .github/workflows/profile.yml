@@ -1,0 +1,54 @@
+# Refreshes the data-driven parts of the profile README: public repository metadata, language
+# bytes, public events, the contribution calendar, then the charts and the "now" fragment.
+# Runs daily and on demand. Commits only when generated files changed. Proposed, not yet enabled:
+# the README itself is still assembled by hand from a concept until one is chosen.
+name: Refresh profile data
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pull public GitHub data (no secrets beyond the default token)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "users/${{ github.repository_owner }}/repos?per_page=100&type=owner" \
+            --jq '[.[] | select(.fork==false and .private==false)] | map({name, language, pushed_at, description, html_url, private})' > data/github/repos.json
+          node -e '
+            const fs=require("fs"),{execFileSync}=require("child_process");
+            const repos=JSON.parse(fs.readFileSync("data/github/repos.json","utf8"));const langs={};
+            for(const r of repos){const d=JSON.parse(execFileSync("gh",["api",`repos/${process.env.GITHUB_REPOSITORY_OWNER}/${r.name}/languages`]));for(const [k,v] of Object.entries(d))langs[k]=(langs[k]||0)+v;}
+            fs.writeFileSync("data/github/languages.json",JSON.stringify(langs));'
+          gh api "users/${{ github.repository_owner }}/events/public?per_page=100" \
+            --jq '[.[] | {type, repo: .repo.name, created_at}] | group_by(.repo) | map({repo: .[0].repo, n: length, last: (map(.created_at) | max)}) | sort_by(.last) | reverse' > data/github/events.json
+          gh api graphql -f query='{ user(login:"${{ github.repository_owner }}"){ contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } } } }' > data/github/contrib.json
+      - name: Regenerate charts and fragments
+        run: |
+          node scripts/gen/charts.mjs
+          node scripts/gen/header-living.mjs
+      - name: Splice the "now" fragment into the README (if the markers exist)
+        run: |
+          node -e '
+            const fs=require("fs");if(!fs.existsSync("README.md"))process.exit(0);
+            let md=fs.readFileSync("README.md","utf8");const now=fs.readFileSync("assets/now.md","utf8").trim();
+            md=md.replace(/<!-- now:start -->[\s\S]*?<!-- now:end -->/, `<!-- now:start -->\n${now}\n<!-- now:end -->`);
+            fs.writeFileSync("README.md",md);'
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data assets README.md concepts
+          git diff --cached --quiet || git commit -m "Refresh profile data"
+          git push

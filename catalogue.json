@@ -1,0 +1,1105 @@
+{
+  "generated": "2026-11-28",
+  "profile": {
+    "name": "Jack Sangster",
+    "tagline": "Applied AI, machine learning and scientific computing.",
+    "intro": "Biochemistry graduate from Imperial College London, now studying Computer Science & Business Technology at IE University in Madrid. I build decision systems for science, health and finance, mostly through hackathons, company challenges and research projects.",
+    "based": "Madrid, Spain",
+    "email": "jacksangster.033@gmail.com",
+    "github": "https://github.com/jacksangster03",
+    "linkedin": "https://www.linkedin.com/in/jacksangster/",
+    "cv": "https://jacksangster03.github.io/cv/Jack_Sangster_CV.pdf",
+    "site": "https://jacksangster03.github.io"
+  },
+  "education": [
+    {
+      "school": "IE University",
+      "faculty": "IE School of Science & Technology",
+      "degree": "Master in Computer Science & Business Technology",
+      "when": "2026 – 2027",
+      "where": "Madrid"
+    },
+    {
+      "school": "IE University",
+      "faculty": "IE Business School",
+      "degree": "Master in Management, Finance & Investments",
+      "when": "2025 – 2026",
+      "where": "Madrid"
+    },
+    {
+      "school": "Imperial College London",
+      "degree": "BSc Biochemistry",
+      "when": "2022 – 2025",
+      "where": "London"
+    }
+  ],
+  "competitions": [
+    {
+      "result": "1st",
+      "event": "IE × Amazon Shipping Industry Challenge 2026",
+      "detail": "240+ students · Argo",
+      "slug": "argo",
+      "team": "Team of 5"
+    },
+    {
+      "result": "1st",
+      "event": "IE AI Module Demo Day 2026",
+      "detail": "240+ students · RepMint",
+      "slug": "repmint",
+      "team": "Team build"
+    },
+    {
+      "result": "1st",
+      "event": "Citi Corporate Banking Game",
+      "detail": "IE Business School"
+    },
+    {
+      "result": "1st",
+      "event": "IE MiM Capstone Simulation",
+      "detail": "Cross-functional business simulation"
+    },
+    {
+      "result": "2nd",
+      "event": "AstraZeneca × IE Tech Impact Lab 2026",
+      "detail": "24 teams · SEIL",
+      "slug": "seil",
+      "team": "Team"
+    },
+    {
+      "result": "2nd",
+      "event": "IE Cursor AI Hackathon 2026",
+      "detail": "300+ competitors · Sentinel",
+      "slug": "sentinel",
+      "team": "Team"
+    },
+    {
+      "result": "Finalist",
+      "event": "IE Tech Venture Bootcamp 2026",
+      "detail": "Pathout",
+      "team": "Team"
+    },
+    {
+      "result": "Finalist",
+      "event": "GDG TechRoulette 2026",
+      "detail": "Top 9 of 32 teams · Arcadia",
+      "team": "Team"
+    },
+    {
+      "result": "Finalist",
+      "event": "Accenture GenAI Mavericks 2025",
+      "detail": "MatchKey",
+      "team": "Team"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Machine learning",
+      "items": [
+        "PyTorch",
+        "scikit-learn",
+        "DeepChem"
+      ],
+      "evidence": "AI Memory Lab, Argo, Tox21, SMILES ↔ IUPAC, EEG decoding"
+    },
+    {
+      "name": "Programming",
+      "items": [
+        "Python",
+        "TypeScript",
+        "SQL",
+        "R",
+        "Swift"
+      ],
+      "evidence": "Most projects; R from Imperial coursework"
+    },
+    {
+      "name": "Scientific computing",
+      "items": [
+        "RDKit",
+        "MNE",
+        "NumPy / pandas",
+        "PyMOL, cryo-EM and NMR tools"
+      ],
+      "evidence": "EEG decoding, CASMI, SMILES ↔ IUPAC, Imperial final-year project"
+    },
+    {
+      "name": "Software engineering",
+      "items": [
+        "Next.js / React",
+        "FastAPI",
+        "Supabase / Postgres",
+        "DuckDB",
+        "Docker",
+        "pytest"
+      ],
+      "evidence": "RepMint, Argo, Signal, Today, AgentPay"
+    },
+    {
+      "name": "AI engineering",
+      "items": [
+        "RAG and retrieval",
+        "LLM routing and guardrails",
+        "MediaPipe pose",
+        "Local inference (Ollama)"
+      ],
+      "evidence": "SEIL, Argo, RepMint, INSULAR"
+    },
+    {
+      "name": "Finance",
+      "items": [
+        "DCF / DDM",
+        "Comparable analysis",
+        "Portfolio optimisation",
+        "Monte Carlo"
+      ],
+      "evidence": "Queen's Tower, Stockhub, Briefly, FIFA model"
+    }
+  ],
+  "languages": [
+    "English (native)",
+    "Spanish (native)",
+    "German (intermediate)",
+    "French (beginner)",
+    "Russian (beginner)"
+  ],
+  "projects": [
+    {
+      "slug": "memory-lab",
+      "title": "AI Memory Lab",
+      "oneLiner": "Reproducible experiments on catastrophic forgetting, with an interactive results site.",
+      "tier": "showcase",
+      "rank": 1,
+      "categories": [
+        "Science & Research",
+        "AI & Software"
+      ],
+      "competition": false,
+      "team": "Solo",
+      "period": "Nov 2026",
+      "status": "Live",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "uv",
+        "TypeScript"
+      ],
+      "metrics": [
+        {
+          "value": "60",
+          "label": "stored, reproducible runs"
+        },
+        {
+          "value": "0.1 pp",
+          "label": "from reference results"
+        },
+        {
+          "value": "20",
+          "label": "seeds per method"
+        }
+      ],
+      "links": {
+        "live": "https://ai-memory-lab-iota.vercel.app",
+        "caseStudy": "https://jacksangster03.github.io/work/memory-lab/"
+      },
+      "shot": "memorylab"
+    },
+    {
+      "slug": "repmint",
+      "title": "RepMint",
+      "oneLiner": "AI camera coach that counts reps and scores form, entirely in the browser.",
+      "tier": "showcase",
+      "rank": 2,
+      "categories": [
+        "AI & Software",
+        "Science & Research"
+      ],
+      "competition": true,
+      "team": "Team build, extended solo",
+      "recognition": "1st place · IE AI Module Demo Day (240+ students)",
+      "period": "Jun – Sep 2026",
+      "status": "Live",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "MediaPipe",
+        "Supabase",
+        "OpenRouter",
+        "Deno",
+        "Telegram Bot API"
+      ],
+      "metrics": [
+        {
+          "value": "33",
+          "label": "pose landmarks, on-device"
+        },
+        {
+          "value": "58",
+          "label": "form-scored exercises"
+        },
+        {
+          "value": "115",
+          "label": "exercise library"
+        }
+      ],
+      "links": {
+        "live": "https://repmint.vercel.app",
+        "caseStudy": "https://jacksangster03.github.io/work/repmint/"
+      },
+      "shot": "repmint"
+    },
+    {
+      "slug": "seil",
+      "title": "SEIL",
+      "oneLiner": "Compliance-aware scientific exchange for AstraZeneca Spain oncology.",
+      "tier": "showcase",
+      "rank": 3,
+      "categories": [
+        "AI & Software",
+        "Science & Research"
+      ],
+      "competition": true,
+      "team": "Team",
+      "recognition": "2nd place · AstraZeneca × IE Tech Impact Lab (24 teams)",
+      "period": "May – Jun 2026",
+      "status": "Live",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Vite",
+        "Tailwind",
+        "Zustand",
+        "Recharts"
+      ],
+      "metrics": [
+        {
+          "value": "7",
+          "label": "compliance pathways"
+        },
+        {
+          "value": "9",
+          "label": "HCP personas"
+        },
+        {
+          "value": "EN / ES",
+          "label": "guided demo"
+        }
+      ],
+      "links": {
+        "live": "https://seil-prototype.vercel.app",
+        "caseStudy": "https://jacksangster03.github.io/work/seil/"
+      },
+      "shot": "seil-home"
+    },
+    {
+      "slug": "argo",
+      "title": "Argo",
+      "oneLiner": "AI deal desk that turns RFQs, CRM notes and emails into priced, decision-ready opportunities.",
+      "tier": "featured",
+      "rank": 4,
+      "categories": [
+        "AI & Software",
+        "Finance & Data"
+      ],
+      "competition": true,
+      "team": "Team of 5",
+      "recognition": "1st place · IE × Amazon Shipping Industry Challenge (240+ students)",
+      "period": "Jun – Jul 2026",
+      "status": "Built",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "pgvector",
+        "OpenRouter",
+        "scikit-learn"
+      ],
+      "metrics": [
+        {
+          "value": "360",
+          "label": "historical deals in the win model"
+        },
+        {
+          "value": "3",
+          "label": "priced scenarios per deal"
+        },
+        {
+          "value": "0.64",
+          "label": "cross-validated AUC"
+        }
+      ],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/work/argo/"
+      },
+      "shot": "argo-deal"
+    },
+    {
+      "slug": "tierra",
+      "title": "Tierra Atlas",
+      "oneLiner": "Zero-emission fleet planning for Madrid’s EMT bus network.",
+      "tier": "featured",
+      "rank": 5,
+      "categories": [
+        "Science & Research",
+        "Finance & Data"
+      ],
+      "competition": true,
+      "team": "Team",
+      "recognition": "Kearney × IE Sustainability Datathon",
+      "period": "Nov 2026",
+      "status": "In progress",
+      "stack": [
+        "Python",
+        "SciPy",
+        "pandas",
+        "MapLibre"
+      ],
+      "metrics": [
+        {
+          "value": "MILP",
+          "label": "capacitated depot allocation"
+        },
+        {
+          "value": "71",
+          "label": "brief rules checked"
+        },
+        {
+          "value": "5",
+          "label": "depots modelled"
+        }
+      ],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/work/tierra/"
+      },
+      "shot": "tierra-depots"
+    },
+    {
+      "slug": "sentinel",
+      "title": "Sentinel",
+      "oneLiner": "Crisis navigation platform fusing live conflict, flight and seismic data.",
+      "tier": "featured",
+      "rank": 6,
+      "categories": [
+        "AI & Software"
+      ],
+      "competition": true,
+      "team": "Team",
+      "recognition": "2nd place · IE Cursor AI Hackathon (300+ competitors)",
+      "period": "Mar 2026",
+      "status": "Live",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "PostGIS",
+        "globe.gl",
+        "Leaflet",
+        "Groq"
+      ],
+      "metrics": [
+        {
+          "value": "3",
+          "label": "live data layers"
+        },
+        {
+          "value": "24 h",
+          "label": "build time"
+        },
+        {
+          "value": "AI",
+          "label": "crisis assistant"
+        }
+      ],
+      "links": {
+        "live": "https://sentinel-omega-three.vercel.app/intel",
+        "code": "https://github.com/simplyYK/sentinel",
+        "caseStudy": "https://jacksangster03.github.io/work/sentinel/"
+      },
+      "shot": "sentinel-intel"
+    },
+    {
+      "slug": "signal",
+      "title": "Signal",
+      "oneLiner": "Clinical decision support that rereads every new result against the patient’s history.",
+      "tier": "featured",
+      "rank": 7,
+      "categories": [
+        "AI & Software",
+        "Science & Research"
+      ],
+      "competition": true,
+      "team": "Team",
+      "recognition": "Boehringer Ingelheim Hackathon · Challenge 1",
+      "period": "Nov 2026",
+      "status": "Prototype",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Vite",
+        "Zod",
+        "Python",
+        "Computer vision"
+      ],
+      "metrics": [
+        {
+          "value": "11",
+          "label": "sourced clinical rules"
+        },
+        {
+          "value": "500",
+          "label": "synthetic patients"
+        },
+        {
+          "value": "0.754",
+          "label": "vessel-segmentation Dice"
+        }
+      ],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/work/signal/"
+      },
+      "shot": "signal-patient"
+    },
+    {
+      "slug": "today",
+      "title": "Today",
+      "oneLiner": "Native macOS planner with an iPhone web app and its own sync service.",
+      "tier": "range",
+      "rank": 8,
+      "categories": [
+        "AI & Software"
+      ],
+      "competition": false,
+      "team": "Solo",
+      "period": "Oct – Nov 2026",
+      "status": "Built",
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "TypeScript",
+        "React",
+        "Cloudflare Workers",
+        "D1"
+      ],
+      "metrics": [
+        {
+          "value": "114",
+          "label": "backend integration tests"
+        },
+        {
+          "value": "81",
+          "label": "merge-engine tests"
+        },
+        {
+          "value": "2",
+          "label": "devices, offline-first"
+        }
+      ],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/work/today/"
+      },
+      "shot": "today-tasks"
+    },
+    {
+      "slug": "agentpay",
+      "title": "AgentPay",
+      "oneLiner": "Authorisation layer that lets AI agents propose payments but never execute them.",
+      "tier": "range",
+      "rank": 9,
+      "categories": [
+        "Finance & Data",
+        "AI & Software"
+      ],
+      "competition": false,
+      "team": "Solo",
+      "period": "Oct 2026",
+      "status": "Built",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "SQLite",
+        "pytest"
+      ],
+      "metrics": [
+        {
+          "value": "46",
+          "label": "tests passing"
+        },
+        {
+          "value": "3",
+          "label": "policy outcomes"
+        },
+        {
+          "value": "0",
+          "label": "paths from agent to executor"
+        }
+      ],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/work/agentpay/"
+      }
+    },
+    {
+      "slug": "insular",
+      "title": "INSULAR",
+      "oneLiner": "Local LLM workstation: one launcher for Ollama models, a coding agent and a tutor.",
+      "tier": "range",
+      "rank": 10,
+      "categories": [
+        "AI & Software"
+      ],
+      "competition": false,
+      "team": "Solo",
+      "period": "2026",
+      "status": "Built",
+      "stack": [
+        "Shell",
+        "Ollama",
+        "Qwen",
+        "OpenCode"
+      ],
+      "metrics": [
+        {
+          "value": "6",
+          "label": "modes"
+        },
+        {
+          "value": "32K–128K",
+          "label": "context windows"
+        },
+        {
+          "value": "Local",
+          "label": "inference on the Mac"
+        }
+      ],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/work/insular/"
+      }
+    },
+    {
+      "slug": "fincore",
+      "title": "FinCore",
+      "oneLiner": "Double-entry ledger with atomic, idempotent transfers and reconciliation.",
+      "tier": "archive",
+      "rank": 11,
+      "categories": [
+        "Finance & Data"
+      ],
+      "competition": false,
+      "team": "Solo",
+      "period": "Oct 2026",
+      "status": "Built",
+      "stack": [
+        "FastAPI",
+        "React",
+        "TypeScript",
+        "SQLite"
+      ],
+      "metrics": [
+        {
+          "value": "15",
+          "label": "backend tests"
+        }
+      ],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=fincore"
+      }
+    },
+    {
+      "slug": "rag-agent",
+      "title": "Regulatory RAG agent",
+      "oneLiner": "Page-cited RAG over drug-discovery and regulatory PDFs, with a guarded LLM router.",
+      "tier": "archive",
+      "rank": 12,
+      "categories": [
+        "AI & Software",
+        "Science & Research"
+      ],
+      "competition": false,
+      "team": "Solo",
+      "period": "Oct 2026",
+      "status": "Coursework",
+      "stack": [
+        "Python",
+        "Hugging Face",
+        "FAISS",
+        "Qwen3-4B"
+      ],
+      "metrics": [
+        {
+          "value": "90%",
+          "label": "answers correct, dev set"
+        }
+      ],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=rag-agent"
+      }
+    },
+    {
+      "slug": "pathout",
+      "title": "Pathout",
+      "oneLiner": "Command dashboard for building evacuation: incident replay, stair loads and plan changes.",
+      "tier": "archive",
+      "rank": 13,
+      "categories": [
+        "AI & Software"
+      ],
+      "competition": true,
+      "team": "Team",
+      "recognition": "Finalist · IE Tech Venture Bootcamp",
+      "period": "Oct 2026",
+      "status": "Prototype",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite"
+      ],
+      "metrics": [],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=pathout"
+      }
+    },
+    {
+      "slug": "evident",
+      "title": "Evident Signal Intelligence",
+      "oneLiner": "Growth-signal classification with a frozen protocol and LLM, rules and embedding baselines.",
+      "tier": "archive",
+      "rank": 14,
+      "categories": [
+        "AI & Software",
+        "Finance & Data"
+      ],
+      "competition": false,
+      "team": "Team",
+      "period": "Nov 2026",
+      "status": "Coursework",
+      "stack": [
+        "Python",
+        "Qwen",
+        "MPNet",
+        "scikit-learn"
+      ],
+      "metrics": [
+        {
+          "value": "352",
+          "label": "tests"
+        }
+      ],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=evident"
+      }
+    },
+    {
+      "slug": "xrpl-medisettle",
+      "title": "XRPL MediSettle",
+      "oneLiner": "Conditional escrow payments on the XRP Ledger testnet with a read-only dashboard.",
+      "tier": "archive",
+      "rank": 15,
+      "categories": [
+        "Finance & Data"
+      ],
+      "competition": false,
+      "team": "Solo",
+      "period": "Oct 2026",
+      "status": "Built",
+      "stack": [
+        "Python",
+        "XRPL"
+      ],
+      "metrics": [],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=xrpl-medisettle"
+      }
+    },
+    {
+      "slug": "briefly",
+      "title": "Briefly",
+      "oneLiner": "Portfolio-aware market briefs and event alerts via Telegram and email.",
+      "tier": "archive",
+      "rank": 16,
+      "categories": [
+        "Finance & Data",
+        "AI & Software"
+      ],
+      "competition": false,
+      "team": "Solo",
+      "period": "Apr 2026 –",
+      "status": "In progress",
+      "stack": [
+        "Python",
+        "Telegram",
+        "Finnhub"
+      ],
+      "metrics": [],
+      "links": {
+        "code": "https://github.com/jacksangster03/Briefly",
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=briefly"
+      }
+    },
+    {
+      "slug": "eeg",
+      "title": "EEG motor-imagery decoding",
+      "oneLiner": "CSP + LDA brain-computer-interface pipeline across all 109 PhysioNet subjects.",
+      "tier": "archive",
+      "rank": 17,
+      "categories": [
+        "Science & Research"
+      ],
+      "competition": false,
+      "team": "Solo",
+      "period": "Jul 2026",
+      "status": "Built",
+      "stack": [
+        "Python",
+        "MNE",
+        "scikit-learn"
+      ],
+      "metrics": [
+        {
+          "value": "0.62",
+          "label": "mean AUC"
+        }
+      ],
+      "links": {
+        "code": "https://github.com/jacksangster03/eeg-motor-imagery-decoding",
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=eeg"
+      }
+    },
+    {
+      "slug": "atmospheric",
+      "title": "Atmospheric Intelligence",
+      "oneLiner": "Multi-model forecast ingestion and station verification for Madrid.",
+      "tier": "archive",
+      "rank": 18,
+      "categories": [
+        "Science & Research"
+      ],
+      "competition": false,
+      "team": "Solo",
+      "period": "Aug 2026 –",
+      "status": "In progress",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "DuckDB"
+      ],
+      "metrics": [
+        {
+          "value": "259",
+          "label": "tests"
+        }
+      ],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=atmospheric"
+      }
+    },
+    {
+      "slug": "casmi",
+      "title": "CASMI 2026 structure identification",
+      "oneLiner": "Molecular structure identification from tandem mass spectra: data audit, leakage-safe folds and a reproduced FPNet baseline.",
+      "tier": "archive",
+      "rank": 19,
+      "categories": [
+        "Science & Research"
+      ],
+      "competition": false,
+      "team": "Solo",
+      "period": "Nov 2026 –",
+      "status": "In progress",
+      "stack": [
+        "Python",
+        "RDKit",
+        "PyTorch"
+      ],
+      "metrics": [
+        {
+          "value": "0.51",
+          "label": "reproduced NP-panel MRR"
+        }
+      ],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=casmi"
+      }
+    },
+    {
+      "slug": "tox21",
+      "title": "Tox21 toxicity prediction",
+      "oneLiner": "Multitask neural networks against a random forest across 12 toxicity assays.",
+      "tier": "archive",
+      "rank": 20,
+      "categories": [
+        "Science & Research"
+      ],
+      "competition": false,
+      "team": "Solo",
+      "period": "Apr 2026",
+      "status": "Built",
+      "stack": [
+        "Python",
+        "DeepChem",
+        "PyTorch"
+      ],
+      "metrics": [],
+      "links": {
+        "code": "https://github.com/jacksangster03/tox21-deepchem",
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=tox21"
+      }
+    },
+    {
+      "slug": "smiles-iupac",
+      "title": "SMILES ↔ IUPAC",
+      "oneLiner": "Transformer prototype with custom chemical tokenisers; GSoC 2026 proposal to DeepChem.",
+      "tier": "archive",
+      "rank": 21,
+      "categories": [
+        "Science & Research"
+      ],
+      "competition": false,
+      "team": "Solo",
+      "period": "Mar – Apr 2026",
+      "status": "Prototype",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "DeepChem"
+      ],
+      "metrics": [],
+      "links": {
+        "code": "https://github.com/jacksangster03/smiles-iupac",
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=smiles-iupac"
+      }
+    },
+    {
+      "slug": "ethereum-escrow",
+      "title": "Ethereum Escrow",
+      "oneLiner": "Solidity escrow with unit, fuzz and invariant tests in Foundry.",
+      "tier": "archive",
+      "rank": 22,
+      "categories": [
+        "Finance & Data"
+      ],
+      "competition": false,
+      "team": "Solo",
+      "period": "Oct 2026",
+      "status": "Built",
+      "stack": [
+        "Solidity",
+        "Foundry"
+      ],
+      "metrics": [],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=ethereum-escrow"
+      }
+    },
+    {
+      "slug": "matchkey",
+      "title": "MatchKey",
+      "oneLiner": "AI job matching with an HR copilot and a multi-agent MCP backend.",
+      "tier": "archive",
+      "rank": 23,
+      "categories": [
+        "AI & Software"
+      ],
+      "competition": true,
+      "team": "Team",
+      "recognition": "Finalist · Accenture GenAI Mavericks",
+      "period": "Nov 2025",
+      "status": "Prototype",
+      "stack": [
+        "FastAPI",
+        "PostgreSQL",
+        "MCP",
+        "Docker"
+      ],
+      "metrics": [],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=matchkey"
+      }
+    },
+    {
+      "slug": "arcadia",
+      "title": "Arcadia",
+      "oneLiner": "Puzzle-gated secret-society platform built for GDG Tech Roulette.",
+      "tier": "archive",
+      "rank": 24,
+      "categories": [
+        "AI & Software"
+      ],
+      "competition": true,
+      "team": "Team",
+      "recognition": "Finalist · GDG Tech Roulette (top 9 of 32)",
+      "period": "Apr 2026",
+      "status": "Live",
+      "stack": [
+        "Next.js",
+        "TypeScript"
+      ],
+      "metrics": [],
+      "links": {
+        "live": "https://arcadiatechroulette.vercel.app",
+        "code": "https://github.com/jacksangster03/ArcadiaTechRoulette",
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=arcadia"
+      }
+    },
+    {
+      "slug": "doeat",
+      "title": "DO EAT! rush-hour simulation",
+      "oneLiner": "Interactive replay of a café rush-hour simulation for an IE group project.",
+      "tier": "archive",
+      "rank": 25,
+      "categories": [
+        "Science & Research"
+      ],
+      "competition": false,
+      "team": "Team",
+      "period": "Nov 2026",
+      "status": "Live",
+      "stack": [
+        "TypeScript"
+      ],
+      "metrics": [],
+      "links": {
+        "live": "https://doeat-cafe-simulation.vercel.app",
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=doeat"
+      },
+      "shot": "doeat"
+    },
+    {
+      "slug": "geomadrid",
+      "title": "GeoMadrid",
+      "oneLiner": "Map quiz on official boundaries for all 179 municipalities of the Community of Madrid.",
+      "tier": "archive",
+      "rank": 26,
+      "categories": [
+        "AI & Software"
+      ],
+      "competition": false,
+      "team": "Solo",
+      "period": "2026",
+      "status": "Built",
+      "stack": [
+        "TypeScript",
+        "Next.js"
+      ],
+      "metrics": [],
+      "links": {
+        "code": "https://github.com/jacksangster03/geomadrid",
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=geomadrid"
+      }
+    }
+  ],
+  "activity": [
+    {
+      "slug": "kearney-datathon-2026",
+      "title": "Kearney × IE Sustainability Datathon",
+      "result": "In progress",
+      "date": "Nov 2026",
+      "sort": "2026-11",
+      "text": "Team Tierra: zero-emission transition model for EMT Madrid’s 2,210-bus fleet, built from public data only. Every line, every depot, year by year to 2035.",
+      "project": "tierra",
+      "kind": "competition"
+    },
+    {
+      "slug": "boehringer-hackathon-2026",
+      "title": "Boehringer Ingelheim Hackathon",
+      "result": "Challenge 1",
+      "date": "Nov 2026",
+      "sort": "2026-11",
+      "text": "Signal: clinical decision support that rereads each new lab result against the patient’s whole history, with sourced rules and one-click approval.",
+      "project": "signal",
+      "kind": "hackathon"
+    },
+    {
+      "slug": "tech-venture-bootcamp-2026",
+      "title": "IE Tech Venture Bootcamp",
+      "result": "Finalist",
+      "date": "Oct 2026",
+      "sort": "2026-10",
+      "text": "Pathout: intelligent evacuation routing for buildings. I built the command dashboard: incident replay, stair loads and plan changes.",
+      "project": "pathout",
+      "kind": "competition"
+    },
+    {
+      "slug": "demo-day-repmint-2026",
+      "title": "IE AI Module Demo Day",
+      "result": "1st place · 240+ students",
+      "date": "Jul 2026",
+      "sort": "2026-07",
+      "text": "RepMint: an AI camera coach that counts reps and scores form in the browser. Extended after Demo Day into a Telegram coach.",
+      "project": "repmint",
+      "kind": "competition"
+    },
+    {
+      "slug": "amazon-challenge-argo-2026",
+      "title": "IE × Amazon Shipping Industry Challenge",
+      "result": "1st place · 240+ students",
+      "date": "Jul 2026",
+      "sort": "2026-07",
+      "text": "Argo: an AI deal desk for Amazon Shipping’s enterprise team. Deterministic pricing with finance guardrails and a win-probability model on 360 past deals.",
+      "project": "argo",
+      "kind": "competition"
+    },
+    {
+      "slug": "astrazeneca-til-2026",
+      "title": "AstraZeneca × IE Tech Impact Lab",
+      "result": "Runner-up · 24 teams",
+      "date": "Jun 2026",
+      "sort": "2026-06",
+      "text": "SEIL: compliance-aware scientific exchange for AstraZeneca Spain’s oncology team. Presented to AstraZeneca Spain leadership.",
+      "project": "seil",
+      "kind": "competition"
+    },
+    {
+      "slug": "citi-banking-game-2026",
+      "title": "Citi Corporate Banking Game",
+      "result": "1st place",
+      "date": "2026",
+      "sort": "2026-05",
+      "text": "Corporate lending and client portfolio simulation at IE Business School.",
+      "kind": "competition"
+    },
+    {
+      "slug": "mim-capstone-2026",
+      "title": "IE MiM Capstone Simulation",
+      "result": "1st place",
+      "date": "2026",
+      "sort": "2026-05",
+      "text": "Cross-functional business management simulation closing the Master in Management.",
+      "kind": "competition"
+    },
+    {
+      "slug": "gdg-techroulette-2026",
+      "title": "Google Developer Group TechRoulette",
+      "result": "Finalist · top 9 of 32 teams",
+      "date": "Apr 2026",
+      "sort": "2026-04",
+      "text": "Arcadia: a puzzle-gated secret-society platform built in two weeks for the GDG hackathon at IE.",
+      "kind": "hackathon"
+    },
+    {
+      "slug": "pld-space-mxt-2026",
+      "title": "MXT programme: PLD Space visit",
+      "date": "2026",
+      "sort": "2026-04",
+      "text": "IE’s Management Xponential Technology programme on 10X thinking, including a visit to PLD Space, the Spanish reusable-launch-vehicle company.",
+      "kind": "programme"
+    },
+    {
+      "slug": "cursor-hackathon-sentinel-2026",
+      "title": "IE Cursor AI Hackathon",
+      "result": "2nd place · 300+ competitors",
+      "date": "Mar 2026",
+      "sort": "2026-03",
+      "text": "Sentinel: crisis navigation for civilians in conflict zones, built in 24 hours from live ACLED, OpenSky and USGS data.",
+      "project": "sentinel",
+      "kind": "hackathon"
+    },
+    {
+      "slug": "accenture-genai-mavericks-2025",
+      "title": "Accenture GenAI Mavericks",
+      "result": "Finalist",
+      "date": "Nov 2025",
+      "sort": "2025-11",
+      "text": "MatchKey: AI candidate matching with an HR copilot and a multi-agent backend.",
+      "kind": "hackathon"
+    }
+  ]
+}
