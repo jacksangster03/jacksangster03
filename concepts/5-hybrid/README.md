@@ -21,8 +21,8 @@
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://jacksangster03.github.io/work/memory-lab/"><img src="../../assets/cards/memory-lab.jpg" alt="AI Memory Lab: Reproducible experiments on catastrophic forgetting, with an interactive results site."></a>
-<p><b><a href="https://jacksangster03.github.io/work/memory-lab/">AI Memory Lab</a></b> · <sub>Live</sub><br>Reproducible experiments on catastrophic forgetting, with an interactive results site.<br><sub><a href="https://ai-memory-lab-iota.vercel.app">Live</a> · <a href="https://jacksangster03.github.io/work/memory-lab/">Case study</a></sub></p>
+<a href="https://jacksangster03.github.io/work/memory-lab/"><img src="../../assets/cards/memory-lab.jpg" alt="AI Memory Lab: Reproducible experiments on catastrophic forgetting, developed for [YOU] on AI + X (IE University × UC Berkeley)."></a>
+<p><b><a href="https://jacksangster03.github.io/work/memory-lab/">AI Memory Lab</a></b> · <sub>Live</sub><br>Reproducible experiments on catastrophic forgetting, developed for [YOU] on AI + X (IE University × UC Berkeley).<br><sub><a href="https://ai-memory-lab-iota.vercel.app">Live</a> · <a href="https://jacksangster03.github.io/work/memory-lab/">Case study</a></sub></p>
 </td>
 <td width="50%" valign="top">
 <a href="https://jacksangster03.github.io/work/argo/"><img src="../../assets/cards/argo.jpg" alt="Argo: AI deal desk that turns RFQs, CRM notes and emails into priced, decision-ready opportunities."></a>
@@ -51,7 +51,7 @@
 
 | Project | Question | Status | Links |
 |---|---|---|---|
-| **AI Memory Lab** | Reproducible experiments on catastrophic forgetting, with an interactive results site. | Live | [Live](https://ai-memory-lab-iota.vercel.app) · [Case study](https://jacksangster03.github.io/work/memory-lab/) |
+| **AI Memory Lab** | Reproducible experiments on catastrophic forgetting, developed for [YOU] on AI + X (IE University × UC Berkeley). | Live | [Live](https://ai-memory-lab-iota.vercel.app) · [Case study](https://jacksangster03.github.io/work/memory-lab/) |
 | **CASMI 2026 structure identification** | Molecular structure identification from tandem mass spectra: data audit, leakage-safe folds and a reproduced FPNet baseline. | In progress | [Case study](https://jacksangster03.github.io/projects/?project=casmi) |
 | **EEG motor-imagery decoding** | CSP + LDA brain-computer-interface pipeline across all 109 PhysioNet subjects. | Built | [Case study](https://jacksangster03.github.io/projects/?project=eeg) · [Code](https://github.com/jacksangster03/eeg-motor-imagery-decoding) |
 | **Tox21 toxicity prediction** | Multitask neural networks against a random forest across 12 toxicity assays. | Built | [Case study](https://jacksangster03.github.io/projects/?project=tox21) · [Code](https://github.com/jacksangster03/tox21-deepchem) |
@@ -119,7 +119,7 @@
 
 | Project | What it is | Status | Links |
 |---|---|---|---|
-| **AI Memory Lab** | Reproducible experiments on catastrophic forgetting, with an interactive results site. | Live | [Live](https://ai-memory-lab-iota.vercel.app) · [Case study](https://jacksangster03.github.io/work/memory-lab/) |
+| **AI Memory Lab** | Reproducible experiments on catastrophic forgetting, developed for [YOU] on AI + X (IE University × UC Berkeley). | Live | [Live](https://ai-memory-lab-iota.vercel.app) · [Case study](https://jacksangster03.github.io/work/memory-lab/) |
 | **RepMint** | AI camera coach that counts reps and scores form, entirely in the browser. | Live | [Live](https://repmint.vercel.app) · [Case study](https://jacksangster03.github.io/work/repmint/) |
 | **SEIL** | Compliance-aware scientific exchange for AstraZeneca Spain oncology. | Live | [Live](https://seil-prototype.vercel.app) · [Case study](https://jacksangster03.github.io/work/seil/) |
 | **Evident** | Growth-signal classification for a B2B sales pipeline, evaluated under a frozen protocol on real commercial data. | Built | [Case study](https://jacksangster03.github.io/work/evident/) |

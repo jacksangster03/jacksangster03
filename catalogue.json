@@ -166,7 +166,7 @@
     {
       "slug": "memory-lab",
       "title": "AI Memory Lab",
-      "oneLiner": "Reproducible experiments on catastrophic forgetting, with an interactive results site.",
+      "oneLiner": "Reproducible experiments on catastrophic forgetting, developed for [YOU] on AI + X (IE University × UC Berkeley).",
       "tier": "showcase",
       "rank": 1,
       "categories": [
@@ -396,16 +396,16 @@
       ],
       "metrics": [
         {
-          "value": "MILP",
-          "label": "capacitated depot allocation"
+          "value": "2,210",
+          "label": "buses on 232 lines, 2026–2035"
         },
         {
           "value": "71",
-          "label": "brief rules checked"
+          "label": "brief rules mapped to outputs"
         },
         {
-          "value": "5",
-          "label": "depots modelled"
+          "value": "MILP",
+          "label": "capacitated depot allocation, 5 depots"
         }
       ],
       "links": {

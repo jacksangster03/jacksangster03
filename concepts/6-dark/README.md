@@ -31,7 +31,7 @@ Biochemistry at Imperial College London, then two master's degrees at IE Univers
 <tr>
 <td width="50%" valign="top">
 <a href="https://jacksangster03.github.io/work/memory-lab/"><img src="../../assets/cards/memory-lab.jpg" alt="AI Memory Lab"></a>
-<p><sub>Science & Research · AI & Software</sub><br><b><a href="https://jacksangster03.github.io/work/memory-lab/">AI Memory Lab</a></b><br>Reproducible experiments on catastrophic forgetting, with an interactive results site.<br><sub><b>60</b> stored, reproducible runs · <b>0.1 pp</b> from reference results</sub><br><sub>Python · PyTorch · uv · TypeScript</sub><br><sub><a href="https://ai-memory-lab-iota.vercel.app">Live demo</a> · <a href="https://jacksangster03.github.io/work/memory-lab/">Case study</a></sub></p>
+<p><sub>Science & Research · AI & Software</sub><br><b><a href="https://jacksangster03.github.io/work/memory-lab/">AI Memory Lab</a></b><br>Reproducible experiments on catastrophic forgetting, developed for [YOU] on AI + X (IE University × UC Berkeley).<br><sub><b>60</b> stored, reproducible runs · <b>0.1 pp</b> from reference results</sub><br><sub>Python · PyTorch · uv · TypeScript</sub><br><sub><a href="https://ai-memory-lab-iota.vercel.app">Live demo</a> · <a href="https://jacksangster03.github.io/work/memory-lab/">Case study</a></sub></p>
 </td>
 <td width="50%" valign="top">
 <a href="https://jacksangster03.github.io/work/evident/"><img src="../../assets/cards/evident.jpg" alt="Evident"></a>
@@ -55,7 +55,7 @@ Biochemistry at Imperial College London, then two master's degrees at IE Univers
 </td>
 <td width="50%" valign="top">
 <a href="https://jacksangster03.github.io/work/tierra/"><img src="../../assets/cards/tierra.jpg" alt="Tierra Atlas"></a>
-<p><sub>Science & Research · Finance & Data · Kearney × IE Sustainability Datathon</sub><br><b><a href="https://jacksangster03.github.io/work/tierra/">Tierra Atlas</a></b><br>Zero-emission fleet planning for Madrid’s EMT bus network.<br><sub><b>MILP</b> capacitated depot allocation · <b>71</b> brief rules checked</sub><br><sub>Python · SciPy · pandas · MapLibre</sub><br><sub><a href="https://jacksangster03.github.io/work/tierra/">Case study</a></sub></p>
+<p><sub>Science & Research · Finance & Data · Kearney × IE Sustainability Datathon</sub><br><b><a href="https://jacksangster03.github.io/work/tierra/">Tierra Atlas</a></b><br>Zero-emission fleet planning for Madrid’s EMT bus network.<br><sub><b>2,210</b> buses on 232 lines, 2026–2035 · <b>71</b> brief rules mapped to outputs</sub><br><sub>Python · SciPy · pandas · MapLibre</sub><br><sub><a href="https://jacksangster03.github.io/work/tierra/">Case study</a></sub></p>
 </td>
 </tr>
 </table>
@@ -93,7 +93,7 @@ Biochemistry at Imperial College London, then two master's degrees at IE Univers
 
 | Project | What | Result | Links |
 |---|---|---|---|
-| **AI Memory Lab** | Reproducible experiments on catastrophic forgetting, with an interactive results site. | **60** stored, reproducible runs | [Live](https://ai-memory-lab-iota.vercel.app) · [Case study](https://jacksangster03.github.io/work/memory-lab/) |
+| **AI Memory Lab** | Reproducible experiments on catastrophic forgetting, developed for [YOU] on AI + X (IE University × UC Berkeley). | **60** stored, reproducible runs | [Live](https://ai-memory-lab-iota.vercel.app) · [Case study](https://jacksangster03.github.io/work/memory-lab/) |
 | **CASMI 2026 structure identification** | Molecular structure identification from tandem mass spectra: data audit, leakage-safe folds and a reproduced FPNet baseline. | **0.51** reproduced NP-panel MRR | [Case study](https://jacksangster03.github.io/projects/?project=casmi) |
 | **EEG motor-imagery decoding** | CSP + LDA brain-computer-interface pipeline across all 109 PhysioNet subjects. | **0.62** mean AUC | [Case study](https://jacksangster03.github.io/projects/?project=eeg) · [Code](https://github.com/jacksangster03/eeg-motor-imagery-decoding) |
 | **Tox21 toxicity prediction** | Multitask neural networks against a random forest across 12 toxicity assays. |  | [Case study](https://jacksangster03.github.io/projects/?project=tox21) · [Code](https://github.com/jacksangster03/tox21-deepchem) |
