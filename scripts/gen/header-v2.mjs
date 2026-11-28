@@ -5,7 +5,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, THEMES, SANS, MONO, esc, r0, rng, brainPoints, dnaPoints, moleculePoints, proteinPoints, networkPoints, surfacePoints, sortSpatial, project, svgOpen, mix } from './lib.mjs';
 
-const W = 1400, H = 560, N = 440;
+const W = 1400, H = 560, N = 320;
 const rand = rng(20261128);
 const shapes = [
   { cap: 'the brain', pts: sortSpatial(brainPoints(N, rand)), rx: 0.12, base: 1.1, spin: 0.9 },
@@ -15,7 +15,7 @@ const shapes = [
   { cap: 'a neural network', pts: sortSpatial(networkPoints(N, rand)), rx: 0.15, base: 0, spin: 0 },
   { cap: 'a loss surface', pts: sortSpatial(surfacePoints(N)), rx: 0.58, base: 0.7, spin: 0.35 },
 ];
-const HOLD = 6, MORPH = 1.6, PHASE = HOLD + MORPH, TOTAL = PHASE * shapes.length, SAMPLES = 7;
+const HOLD = 6, MORPH = 1.6, PHASE = HOLD + MORPH, TOTAL = PHASE * shapes.length, SAMPLES = 6;
 const cx = 1040, cy = 268, scale = 205;
 const times = []; shapes.forEach((_, s) => { for (let j = 0; j < SAMPLES; j++) times.push((s * PHASE + (j / (SAMPLES - 1)) * HOLD) / TOTAL); }); times.push(1);
 const keyTimes = times.map((t) => t.toFixed(4)).join(';');

@@ -4,6 +4,7 @@
 import { writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, catalogue as C, esc } from './lib.mjs';
+import { TECH, ACHIEVEMENTS } from './badges.mjs';
 
 const args = process.argv.slice(2);
 const rootPick = args.includes('--root') ? Number(args[args.indexOf('--root') + 1]) : null;
@@ -315,7 +316,108 @@ ${allProjects()}
 `,
 };
 
-const names = { 1: '1-particles', 2: '2-notebook', 3: '3-living', 4: '4-pathway', 5: '5-hybrid' };
+
+// ─── v2 helpers: badges, cards, achievements ───
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const BADGE_LINK = { 'PyTorch': 'memory-lab', 'scikit-learn': 'evident', 'DeepChem': 'tox21', 'Hugging Face': 'evident', 'continual learning': 'memory-lab', 'model evaluation': 'evident', 'Python': 'memory-lab', 'SQL': 'fincore', 'TypeScript': 'argo', 'R': 'eeg', 'pandas': 'tierra', 'NumPy': 'eeg', 'PySpark': 'rag-agent', 'PostgreSQL': 'matchkey', 'DuckDB': 'atmospheric', 'RDKit': 'casmi', 'MNE': 'eeg', 'PyMOL': 'memory-lab', 'bioinformatics': 'eeg', 'enzyme kinetics': 'memory-lab', 'Ollama': 'insular', 'RAG': 'seil', 'FAISS': 'rag-agent', 'MediaPipe': 'repmint', 'FastAPI': 'fincore', 'Next.js': 'argo', 'React': 'seil', 'Supabase': 'repmint', 'pgvector': 'argo', 'Docker': 'matchkey', 'Git': 'memory-lab', 'pytest': 'atmospheric', 'DCF': 'briefly', 'comparables': 'briefly', 'portfolio optimisation': 'briefly', 'Monte Carlo': 'briefly', 'MILP': 'tierra' };
+const bpic = (rel, name, alt) => `<picture><source media="(prefers-color-scheme: dark)" srcset="${rel}badges/${name}-dark.svg"><img alt="${esc(alt)}" src="${rel}badges/${name}-light.svg" height="28"></picture>`;
+function toolkit2(rel) {
+  return Object.entries(TECH).map(([group, items]) => `**${group}**<br>\n` + items.map((t) => { const s = BADGE_LINK[t]; const href = s && P[s] ? P[s].links.caseStudy : null; const b = bpic(rel, slug(t), t); return href ? `<a href="${href}">${b}</a>` : b; }).join('\n')).join('\n\n');
+}
+function navRow(rel) { return ['Projects', 'Research', 'Activity', 'Toolkit', 'Contact'].map((t) => `<a href="#${t.toLowerCase()}">${bpic(rel, `nav-${t.toLowerCase()}`, t)}</a>`).join('\n'); }
+function achievements2(rel) { return ACHIEVEMENTS.map((a) => bpic(rel, `ach-${slug(a.text)}`, a.text)).join('\n'); }
+function card2(rel, s) {
+  const p = P[s]; const m = p.metrics.slice(0, 2).map((x) => `<b>${esc(x.value)}</b> ${esc(x.label)}`).join(' · ');
+  return `<td width="50%" valign="top">\n<a href="${p.links.caseStudy}"><img src="${rel}cards/${s}.jpg" alt="${esc(p.title)}"></a>\n<p><sub>${esc(p.categories.join(' · '))}${p.recognition ? ' · ' + esc(p.recognition.split(' (')[0]) : ''}</sub><br><b><a href="${p.links.caseStudy}">${esc(p.title)}</a></b><br>${esc(p.oneLiner)}<br>${m ? `<sub>${m}</sub><br>` : ''}<sub>${esc(p.stack.slice(0, 4).join(' · '))}</sub><br><sub>${hlinks(p)}</sub></p>\n</td>`;
+}
+function cards2(rel, slugs) { const rows = []; for (let i = 0; i < slugs.length; i += 2) rows.push(`<tr>\n${slugs.slice(i, i + 2).map((s) => card2(rel, s)).join('\n')}\n</tr>`); return `<table>\n${rows.join('\n')}\n</table>`; }
+function archive2() { const six = new Set(['memory-lab', 'evident', 'seil', 'argo', 'sentinel', 'tierra']); return `| Project | What it is | Status | Links |\n|---|---|---|---|\n` + C.projects.filter((p) => !six.has(p.slug)).map((p) => `| **${esc(p.title)}** | ${esc(p.oneLiner)} | ${p.status} | ${links(p)} |`).join('\n'); }
+function v2(theme, h, a) {
+  const entrance = theme === 'dark'
+    ? `<a href="${site}"><img alt="Jack Sangster. Connecting science, computation and finance." src="${a}entrance-banner.svg" width="100%"></a>`
+    : `<a href="${site}">${pic(a, 'entrance', 'Jack Sangster. Connecting science, computation and finance.').replace('entrance-dark.svg', 'entrance-banner.svg')}</a>`;
+  return `${entrance}
+
+<p align="center">\n${navRow(a)}\n</p>
+
+Biochemistry at Imperial College London, then two master's degrees at IE University in Madrid: management with a finance focus, now computer science. I build and evaluate machine-learning systems for science, health and finance, and I keep the write-ups honest.
+
+<p align="center"><a href="${site}"><b>jacksangster03.github.io</b></a> &nbsp;·&nbsp; <a href="${C.profile.linkedin}">LinkedIn</a> &nbsp;·&nbsp; <a href="${C.profile.cv}">CV</a> &nbsp;·&nbsp; <a href="mailto:${C.profile.email}">${C.profile.email}</a></p>
+
+## Projects
+
+${cards2(a, ['memory-lab', 'evident', 'seil', 'argo', 'sentinel', 'tierra'])}
+
+<details>
+<summary><b>The other ${C.projects.length - 6} projects</b></summary>
+
+${archive2()}
+
+</details>
+
+## Now
+
+<!-- now:start -->
+${now}
+<!-- now:end -->
+
+## Research
+
+${rowList(['casmi', 'eeg', 'tox21', 'smiles-iupac', 'atmospheric'])}
+
+## How it connects
+
+${pic(a, 'pathway', 'Pathway map: degrees as substrates, tools as enzymes, projects as products.')}
+
+## Activity
+
+${achievements2(a)}
+
+<sub>Team results unless stated. Full archive with dates and photographs on <a href="${site}/activity/">the activity page</a>.</sub>
+
+## Toolkit
+
+<details open>
+<summary><b>Machine learning &amp; AI</b> · continual learning, NLP, model evaluation, computer vision, RAG, local LLM inference</summary>
+
+${toolkit2(a).split('\n\n')[0]}
+
+${toolkit2(a).split('\n\n')[3]}
+
+</details>
+
+<details>
+<summary><b>Scientific computing</b> · molecules, EEG, structural biology</summary>
+
+${toolkit2(a).split('\n\n')[2]}
+
+</details>
+
+<details>
+<summary><b>Programming, data and finance</b></summary>
+
+${toolkit2(a).split('\n\n')[1]}
+
+${toolkit2(a).split('\n\n')[4]}
+
+</details>
+
+## GitHub
+
+<!-- charts:start -->
+${pic(a, 'contributions', 'Contributions in the last twelve months')}
+${pic(a, 'languages', 'Languages across public repositories')}
+<!-- charts:end -->
+
+## Contact
+
+<p><a href="mailto:${C.profile.email}"><b>${C.profile.email}</b></a> · <a href="${C.profile.linkedin}">LinkedIn</a> · <a href="${site}">Portfolio</a></p>
+`;
+}
+concepts[6] = (h, a) => v2('dark', h, a);
+concepts[7] = (h, a) => v2('light', h, a);
+
+const names = { 1: '1-particles', 2: '2-notebook', 3: '3-living', 4: '4-pathway', 5: '5-hybrid', 6: '6-dark', 7: '7-light' };
 if (rootPick) {
   writeFileSync(join(ROOT, 'README.md'), concepts[rootPick](`assets/`, `assets/`));
   console.log(`README.md written from concept ${rootPick}`);
