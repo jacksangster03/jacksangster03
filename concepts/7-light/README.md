@@ -1,7 +1,4 @@
-<a href="https://jacksangster03.github.io"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../assets/entrance-dark.svg">
-  <img alt="Jack Sangster. Machine learning for science, health and finance." src="../../assets/entrance-light.svg" width="100%">
-</picture></a>
+<a href="https://jacksangster03.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/entrance-dark.svg"><img alt="Jack Sangster. Six scientific objects assembled from particles in turn: the human brain, a DNA double helix, dopamine, choline kinase beta (PDB 3FEG), a neural network and gradient descent on a loss surface." src="../../assets/entrance-light.svg" width="100%"></picture></a>
 
 <p align="center"><a href="#current-work">Current work</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="#research">Research</a> &nbsp;·&nbsp; <a href="#activity">Activity</a> &nbsp;·&nbsp; <a href="#toolkit">Toolkit</a> &nbsp;·&nbsp; <a href="#contact">Contact</a></p>
 

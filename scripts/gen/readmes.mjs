@@ -350,7 +350,8 @@ const nowCompact = () => C.projects.filter((p) => p.status === 'In progress').ma
 const contactIcons = (rel) => [[site, 'globe', 'Portfolio'], [C.profile.linkedin, 'linkedin', 'LinkedIn'], ['https://github.com/jacksangster03', 'github', 'GitHub'], [`mailto:${C.profile.email}`, 'gmail', 'Email'], [C.profile.cv, 'file', 'CV']].map(([h, k, alt]) => `<a href="${h}">${bimg(rel, `icon-${k}`, alt, 28)}</a>`).join('\n&nbsp;&nbsp;\n');
 
 function v2(theme, h, a) {
-  const entrance = `<a href="${site}">${pic(a, 'entrance', 'Jack Sangster. Machine learning for science, health and finance.')}</a>`;
+  // single line on purpose: GitHub's renderer ejects a multi-line <picture> out of an inline link
+  const entrance = `<a href="${site}"><picture><source media="(prefers-color-scheme: dark)" srcset="${a}entrance-dark.svg"><img alt="Jack Sangster. Six scientific objects assembled from particles in turn: the human brain, a DNA double helix, dopamine, choline kinase beta (PDB 3FEG), a neural network and gradient descent on a loss surface." src="${a}entrance-light.svg" width="100%"></picture></a>`;
   return `${entrance}
 
 <p align="center">${navRow()}</p>
