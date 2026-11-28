@@ -1,25 +1,25 @@
-<a href="https://jacksangster03.github.io"><img alt="Jack Sangster. Machine learning for science, health and finance." src="../../assets/entrance-banner.svg" width="100%"></a>
+<a href="https://jacksangster03.github.io"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/entrance-dark.svg">
+  <img alt="Jack Sangster. Machine learning for science, health and finance." src="../../assets/entrance-light.svg" width="100%">
+</picture></a>
 
-<p align="center">
-<a href="#projects"><img alt="Projects" src="../../assets/badges/nav-projects.svg" height="30"></a>
-<a href="#now"><img alt="Now" src="../../assets/badges/nav-now.svg" height="30"></a>
-<a href="#research"><img alt="Research" src="../../assets/badges/nav-research.svg" height="30"></a>
-<a href="#activity"><img alt="Activity" src="../../assets/badges/nav-activity.svg" height="30"></a>
-<a href="#toolkit"><img alt="Toolkit" src="../../assets/badges/nav-toolkit.svg" height="30"></a>
-<a href="#contact"><img alt="Contact" src="../../assets/badges/nav-contact.svg" height="30"></a>
-</p>
+<p align="center"><a href="#current-work">Current work</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="#research">Research</a> &nbsp;·&nbsp; <a href="#activity">Activity</a> &nbsp;·&nbsp; <a href="#toolkit">Toolkit</a> &nbsp;·&nbsp; <a href="#contact">Contact</a></p>
 
 Biochemistry at Imperial College London, then two master's degrees at IE University in Madrid: management with a finance focus, now computer science. I build and evaluate machine-learning systems for science, health and finance.
 
 <p align="center">
-<a href="https://jacksangster03.github.io"><img alt="Portfolio" src="../../assets/badges/icon-globe.svg" height="36"></a>
-<a href="https://www.linkedin.com/in/jacksangster/"><img alt="LinkedIn" src="../../assets/badges/icon-linkedin.svg" height="36"></a>
-<a href="https://github.com/jacksangster03"><img alt="GitHub" src="../../assets/badges/icon-github.svg" height="36"></a>
-<a href="mailto:jacksangster.033@gmail.com"><img alt="Email" src="../../assets/badges/icon-gmail.svg" height="36"></a>
-<a href="https://jacksangster03.github.io/cv/Jack_Sangster_CV.pdf"><img alt="CV" src="../../assets/badges/icon-file.svg" height="36"></a>
+<a href="https://jacksangster03.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/icon-globe-dark.svg"><img alt="Portfolio" src="../../assets/badges/icon-globe-light.svg" height="28"></picture></a>
+&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/jacksangster/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/icon-linkedin-dark.svg"><img alt="LinkedIn" src="../../assets/badges/icon-linkedin-light.svg" height="28"></picture></a>
+&nbsp;&nbsp;
+<a href="https://github.com/jacksangster03"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/icon-github-dark.svg"><img alt="GitHub" src="../../assets/badges/icon-github-light.svg" height="28"></picture></a>
+&nbsp;&nbsp;
+<a href="mailto:jacksangster.033@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/icon-gmail-dark.svg"><img alt="Email" src="../../assets/badges/icon-gmail-light.svg" height="28"></picture></a>
+&nbsp;&nbsp;
+<a href="https://jacksangster03.github.io/cv/Jack_Sangster_CV.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/icon-file-dark.svg"><img alt="CV" src="../../assets/badges/icon-file-light.svg" height="28"></picture></a>
 </p>
 
-## Now
+## Current work
 
 <!-- now:start -->
 **[Tierra Atlas](https://jacksangster03.github.io/work/tierra/)** · Zero-emission fleet planning for Madrid’s EMT bus network.  
@@ -104,74 +104,63 @@ Biochemistry at Imperial College London, then two master's degrees at IE Univers
 
 ## Activity
 
-<p>
-<a href="https://jacksangster03.github.io/work/argo/"><img alt="1st · Amazon Shipping Industry Challenge, 240+ students" src="../../assets/badges/ach-1st-amazon-shipping-industry-challenge-240-students.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/repmint/"><img alt="1st · IE AI Module Demo Day, 240+ students" src="../../assets/badges/ach-1st-ie-ai-module-demo-day-240-students.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/seil/"><img alt="2nd · AstraZeneca × IE Tech Impact Lab, 24 teams" src="../../assets/badges/ach-2nd-astrazeneca-ie-tech-impact-lab-24-teams.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/sentinel/"><img alt="2nd · IE Cursor AI Hackathon, 300+ competitors" src="../../assets/badges/ach-2nd-ie-cursor-ai-hackathon-300-competitors.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=pathout"><img alt="Finalist · Tech Venture Bootcamp" src="../../assets/badges/ach-finalist-tech-venture-bootcamp.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=arcadia"><img alt="Finalist · GDG TechRoulette, top 9 of 32 teams" src="../../assets/badges/ach-finalist-gdg-techroulette-top-9-of-32-teams.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=matchkey"><img alt="Finalist · Accenture GenAI Mavericks" src="../../assets/badges/ach-finalist-accenture-genai-mavericks.svg" height="30"></a></p>
-<sub>Hackathons and industry challenges, all team results; each badge opens the project.</sub>
-
-<p>
-<img alt="1st · Citi Corporate Banking Game" src="../../assets/badges/ach-1st-citi-corporate-banking-game.svg" height="30">
-<img alt="1st · MiM capstone simulation" src="../../assets/badges/ach-1st-mim-capstone-simulation.svg" height="30"></p>
-<sub>Business simulations during the Master in Management (capstone: team; Citi game: attribution to confirm).</sub>
+<table>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/res-1st-place-dark.svg"><img alt="1st place" src="../../assets/badges/res-1st-place-light.svg" height="22"></picture></td><td><a href="https://jacksangster03.github.io/work/argo/"><b>Amazon Shipping Industry Challenge</b></a></td><td><sub>240+ students · Argo</sub></td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/res-1st-place-dark.svg"><img alt="1st place" src="../../assets/badges/res-1st-place-light.svg" height="22"></picture></td><td><a href="https://jacksangster03.github.io/work/repmint/"><b>IE AI Module Demo Day</b></a></td><td><sub>240+ students · RepMint</sub></td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/res-2nd-place-dark.svg"><img alt="2nd place" src="../../assets/badges/res-2nd-place-light.svg" height="22"></picture></td><td><a href="https://jacksangster03.github.io/work/seil/"><b>AstraZeneca × IE Tech Impact Lab</b></a></td><td><sub>24 teams · SEIL</sub></td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/res-2nd-place-dark.svg"><img alt="2nd place" src="../../assets/badges/res-2nd-place-light.svg" height="22"></picture></td><td><a href="https://jacksangster03.github.io/work/sentinel/"><b>IE Cursor AI Hackathon</b></a></td><td><sub>300+ competitors · Sentinel</sub></td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/res-finalist-dark.svg"><img alt="Finalist" src="../../assets/badges/res-finalist-light.svg" height="22"></picture></td><td><a href="https://jacksangster03.github.io/projects/?project=arcadia"><b>GDG TechRoulette</b></a></td><td><sub>Top 9 of 32 teams · Arcadia</sub></td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/res-finalist-dark.svg"><img alt="Finalist" src="../../assets/badges/res-finalist-light.svg" height="22"></picture></td><td><a href="https://jacksangster03.github.io/projects/?project=pathout"><b>IE Tech Venture Bootcamp</b></a></td><td><sub>Pathout</sub></td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/res-finalist-dark.svg"><img alt="Finalist" src="../../assets/badges/res-finalist-light.svg" height="22"></picture></td><td><a href="https://jacksangster03.github.io/projects/?project=matchkey"><b>Accenture GenAI Mavericks</b></a></td><td><sub>MatchKey</sub></td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/res-finalist-dark.svg"><img alt="Finalist" src="../../assets/badges/res-finalist-light.svg" height="22"></picture></td><td><b>Queen's Tower Capital stock pitch</b></td><td><sub>Long ARE, 24% implied upside</sub></td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/res-1st-place-dark.svg"><img alt="1st place" src="../../assets/badges/res-1st-place-light.svg" height="22"></picture></td><td><b>Citi Corporate Banking Game</b></td><td><sub>IE Business School</sub></td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/res-1st-place-dark.svg"><img alt="1st place" src="../../assets/badges/res-1st-place-light.svg" height="22"></picture></td><td><b>IE MiM capstone simulation</b></td><td><sub>Team</sub></td></tr>
+</table>
 
 Full archive with dates and photographs on <a href="https://jacksangster03.github.io/activity/">the activity page</a>.
 
 ## Toolkit
 
-<p><b>Machine learning &amp; AI</b><br>
-<a href="https://jacksangster03.github.io/work/memory-lab/"><img alt="PyTorch" src="../../assets/badges/pytorch.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/evident/"><img alt="scikit-learn" src="../../assets/badges/scikit-learn.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/evident/"><img alt="Hugging Face" src="../../assets/badges/hugging-face.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=tox21"><img alt="DeepChem" src="../../assets/badges/deepchem.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/evident/"><img alt="Ollama" src="../../assets/badges/ollama.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/seil/"><img alt="RAG" src="../../assets/badges/rag.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=rag-agent"><img alt="FAISS" src="../../assets/badges/faiss.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/repmint/"><img alt="MediaPipe" src="../../assets/badges/mediapipe.svg" height="30"></a></p>
-
-<p><b>Programming &amp; data</b><br>
-<a href="https://jacksangster03.github.io/work/memory-lab/"><img alt="Python" src="../../assets/badges/python.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/argo/"><img alt="TypeScript" src="../../assets/badges/typescript.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=eeg"><img alt="R" src="../../assets/badges/r.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=fincore"><img alt="SQL" src="../../assets/badges/sql.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=eeg"><img alt="NumPy" src="../../assets/badges/numpy.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/tierra/"><img alt="pandas" src="../../assets/badges/pandas.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=rag-agent"><img alt="PySpark" src="../../assets/badges/pyspark.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=matchkey"><img alt="PostgreSQL" src="../../assets/badges/postgresql.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=atmospheric"><img alt="DuckDB" src="../../assets/badges/duckdb.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=tox21"><img alt="Jupyter" src="../../assets/badges/jupyter.svg" height="30"></a></p>
-
-<p><b>Software engineering</b><br>
-<a href="https://jacksangster03.github.io/work/seil/"><img alt="React" src="../../assets/badges/react.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/argo/"><img alt="Next.js" src="../../assets/badges/next-js.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=fincore"><img alt="FastAPI" src="../../assets/badges/fastapi.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/repmint/"><img alt="Supabase" src="../../assets/badges/supabase.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=matchkey"><img alt="Docker" src="../../assets/badges/docker.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/memory-lab/"><img alt="Git" src="../../assets/badges/git.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=atmospheric"><img alt="pytest" src="../../assets/badges/pytest.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=atmospheric"><img alt="GitHub Actions" src="../../assets/badges/github-actions.svg" height="30"></a></p>
-
-<p><b>Scientific computing</b><br>
-<a href="https://jacksangster03.github.io/projects/?project=casmi"><img alt="RDKit" src="../../assets/badges/rdkit.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=eeg"><img alt="MNE" src="../../assets/badges/mne.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/memory-lab/"><img alt="PyMOL" src="../../assets/badges/pymol.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/tierra/"><img alt="SciPy" src="../../assets/badges/scipy.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/memory-lab/"><img alt="enzyme kinetics" src="../../assets/badges/enzyme-kinetics.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/memory-lab/"><img alt="structural biology" src="../../assets/badges/structural-biology.svg" height="30"></a></p>
-
-<p><b>Finance &amp; quantitative methods</b><br>
-<a href="https://jacksangster03.github.io/projects/?project=briefly"><img alt="DCF" src="../../assets/badges/dcf.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=briefly"><img alt="comparables" src="../../assets/badges/comparables.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/argo/"><img alt="financial modelling" src="../../assets/badges/financial-modelling.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=briefly"><img alt="portfolio optimisation" src="../../assets/badges/portfolio-optimisation.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=briefly"><img alt="Monte Carlo" src="../../assets/badges/monte-carlo.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/tierra/"><img alt="MILP" src="../../assets/badges/milp.svg" height="30"></a></p>
-
-<sub>Each badge opens a project that used it.</sub>
+<table>
+<tr><td valign="top" width="190"><sub><b>Machine learning &amp; AI</b></sub></td><td><a href="https://jacksangster03.github.io/work/memory-lab/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/pytorch-dark.svg"><img alt="PyTorch" src="../../assets/badges/pytorch-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/work/evident/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/scikit-learn-dark.svg"><img alt="scikit-learn" src="../../assets/badges/scikit-learn-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/work/evident/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/hugging-face-dark.svg"><img alt="Hugging Face" src="../../assets/badges/hugging-face-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/projects/?project=tox21"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/deepchem-dark.svg"><img alt="DeepChem" src="../../assets/badges/deepchem-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/work/evident/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/ollama-dark.svg"><img alt="Ollama" src="../../assets/badges/ollama-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/work/seil/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/rag-dark.svg"><img alt="RAG" src="../../assets/badges/rag-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/projects/?project=rag-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/faiss-dark.svg"><img alt="FAISS" src="../../assets/badges/faiss-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/work/repmint/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/mediapipe-dark.svg"><img alt="MediaPipe" src="../../assets/badges/mediapipe-light.svg" height="26"></picture></a></td></tr>
+<tr><td valign="top" width="190"><sub><b>Programming &amp; data</b></sub></td><td><a href="https://jacksangster03.github.io/work/memory-lab/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/python-dark.svg"><img alt="Python" src="../../assets/badges/python-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/work/argo/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/typescript-dark.svg"><img alt="TypeScript" src="../../assets/badges/typescript-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/projects/?project=eeg"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/r-dark.svg"><img alt="R" src="../../assets/badges/r-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/projects/?project=fincore"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/sql-dark.svg"><img alt="SQL" src="../../assets/badges/sql-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/projects/?project=casmi"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/numpy-dark.svg"><img alt="NumPy" src="../../assets/badges/numpy-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/work/evident/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/pandas-dark.svg"><img alt="pandas" src="../../assets/badges/pandas-light.svg" height="26"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/pyspark-dark.svg"><img alt="PySpark" src="../../assets/badges/pyspark-light.svg" height="26"></picture>
+<a href="https://jacksangster03.github.io/work/argo/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/postgresql-dark.svg"><img alt="PostgreSQL" src="../../assets/badges/postgresql-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/projects/?project=briefly"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/duckdb-dark.svg"><img alt="DuckDB" src="../../assets/badges/duckdb-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/projects/?project=eeg"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/jupyter-dark.svg"><img alt="Jupyter" src="../../assets/badges/jupyter-light.svg" height="26"></picture></a></td></tr>
+<tr><td valign="top" width="190"><sub><b>Software engineering</b></sub></td><td><a href="https://jacksangster03.github.io/work/seil/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/react-dark.svg"><img alt="React" src="../../assets/badges/react-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/work/argo/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/next-js-dark.svg"><img alt="Next.js" src="../../assets/badges/next-js-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/projects/?project=briefly"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/fastapi-dark.svg"><img alt="FastAPI" src="../../assets/badges/fastapi-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/work/sentinel/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/supabase-dark.svg"><img alt="Supabase" src="../../assets/badges/supabase-light.svg" height="26"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/docker-dark.svg"><img alt="Docker" src="../../assets/badges/docker-light.svg" height="26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/git-dark.svg"><img alt="Git" src="../../assets/badges/git-light.svg" height="26"></picture>
+<a href="https://jacksangster03.github.io/projects/?project=fincore"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/pytest-dark.svg"><img alt="pytest" src="../../assets/badges/pytest-light.svg" height="26"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/github-actions-dark.svg"><img alt="GitHub Actions" src="../../assets/badges/github-actions-light.svg" height="26"></picture></td></tr>
+<tr><td valign="top" width="190"><sub><b>Scientific computing</b></sub></td><td><a href="https://jacksangster03.github.io/projects/?project=smiles-iupac"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/rdkit-dark.svg"><img alt="RDKit" src="../../assets/badges/rdkit-light.svg" height="26"></picture></a>
+<a href="https://jacksangster03.github.io/projects/?project=eeg"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/mne-dark.svg"><img alt="MNE" src="../../assets/badges/mne-light.svg" height="26"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/pymol-dark.svg"><img alt="PyMOL" src="../../assets/badges/pymol-light.svg" height="26"></picture>
+<a href="https://jacksangster03.github.io/projects/?project=casmi"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/scipy-dark.svg"><img alt="SciPy" src="../../assets/badges/scipy-light.svg" height="26"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/enzyme-kinetics-dark.svg"><img alt="enzyme kinetics" src="../../assets/badges/enzyme-kinetics-light.svg" height="26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/structural-biology-dark.svg"><img alt="structural biology" src="../../assets/badges/structural-biology-light.svg" height="26"></picture></td></tr>
+<tr><td valign="top" width="190"><sub><b>Finance &amp; quantitative methods</b></sub></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/dcf-dark.svg"><img alt="DCF" src="../../assets/badges/dcf-light.svg" height="26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/comparables-dark.svg"><img alt="comparables" src="../../assets/badges/comparables-light.svg" height="26"></picture>
+<a href="https://jacksangster03.github.io/work/argo/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/financial-modelling-dark.svg"><img alt="financial modelling" src="../../assets/badges/financial-modelling-light.svg" height="26"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/portfolio-optimisation-dark.svg"><img alt="portfolio optimisation" src="../../assets/badges/portfolio-optimisation-light.svg" height="26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/monte-carlo-dark.svg"><img alt="Monte Carlo" src="../../assets/badges/monte-carlo-light.svg" height="26"></picture>
+<a href="https://jacksangster03.github.io/work/tierra/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/milp-dark.svg"><img alt="MILP" src="../../assets/badges/milp-light.svg" height="26"></picture></a></td></tr>
+</table>
 
 ## GitHub
 
@@ -183,9 +172,14 @@ Full archive with dates and photographs on <a href="https://jacksangster03.githu
 ## Contact
 
 <p>
-<a href="mailto:jacksangster.033@gmail.com"><img alt="Email" src="../../assets/badges/icon-gmail.svg" height="36"></a>
-<a href="https://www.linkedin.com/in/jacksangster/"><img alt="LinkedIn" src="../../assets/badges/icon-linkedin.svg" height="36"></a>
-<a href="https://jacksangster03.github.io"><img alt="Portfolio" src="../../assets/badges/icon-globe.svg" height="36"></a>
-<a href="https://jacksangster03.github.io/cv/Jack_Sangster_CV.pdf"><img alt="CV" src="../../assets/badges/icon-file.svg" height="36"></a>
-&nbsp; <a href="mailto:jacksangster.033@gmail.com"><b>jacksangster.033@gmail.com</b></a>
+<a href="https://jacksangster03.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/icon-globe-dark.svg"><img alt="Portfolio" src="../../assets/badges/icon-globe-light.svg" height="28"></picture></a>
+&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/jacksangster/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/icon-linkedin-dark.svg"><img alt="LinkedIn" src="../../assets/badges/icon-linkedin-light.svg" height="28"></picture></a>
+&nbsp;&nbsp;
+<a href="https://github.com/jacksangster03"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/icon-github-dark.svg"><img alt="GitHub" src="../../assets/badges/icon-github-light.svg" height="28"></picture></a>
+&nbsp;&nbsp;
+<a href="mailto:jacksangster.033@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/icon-gmail-dark.svg"><img alt="Email" src="../../assets/badges/icon-gmail-light.svg" height="28"></picture></a>
+&nbsp;&nbsp;
+<a href="https://jacksangster03.github.io/cv/Jack_Sangster_CV.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/badges/icon-file-dark.svg"><img alt="CV" src="../../assets/badges/icon-file-light.svg" height="28"></picture></a>
+&nbsp;&nbsp;&nbsp;<a href="mailto:jacksangster.033@gmail.com">jacksangster.033@gmail.com</a>
 </p>

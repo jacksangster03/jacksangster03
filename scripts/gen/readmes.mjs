@@ -317,19 +317,21 @@ ${allProjects()}
 };
 
 
-// ─── v2 helpers: brand badges, cards, achievements (theme-neutral single SVGs, so GitHub lays them out inline) ───
-const BADGE_LINK = { 'PyTorch': 'memory-lab', 'scikit-learn': 'evident', 'Hugging Face': 'evident', 'DeepChem': 'tox21', 'Ollama': 'evident', 'RAG': 'seil', 'FAISS': 'rag-agent', 'MediaPipe': 'repmint', 'Python': 'memory-lab', 'TypeScript': 'argo', 'R': 'eeg', 'SQL': 'fincore', 'NumPy': 'eeg', 'pandas': 'tierra', 'PySpark': 'rag-agent', 'PostgreSQL': 'matchkey', 'DuckDB': 'atmospheric', 'Jupyter': 'tox21', 'React': 'seil', 'Next.js': 'argo', 'FastAPI': 'fincore', 'Supabase': 'repmint', 'Docker': 'matchkey', 'Git': 'memory-lab', 'pytest': 'atmospheric', 'GitHub Actions': 'atmospheric', 'RDKit': 'casmi', 'MNE': 'eeg', 'PyMOL': 'memory-lab', 'SciPy': 'tierra', 'enzyme kinetics': 'memory-lab', 'structural biology': 'memory-lab', 'DCF': 'briefly', 'comparables': 'briefly', 'financial modelling': 'argo', 'portfolio optimisation': 'briefly', 'Monte Carlo': 'briefly', 'MILP': 'tierra' };
-const img = (rel, file, alt, h = 30) => `<img alt="${esc(alt)}" src="${rel}badges/${file}.svg" height="${h}">`;
+// ─── v2 helpers: theme-adaptive badges through <picture>, cards, an editorial activity table ───
+const BADGE_LINK = { 'PyTorch': 'memory-lab', 'scikit-learn': 'evident', 'Hugging Face': 'evident', 'DeepChem': 'tox21', 'Ollama': 'evident', 'RAG': 'seil', 'FAISS': 'rag-agent', 'MediaPipe': 'repmint', 'Python': 'memory-lab', 'TypeScript': 'argo', 'R': 'eeg',
+  'SQL': 'fincore', 'NumPy': 'casmi', 'pandas': 'evident', 'PostgreSQL': 'argo', 'DuckDB': 'briefly', 'React': 'seil', 'Next.js': 'argo', 'FastAPI': 'briefly', 'Supabase': 'sentinel', 'pytest': 'fincore', 'RDKit': 'smiles-iupac', 'MNE': 'eeg', 'SciPy': 'casmi', 'financial modelling': 'argo', 'MILP': 'tierra', 'Jupyter': 'eeg' };
+// One image that follows the viewer's theme. GitHub keeps <picture> inline, so rows still flow horizontally.
+const bimg = (rel, file, alt, h) => `<picture><source media="(prefers-color-scheme: dark)" srcset="${rel}badges/${file}-dark.svg"><img alt="${esc(alt)}" src="${rel}badges/${file}-light.svg" height="${h}"></picture>`;
 const linked = (href, inner) => (href ? `<a href="${href}">${inner}</a>` : inner);
 const projHref = (s) => (s && P[s] ? P[s].links.caseStudy : null);
 function toolkit2(rel) {
-  return Object.entries(TECH).map(([group, items]) => `<p><b>${esc(group)}</b><br>\n${items.map(([label]) => linked(projHref(BADGE_LINK[label]), img(rel, slug(label), label))).join('\n')}</p>`).join('\n\n');
+  const rows = Object.entries(TECH).map(([group, items]) => `<tr><td valign="top" width="190"><sub><b>${esc(group)}</b></sub></td><td>${items.map(([label]) => linked(projHref(BADGE_LINK[label]), bimg(rel, slug(label), label, 26))).join('\n')}</td></tr>`);
+  return `<table>\n${rows.join('\n')}\n</table>`;
 }
-const navRow = (rel) => ['Projects', 'Now', 'Research', 'Activity', 'Toolkit', 'Contact'].map((t) => `<a href="#${t.toLowerCase()}">${img(rel, `nav-${t.toLowerCase()}`, t)}</a>`).join('\n');
+const navRow = () => ['Current work', 'Projects', 'Research', 'Activity', 'Toolkit', 'Contact'].map((t) => `<a href="#${t.toLowerCase().replace(/ /g, '-')}">${t}</a>`).join(' &nbsp;·&nbsp; ');
 function achievements2(rel) {
-  const row = (list) => `<p>\n${list.map((a) => { const b = img(rel, `ach-${slug(a.text)}`, a.text); return a.slug && P[a.slug] ? `<a href="${P[a.slug].links.caseStudy}">${b}</a>` : b; }).join('\n')}</p>`;
-  const tech = ACHIEVEMENTS.filter((a) => a.kind !== 'biz'), biz = ACHIEVEMENTS.filter((a) => a.kind === 'biz');
-  return `${row(tech)}\n<sub>Hackathons and industry challenges, all team results; each badge opens the project.</sub>\n\n${row(biz)}\n<sub>Business simulations during the Master in Management (capstone: team; Citi game: attribution to confirm).</sub>`;
+  const rows = ACHIEVEMENTS.map((a) => { const ev = a.slug && P[a.slug] ? `<a href="${P[a.slug].links.caseStudy}"><b>${esc(a.event)}</b></a>` : `<b>${esc(a.event)}</b>`; return `<tr><td>${bimg(rel, `res-${slug(a.result)}`, a.result, 22)}</td><td>${ev}</td><td><sub>${esc(a.detail)}</sub></td></tr>`; });
+  return `<table>\n${rows.join('\n')}\n</table>`;
 }
 function card2(rel, s) {
   const p = P[s]; const m = p.metrics.slice(0, 2).map((x) => `<b>${esc(x.value)}</b> ${esc(x.label)}`).join(' · ');
@@ -345,17 +347,19 @@ function research2() {
   return `| Project | What | Result | Links |\n|---|---|---|---|\n${rows.join('\n')}`;
 }
 const nowCompact = () => C.projects.filter((p) => p.status === 'In progress').map((p) => `**[${esc(p.title)}](${p.links.caseStudy})** · ${esc(p.oneLiner)}`).join('  \n');
+const contactIcons = (rel) => [[site, 'globe', 'Portfolio'], [C.profile.linkedin, 'linkedin', 'LinkedIn'], ['https://github.com/jacksangster03', 'github', 'GitHub'], [`mailto:${C.profile.email}`, 'gmail', 'Email'], [C.profile.cv, 'file', 'CV']].map(([h, k, alt]) => `<a href="${h}">${bimg(rel, `icon-${k}`, alt, 28)}</a>`).join('\n&nbsp;&nbsp;\n');
+
 function v2(theme, h, a) {
-  const entrance = `<a href="${site}"><img alt="Jack Sangster. Machine learning for science, health and finance." src="${a}entrance-${theme === 'dark' ? 'banner' : 'light'}.svg" width="100%"></a>`;
+  const entrance = `<a href="${site}">${pic(a, 'entrance', 'Jack Sangster. Machine learning for science, health and finance.')}</a>`;
   return `${entrance}
 
-<p align="center">\n${navRow(a)}\n</p>
+<p align="center">${navRow()}</p>
 
 Biochemistry at Imperial College London, then two master's degrees at IE University in Madrid: management with a finance focus, now computer science. I build and evaluate machine-learning systems for science, health and finance.
 
-<p align="center">\n<a href="${site}">${img(a, 'icon-globe', 'Portfolio', 36)}</a>\n<a href="${C.profile.linkedin}">${img(a, 'icon-linkedin', 'LinkedIn', 36)}</a>\n<a href="https://github.com/jacksangster03">${img(a, 'icon-github', 'GitHub', 36)}</a>\n<a href="mailto:${C.profile.email}">${img(a, 'icon-gmail', 'Email', 36)}</a>\n<a href="${C.profile.cv}">${img(a, 'icon-file', 'CV', 36)}</a>\n</p>
+<p align="center">\n${contactIcons(a)}\n</p>
 
-## Now
+## Current work
 
 <!-- now:start -->
 ${nowCompact()}
@@ -386,15 +390,13 @@ Full archive with dates and photographs on <a href="${site}/activity/">the activ
 
 ${toolkit2(a)}
 
-<sub>Each badge opens a project that used it.</sub>
-
 ## GitHub
 
 ${pic(a, 'languages', 'Languages across public repositories, by bytes')}
 
 ## Contact
 
-<p>\n<a href="mailto:${C.profile.email}">${img(a, 'icon-gmail', 'Email', 36)}</a>\n<a href="${C.profile.linkedin}">${img(a, 'icon-linkedin', 'LinkedIn', 36)}</a>\n<a href="${site}">${img(a, 'icon-globe', 'Portfolio', 36)}</a>\n<a href="${C.profile.cv}">${img(a, 'icon-file', 'CV', 36)}</a>\n&nbsp; <a href="mailto:${C.profile.email}"><b>${C.profile.email}</b></a>\n</p>
+<p>\n${contactIcons(a)}\n&nbsp;&nbsp;&nbsp;<a href="mailto:${C.profile.email}">${C.profile.email}</a>\n</p>
 `;
 }
 concepts[6] = (h, a) => v2('dark', h, a);

@@ -8,7 +8,7 @@ export const catalogue = JSON.parse(readFileSync(join(ROOT, 'catalogue.json'), '
 
 export const THEMES = {
   banner: { bg: '#0e2a22', surface: '#143a2f', ink: '#f2f7f4', muted: '#a9c0b5', faint: '#6f8c80', rule: '#24473b', accent: '#5bd3a0', accentInk: '#8ae4bd', deep: '#2f7d5f', mint: '#b8f0d6', forest: '#0e2a22' },
-  light: { bg: '#fcfdfb', surface: '#edf4ef', ink: '#152d26', muted: '#587067', faint: '#8ea197', rule: '#dce5df', accent: '#16845b', accentInk: '#0f6a48', deep: '#0e2a22', mint: '#4fbf8e', forest: '#0e2a22' },
+  light: { bg: '#f3f7f4', surface: '#e6efe9', ink: '#152d26', muted: '#587067', faint: '#8ea197', rule: '#dce5df', accent: '#16845b', accentInk: '#0f6a48', deep: '#0e2a22', mint: '#4fbf8e', forest: '#0e2a22' },
   dark: { bg: '#0d1117', surface: '#161b22', ink: '#e8f1ec', muted: '#9db3a8', faint: '#6a8276', rule: '#263a31', accent: '#5bd3a0', accentInk: '#8ae4bd', deep: '#2b6f55', mint: '#8ae4bd', forest: '#07110e' },
 };
 export const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
@@ -29,31 +29,13 @@ export function mix(a, b, t) {
 }
 
 // ─── Geometry (same procedural shapes as the website hero, smaller point budgets) ───
+export const brainData = JSON.parse(readFileSync(join(ROOT, 'data', 'brain.json'), 'utf8'));
 export function brainPoints(n, rand) {
-  // Same lateral anatomy as the website hero: elongated cerebrum, temporal lobes, frontal slope,
-  // occipital taper, flat underside, longitudinal fissure, front-to-back gyri, cerebellum, brainstem.
-  const pts = [];
-  const cerebellum = Math.floor(n * 0.11), stem = Math.floor(n * 0.025);
-  while (pts.length < n - cerebellum - stem) {
-    const u = rand() * 2 - 1, phi = rand() * TAU, r = Math.sqrt(1 - u * u);
-    let x = r * Math.cos(phi) * 0.56, y = u * 0.62, z = r * Math.sin(phi) * 0.92;
-    const side = x >= 0 ? 1 : -1, ax = Math.abs(x);
-    if (y < -0.05 && z > -0.35 && z < 0.45) { x *= 1 + 0.28 * -y; y -= 0.1 * -y; }
-    if (z > 0.5) y -= (z - 0.5) * 0.18;
-    if (z < -0.45) { y -= (-z - 0.45) * 0.45; x *= 0.85; }
-    if (y < -0.3) y = -0.3 + (y + 0.3) * 0.45;
-    if (y < -0.1 && z < -0.15) continue;
-    if (ax < 0.06) { x = side * (0.06 + ax * 0.2); if (y > 0.15) y -= 0.06; }
-    const g = Math.sin(11 * z + 2 * Math.sin(3 * y) + side * 0.7) * Math.cos(6 * y + 1.5 * z) + 0.3 * Math.sin(19 * z - 4 * y);
-    if (g < -0.5 && rand() > 0.22) continue;
-    pts.push([x, y, z]);
-  }
-  for (let i = 0; i < cerebellum; i++) {
-    const u = rand() * 2 - 1, phi = rand() * TAU, r = Math.sqrt(1 - u * u), y = u * 0.2;
-    if (Math.sin(34 * y) < -0.55 && rand() > 0.3) { i--; continue; }
-    pts.push([r * Math.cos(phi) * 0.38, y - 0.44, r * Math.sin(phi) * 0.27 - 0.5]);
-  }
-  for (let i = 0; i < stem; i++) { const t = rand(), a = rand() * TAU, rr = 0.075 * Math.sqrt(rand()); pts.push([Math.cos(a) * rr, -0.3 - t * 0.42, -0.12 - t * 0.12 + Math.sin(a) * rr]); }
+  // Real cortical geometry (fsaverage pial surface sampled toward the folds, plus procedural cerebellum and
+  // brainstem), the same data the website hero uses: data/brain.json, pre-shuffled, so the first n points
+  // are a fair sample.
+  const pts = brainData.pts.slice(0, n).map((p) => [p[0] * 1.02, p[1] * 1.02, p[2] * 1.02]);
+  while (pts.length < n) { const q = pts[Math.floor(rand() * pts.length)]; pts.push([q[0] + (rand() - 0.5) * 0.02, q[1] + (rand() - 0.5) * 0.02, q[2] + (rand() - 0.5) * 0.02]); }
   return pts;
 }
 

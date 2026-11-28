@@ -1,7 +1,8 @@
-// README v2 entrance. Two palettes: 'banner' (dark forest green even in GitHub light mode) and 'light'.
-// Big name with an entrance animation, SMIL typing with broad statements, faint contour lines, a
-// particle object cycling brain → DNA → dopamine → CHKB → network → loss surface, affiliations.
-import { writeFileSync, mkdirSync } from 'node:fs';
+// README entrance, adaptive: 'light' (pale sage, forest name, green particles) for GitHub light mode and
+// 'dark' (forest banner, lighter particles) for dark mode, picked through <picture>. Big name with an
+// entrance animation, SMIL typing with broad statements, a particle object cycling brain → DNA →
+// dopamine → CHKB → network → loss surface, affiliations. No background decoration.
+import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, THEMES, SANS, MONO, esc, r0, rng, brainPoints, dnaPoints, moleculePoints, proteinPoints, networkPoints, surfacePoints, sortSpatial, project, svgOpen, mix } from './lib.mjs';
 
@@ -28,11 +29,9 @@ function frames(i) {
 const LINES = ['Machine learning for science, health and finance.', 'Exploring how machines learn and forget.', 'From molecular structures to predictive models.', 'Building and evaluating applied AI systems.'];
 
 function build(theme) {
-  const c = THEMES[theme]; const dark = theme === 'banner';
+  const c = THEMES[theme === 'dark' ? 'banner' : 'light']; const dark = theme === 'dark';
   const p = [svgOpen(W, H, `aria-label="Jack Sangster. ${esc(LINES.join(' '))}"`)];
-  p.push(`<rect width="${W}" height="${H}" fill="${c.bg}"${dark ? ' rx="18"' : ''}/>`);
-  // contour lines, faint
-  for (let k = 0; k < 7; k++) { const y0 = 90 + k * 68; let d = `M0 ${y0}`; for (let x = 0; x <= W; x += 70) d += ` Q${x + 35} ${y0 + (k % 2 ? -1 : 1) * (14 + 8 * Math.sin(x / 190 + k))} ${x + 70} ${y0}`; p.push(`<path d="${d}" fill="none" stroke="${c.rule}" stroke-width="1" opacity="${dark ? 0.6 : 0.8}"/>`); }
+  p.push(`<rect width="${W}" height="${H}" fill="${c.bg}" rx="18"/>`);
   // name with entrance
   p.push(`<g><text x="76" y="236" font-family="${SANS}" font-size="104" font-weight="800" letter-spacing="-4" fill="${c.ink}">Jack<animate attributeName="opacity" values="0;1" dur=".9s" fill="freeze"/></text>`);
   p.push(`<text x="76" y="336" font-family="${SANS}" font-size="104" font-weight="800" letter-spacing="-4" fill="${c.ink}">Sangster<animate attributeName="opacity" values="0;1" dur=".9s" begin=".15s" fill="freeze"/></text></g>`);
@@ -57,4 +56,5 @@ function build(theme) {
   return p.join('\n');
 }
 const out = join(ROOT, 'assets'); mkdirSync(out, { recursive: true });
-for (const t of ['banner', 'light']) { const s = build(t); writeFileSync(join(out, `entrance-${t}.svg`), s); console.log(`entrance-${t}.svg ${(s.length / 1024).toFixed(0)} KB`); }
+for (const t of ['light', 'dark']) { const s = build(t); writeFileSync(join(out, `entrance-${t}.svg`), s); console.log(`entrance-${t}.svg ${(s.length / 1024).toFixed(0)} KB`); }
+rmSync(join(out, 'entrance-banner.svg'), { force: true });
