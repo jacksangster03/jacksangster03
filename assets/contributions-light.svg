@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1113 191" width="1113" height="191" role="img" aria-label="353 contributions in the last year">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1113 191" width="1113" height="191" role="img" aria-label="378 contributions in the last year">
 <rect width="1113" height="191" fill="#f3f7f4"/>
-<text x="0" y="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" letter-spacing="2" fill="#8ea197">353 CONTRIBUTIONS · LAST 12 MONTHS</text>
+<text x="0" y="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" letter-spacing="2" fill="#8ea197">378 CONTRIBUTIONS · LAST 12 MONTHS</text>
 <rect x="0" y="32" width="17" height="17" rx="2.5" fill="#e6efe9"><title>2025-11-23: 0</title></rect>
 <rect x="0" y="53" width="17" height="17" rx="2.5" fill="#e6efe9"><title>2025-11-24: 0</title></rect>
 <rect x="0" y="74" width="17" height="17" rx="2.5" fill="#e6efe9"><title>2025-11-25: 0</title></rect>
@@ -371,5 +371,5 @@
 <rect x="1092" y="95" width="17" height="17" rx="2.5" fill="#e6efe9"><title>2026-11-25: 0</title></rect>
 <rect x="1092" y="116" width="17" height="17" rx="2.5" fill="#e6efe9"><title>2026-11-26: 0</title></rect>
 <rect x="1092" y="137" width="17" height="17" rx="2.5" fill="#e6efe9"><title>2026-11-27: 0</title></rect>
-<rect x="1092" y="158" width="17" height="17" rx="2.5" fill="#146a4b" opacity="0.71"><animate attributeName="opacity" values="0;0.71" dur=".5s" begin="1.82s" fill="freeze"/><title>2026-11-28: 6</title></rect>
+<rect x="1092" y="158" width="17" height="17" rx="2.5" fill="#114e39" opacity="1.00"><animate attributeName="opacity" values="0;1.00" dur=".5s" begin="1.82s" fill="freeze"/><title>2026-11-28: 31</title></rect>
 </svg>

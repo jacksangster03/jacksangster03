@@ -1,24 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 232" width="1100" height="232" role="img" aria-label="Languages across public repositories">
-<rect width="1100" height="232" fill="#f3f7f4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 266" width="1100" height="266" role="img" aria-label="Languages across public repositories">
+<rect width="1100" height="266" fill="#f3f7f4"/>
 <text x="0" y="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" letter-spacing="2" fill="#8ea197">LANGUAGES · 11 PUBLIC REPOSITORIES · BY BYTES</text>
 <text x="0" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#152d26">Python</text>
 <rect x="190" y="50" width="780" height="18" rx="9" fill="#e6efe9"/>
-<rect x="190" y="50" width="545.3" height="18" rx="9" fill="#16845b"><animate attributeName="width" values="4;545.3" dur=".7s" begin="0.00s" fill="freeze"/></rect>
-<text x="1100" y="64" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#587067">69.9%</text>
+<rect x="190" y="50" width="516.2" height="18" rx="9" fill="#16845b"><animate attributeName="width" values="4;516.2" dur=".7s" begin="0.00s" fill="freeze"/></rect>
+<text x="1100" y="64" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#587067">66.2%</text>
 <text x="0" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#152d26">Jupyter Notebook</text>
 <rect x="190" y="84" width="780" height="18" rx="9" fill="#e6efe9"/>
-<rect x="190" y="84" width="86.0" height="18" rx="9" fill="#157954"><animate attributeName="width" values="4;86.0" dur=".7s" begin="0.08s" fill="freeze"/></rect>
-<text x="1100" y="98" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#587067">11.0%</text>
-<text x="0" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#152d26">HTML</text>
+<rect x="190" y="84" width="81.4" height="18" rx="9" fill="#157954"><animate attributeName="width" values="4;81.4" dur=".7s" begin="0.08s" fill="freeze"/></rect>
+<text x="1100" y="98" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#587067">10.4%</text>
+<text x="0" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#152d26">TypeScript</text>
 <rect x="190" y="118" width="780" height="18" rx="9" fill="#e6efe9"/>
-<rect x="190" y="118" width="70.8" height="18" rx="9" fill="#146e4d"><animate attributeName="width" values="4;70.8" dur=".7s" begin="0.16s" fill="freeze"/></rect>
-<text x="1100" y="132" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#587067">9.1%</text>
-<text x="0" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#152d26">TypeScript</text>
+<rect x="190" y="118" width="70.4" height="18" rx="9" fill="#146e4d"><animate attributeName="width" values="4;70.4" dur=".7s" begin="0.16s" fill="freeze"/></rect>
+<text x="1100" y="132" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#587067">9.0%</text>
+<text x="0" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#152d26">HTML</text>
 <rect x="190" y="152" width="780" height="18" rx="9" fill="#e6efe9"/>
-<rect x="190" y="152" width="64.4" height="18" rx="9" fill="#136246"><animate attributeName="width" values="4;64.4" dur=".7s" begin="0.24s" fill="freeze"/></rect>
-<text x="1100" y="166" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#587067">8.3%</text>
-<text x="0" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#152d26">CSS</text>
+<rect x="190" y="152" width="67.1" height="18" rx="9" fill="#136246"><animate attributeName="width" values="4;67.1" dur=".7s" begin="0.24s" fill="freeze"/></rect>
+<text x="1100" y="166" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#587067">8.6%</text>
+<text x="0" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#152d26">Astro</text>
 <rect x="190" y="186" width="780" height="18" rx="9" fill="#e6efe9"/>
-<rect x="190" y="186" width="11.0" height="18" rx="9" fill="#12573f"><animate attributeName="width" values="4;11.0" dur=".7s" begin="0.32s" fill="freeze"/></rect>
-<text x="1100" y="200" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#587067">1.4%</text>
+<rect x="190" y="186" width="21.5" height="18" rx="9" fill="#12573f"><animate attributeName="width" values="4;21.5" dur=".7s" begin="0.32s" fill="freeze"/></rect>
+<text x="1100" y="200" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#587067">2.8%</text>
+<text x="0" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#152d26">CSS</text>
+<rect x="190" y="220" width="780" height="18" rx="9" fill="#e6efe9"/>
+<rect x="190" y="220" width="11.5" height="18" rx="9" fill="#114c37"><animate attributeName="width" values="4;11.5" dur=".7s" begin="0.40s" fill="freeze"/></rect>
+<text x="1100" y="234" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#587067">1.5%</text>
 </svg>
