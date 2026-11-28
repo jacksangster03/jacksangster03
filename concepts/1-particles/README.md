@@ -91,13 +91,14 @@ Biochemistry at Imperial College London, then two master's degrees at IE Univers
 </td></tr></table>
 
 <details>
-<summary><b>All 26 projects</b></summary>
+<summary><b>All 27 projects</b></summary>
 
 | Project | What it is | Status | Links |
 |---|---|---|---|
 | **AI Memory Lab** | Reproducible experiments on catastrophic forgetting, with an interactive results site. | Live | [Live](https://ai-memory-lab-iota.vercel.app) · [Case study](https://jacksangster03.github.io/work/memory-lab/) |
 | **RepMint** | AI camera coach that counts reps and scores form, entirely in the browser. | Live | [Live](https://repmint.vercel.app) · [Case study](https://jacksangster03.github.io/work/repmint/) |
 | **SEIL** | Compliance-aware scientific exchange for AstraZeneca Spain oncology. | Live | [Live](https://seil-prototype.vercel.app) · [Case study](https://jacksangster03.github.io/work/seil/) |
+| **Evident** | Growth-signal classification for a B2B sales pipeline, evaluated under a frozen protocol on real commercial data. | Built | [Case study](https://jacksangster03.github.io/work/evident/) |
 | **Argo** | AI deal desk that turns RFQs, CRM notes and emails into priced, decision-ready opportunities. | Built | [Case study](https://jacksangster03.github.io/work/argo/) |
 | **Tierra Atlas** | Zero-emission fleet planning for Madrid’s EMT bus network. | In progress | [Case study](https://jacksangster03.github.io/work/tierra/) |
 | **Sentinel** | Crisis navigation platform fusing live conflict, flight and seismic data. | Live | [Live](https://sentinel-omega-three.vercel.app/intel) · [Case study](https://jacksangster03.github.io/work/sentinel/) · [Code](https://github.com/simplyYK/sentinel) |
@@ -108,7 +109,6 @@ Biochemistry at Imperial College London, then two master's degrees at IE Univers
 | **FinCore** | Double-entry ledger with atomic, idempotent transfers and reconciliation. | Built | [Case study](https://jacksangster03.github.io/projects/?project=fincore) |
 | **Regulatory RAG agent** | Page-cited RAG over drug-discovery and regulatory PDFs, with a guarded LLM router. | Coursework | [Case study](https://jacksangster03.github.io/projects/?project=rag-agent) |
 | **Pathout** | Command dashboard for building evacuation: incident replay, stair loads and plan changes. | Prototype | [Case study](https://jacksangster03.github.io/projects/?project=pathout) |
-| **Evident Signal Intelligence** | Growth-signal classification with a frozen protocol and LLM, rules and embedding baselines. | Coursework | [Case study](https://jacksangster03.github.io/projects/?project=evident) |
 | **XRPL MediSettle** | Conditional escrow payments on the XRP Ledger testnet with a read-only dashboard. | Built | [Case study](https://jacksangster03.github.io/projects/?project=xrpl-medisettle) |
 | **Briefly** | Portfolio-aware market briefs and event alerts via Telegram and email. | In progress | [Case study](https://jacksangster03.github.io/projects/?project=briefly) · [Code](https://github.com/jacksangster03/Briefly) |
 | **EEG motor-imagery decoding** | CSP + LDA brain-computer-interface pipeline across all 109 PhysioNet subjects. | Built | [Case study](https://jacksangster03.github.io/projects/?project=eeg) · [Code](https://github.com/jacksangster03/eeg-motor-imagery-decoding) |
@@ -121,6 +121,7 @@ Biochemistry at Imperial College London, then two master's degrees at IE Univers
 | **Arcadia** | Puzzle-gated secret-society platform built for GDG Tech Roulette. | Live | [Live](https://arcadiatechroulette.vercel.app) · [Case study](https://jacksangster03.github.io/projects/?project=arcadia) · [Code](https://github.com/jacksangster03/ArcadiaTechRoulette) |
 | **DO EAT! rush-hour simulation** | Interactive replay of a café rush-hour simulation for an IE group project. | Live | [Live](https://doeat-cafe-simulation.vercel.app) · [Case study](https://jacksangster03.github.io/projects/?project=doeat) |
 | **GeoMadrid** | Map quiz on official boundaries for all 179 municipalities of the Community of Madrid. | Built | [Case study](https://jacksangster03.github.io/projects/?project=geomadrid) · [Code](https://github.com/jacksangster03/geomadrid) |
+| **Close the Books** | Bank reconciliation against open invoices for a synthetic 17-entity group: allocation, categories and exception codes. | Prototype | [Case study](https://jacksangster03.github.io/projects/?project=close-the-books) |
 
 </details>
 

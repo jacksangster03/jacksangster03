@@ -291,11 +291,52 @@
       "shot": "seil-home"
     },
     {
+      "slug": "evident",
+      "title": "Evident",
+      "oneLiner": "Growth-signal classification for a B2B sales pipeline, evaluated under a frozen protocol on real commercial data.",
+      "tier": "featured",
+      "rank": 4,
+      "categories": [
+        "AI & Software",
+        "Finance & Data"
+      ],
+      "competition": false,
+      "team": "Team; pipeline and evaluation code mine",
+      "period": "Nov 2026",
+      "status": "Built",
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "sentence-transformers",
+        "Ollama (Qwen)",
+        "pandas",
+        "Streamlit"
+      ],
+      "metrics": [
+        {
+          "value": "0.90",
+          "label": "growth F1, 340 held-out statements"
+        },
+        {
+          "value": "2,722",
+          "label": "statements across 1,450 labs"
+        },
+        {
+          "value": "17%",
+          "label": "of grades broke the documented rule"
+        }
+      ],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/work/evident/"
+      },
+      "shot": "evident-f1"
+    },
+    {
       "slug": "argo",
       "title": "Argo",
       "oneLiner": "AI deal desk that turns RFQs, CRM notes and emails into priced, decision-ready opportunities.",
       "tier": "featured",
-      "rank": 4,
+      "rank": 5,
       "categories": [
         "AI & Software",
         "Finance & Data"
@@ -337,7 +378,7 @@
       "title": "Tierra Atlas",
       "oneLiner": "Zero-emission fleet planning for Madrid’s EMT bus network.",
       "tier": "featured",
-      "rank": 5,
+      "rank": 6,
       "categories": [
         "Science & Research",
         "Finance & Data"
@@ -377,7 +418,7 @@
       "title": "Sentinel",
       "oneLiner": "Crisis navigation platform fusing live conflict, flight and seismic data.",
       "tier": "featured",
-      "rank": 6,
+      "rank": 7,
       "categories": [
         "AI & Software"
       ],
@@ -421,7 +462,7 @@
       "title": "Signal",
       "oneLiner": "Clinical decision support that rereads every new result against the patient’s history.",
       "tier": "featured",
-      "rank": 7,
+      "rank": 8,
       "categories": [
         "AI & Software",
         "Science & Research"
@@ -463,7 +504,7 @@
       "title": "Today",
       "oneLiner": "Native macOS planner with an iPhone web app and its own sync service.",
       "tier": "range",
-      "rank": 8,
+      "rank": 9,
       "categories": [
         "AI & Software"
       ],
@@ -503,7 +544,7 @@
       "title": "AgentPay",
       "oneLiner": "Authorisation layer that lets AI agents propose payments but never execute them.",
       "tier": "range",
-      "rank": 9,
+      "rank": 10,
       "categories": [
         "Finance & Data",
         "AI & Software"
@@ -542,7 +583,7 @@
       "title": "INSULAR",
       "oneLiner": "Local LLM workstation: one launcher for Ollama models, a coding agent and a tutor.",
       "tier": "range",
-      "rank": 10,
+      "rank": 11,
       "categories": [
         "AI & Software"
       ],
@@ -579,7 +620,7 @@
       "title": "FinCore",
       "oneLiner": "Double-entry ledger with atomic, idempotent transfers and reconciliation.",
       "tier": "archive",
-      "rank": 11,
+      "rank": 12,
       "categories": [
         "Finance & Data"
       ],
@@ -608,7 +649,7 @@
       "title": "Regulatory RAG agent",
       "oneLiner": "Page-cited RAG over drug-discovery and regulatory PDFs, with a guarded LLM router.",
       "tier": "archive",
-      "rank": 12,
+      "rank": 13,
       "categories": [
         "AI & Software",
         "Science & Research"
@@ -638,7 +679,7 @@
       "title": "Pathout",
       "oneLiner": "Command dashboard for building evacuation: incident replay, stair loads and plan changes.",
       "tier": "archive",
-      "rank": 13,
+      "rank": 14,
       "categories": [
         "AI & Software"
       ],
@@ -658,41 +699,11 @@
       }
     },
     {
-      "slug": "evident",
-      "title": "Evident Signal Intelligence",
-      "oneLiner": "Growth-signal classification with a frozen protocol and LLM, rules and embedding baselines.",
-      "tier": "archive",
-      "rank": 14,
-      "categories": [
-        "AI & Software",
-        "Finance & Data"
-      ],
-      "competition": false,
-      "team": "Team",
-      "period": "Nov 2026",
-      "status": "Coursework",
-      "stack": [
-        "Python",
-        "Qwen",
-        "MPNet",
-        "scikit-learn"
-      ],
-      "metrics": [
-        {
-          "value": "352",
-          "label": "tests"
-        }
-      ],
-      "links": {
-        "caseStudy": "https://jacksangster03.github.io/projects/?project=evident"
-      }
-    },
-    {
       "slug": "xrpl-medisettle",
       "title": "XRPL MediSettle",
       "oneLiner": "Conditional escrow payments on the XRP Ledger testnet with a read-only dashboard.",
       "tier": "archive",
-      "rank": 15,
+      "rank": 16,
       "categories": [
         "Finance & Data"
       ],
@@ -714,7 +725,7 @@
       "title": "Briefly",
       "oneLiner": "Portfolio-aware market briefs and event alerts via Telegram and email.",
       "tier": "archive",
-      "rank": 16,
+      "rank": 17,
       "categories": [
         "Finance & Data",
         "AI & Software"
@@ -739,7 +750,7 @@
       "title": "EEG motor-imagery decoding",
       "oneLiner": "CSP + LDA brain-computer-interface pipeline across all 109 PhysioNet subjects.",
       "tier": "archive",
-      "rank": 17,
+      "rank": 18,
       "categories": [
         "Science & Research"
       ],
@@ -768,7 +779,7 @@
       "title": "Atmospheric Intelligence",
       "oneLiner": "Multi-model forecast ingestion and station verification for Madrid.",
       "tier": "archive",
-      "rank": 18,
+      "rank": 19,
       "categories": [
         "Science & Research"
       ],
@@ -796,7 +807,7 @@
       "title": "CASMI 2026 structure identification",
       "oneLiner": "Molecular structure identification from tandem mass spectra: data audit, leakage-safe folds and a reproduced FPNet baseline.",
       "tier": "archive",
-      "rank": 19,
+      "rank": 20,
       "categories": [
         "Science & Research"
       ],
@@ -824,7 +835,7 @@
       "title": "Tox21 toxicity prediction",
       "oneLiner": "Multitask neural networks against a random forest across 12 toxicity assays.",
       "tier": "archive",
-      "rank": 20,
+      "rank": 21,
       "categories": [
         "Science & Research"
       ],
@@ -848,7 +859,7 @@
       "title": "SMILES ↔ IUPAC",
       "oneLiner": "Transformer prototype with custom chemical tokenisers; GSoC 2026 proposal to DeepChem.",
       "tier": "archive",
-      "rank": 21,
+      "rank": 22,
       "categories": [
         "Science & Research"
       ],
@@ -872,7 +883,7 @@
       "title": "Ethereum Escrow",
       "oneLiner": "Solidity escrow with unit, fuzz and invariant tests in Foundry.",
       "tier": "archive",
-      "rank": 22,
+      "rank": 23,
       "categories": [
         "Finance & Data"
       ],
@@ -894,7 +905,7 @@
       "title": "MatchKey",
       "oneLiner": "AI job matching with an HR copilot and a multi-agent MCP backend.",
       "tier": "archive",
-      "rank": 23,
+      "rank": 24,
       "categories": [
         "AI & Software"
       ],
@@ -919,7 +930,7 @@
       "title": "Arcadia",
       "oneLiner": "Puzzle-gated secret-society platform built for GDG Tech Roulette.",
       "tier": "archive",
-      "rank": 24,
+      "rank": 25,
       "categories": [
         "AI & Software"
       ],
@@ -944,7 +955,7 @@
       "title": "DO EAT! rush-hour simulation",
       "oneLiner": "Interactive replay of a café rush-hour simulation for an IE group project.",
       "tier": "archive",
-      "rank": 25,
+      "rank": 26,
       "categories": [
         "Science & Research"
       ],
@@ -967,7 +978,7 @@
       "title": "GeoMadrid",
       "oneLiner": "Map quiz on official boundaries for all 179 municipalities of the Community of Madrid.",
       "tier": "archive",
-      "rank": 26,
+      "rank": 27,
       "categories": [
         "AI & Software"
       ],
@@ -984,15 +995,66 @@
         "code": "https://github.com/jacksangster03/geomadrid",
         "caseStudy": "https://jacksangster03.github.io/projects/?project=geomadrid"
       }
+    },
+    {
+      "slug": "close-the-books",
+      "title": "Close the Books",
+      "oneLiner": "Bank reconciliation against open invoices for a synthetic 17-entity group: allocation, categories and exception codes.",
+      "tier": "archive",
+      "rank": 28,
+      "categories": [
+        "Finance & Data"
+      ],
+      "competition": true,
+      "team": "Team of 5",
+      "recognition": "Participant · Talky × Anthropic Claude Code Hackathon",
+      "period": "Nov 2026",
+      "status": "Prototype",
+      "stack": [
+        "Python",
+        "pandas"
+      ],
+      "metrics": [],
+      "links": {
+        "caseStudy": "https://jacksangster03.github.io/projects/?project=close-the-books"
+      }
     }
   ],
   "activity": [
+    {
+      "slug": "talky-anthropic-hackathon-2026",
+      "title": "Claude Code Hackathon: Close the Books",
+      "result": "Participant · team of 5",
+      "date": "Nov 2026",
+      "sort": "2026-11-07",
+      "text": "One-day challenge by Talky and the Claude community with Anthropic’s support, at La Nave, Madrid: reconcile bank movements against open invoices for a synthetic industrial group and code the exceptions.",
+      "project": "close-the-books",
+      "kind": "hackathon"
+    },
+    {
+      "slug": "gsk-gateway-2026",
+      "title": "GSK × IE Biopharma & AI Gateway",
+      "result": "Team project",
+      "date": "2025 – 2026",
+      "sort": "2026-03-15",
+      "text": "Eleven-session industry gateway during the Master in Management: a team project on streamlining regulatory compliance in global clinical research.",
+      "kind": "programme"
+    },
+    {
+      "slug": "repsol-gateway-2027",
+      "title": "Energy Transformation & Circularity Gateway with Repsol",
+      "result": "In progress",
+      "date": "2026 – 2027",
+      "sort": "2026-11-20",
+      "text": "Industry project within the Master in Computer Science & Business Technology, run with Repsol. Started; outcomes to follow.",
+      "kind": "programme"
+    },
     {
       "slug": "kearney-datathon-2026",
       "title": "Kearney × IE Sustainability Datathon",
       "result": "In progress",
       "date": "Nov 2026",
-      "sort": "2026-11",
+      "sort": "2026-11-25",
       "text": "Team Tierra: zero-emission transition model for EMT Madrid’s 2,210-bus fleet, built from public data only. Every line, every depot, year by year to 2035.",
       "project": "tierra",
       "kind": "competition"

@@ -5,7 +5,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, THEMES, SANS, MONO, esc, r0, rng, brainPoints, dnaPoints, moleculePoints, proteinPoints, networkPoints, surfacePoints, sortSpatial, project, svgOpen, mix } from './lib.mjs';
 
-const W = 1400, H = 560, N = 320;
+const W = 1400, H = 560, N = 360;
 const rand = rng(20261128);
 const shapes = [
   { cap: 'the brain', pts: sortSpatial(brainPoints(N, rand)), rx: 0.12, base: 1.1, spin: 0.9 },
@@ -16,7 +16,7 @@ const shapes = [
   { cap: 'a loss surface', pts: sortSpatial(surfacePoints(N)), rx: 0.58, base: 0.7, spin: 0.35 },
 ];
 const HOLD = 6, MORPH = 1.6, PHASE = HOLD + MORPH, TOTAL = PHASE * shapes.length, SAMPLES = 6;
-const cx = 1040, cy = 268, scale = 205;
+const cx = 1040, cy = 262, scale = 225;
 const times = []; shapes.forEach((_, s) => { for (let j = 0; j < SAMPLES; j++) times.push((s * PHASE + (j / (SAMPLES - 1)) * HOLD) / TOTAL); }); times.push(1);
 const keyTimes = times.map((t) => t.toFixed(4)).join(';');
 function frames(i) {
@@ -25,7 +25,7 @@ function frames(i) {
   xs.push(xs[0]); ys.push(ys[0]);
   return { xs, ys, op: (os.reduce((a, b) => a + b, 0) / os.length).toFixed(2) };
 }
-const LINES = ['Connecting science, computation and finance.', 'Exploring intelligence, from biology to machines.', 'Building and evaluating intelligent systems.', 'Building at the intersection of science and technology.'];
+const LINES = ['Machine learning for science, health and finance.', 'Exploring how machines learn and forget.', 'From molecular structures to predictive models.', 'Building and evaluating applied AI systems.'];
 
 function build(theme) {
   const c = THEMES[theme]; const dark = theme === 'banner';
@@ -52,8 +52,7 @@ function build(theme) {
   shapes.forEach((sh, s) => { const vals = shapes.map((_, k) => (k === s ? 1 : 0)).join(';') + `;${s === 0 ? 1 : 0}`; const kt = shapes.map((_, k) => ((k * PHASE) / TOTAL).toFixed(4)).join(';') + ';1'; p.push(`<text x="${cx}" y="${H - 44}" text-anchor="middle" font-family="${MONO}" font-size="12" letter-spacing="1.5" fill="${c.faint}" opacity="0">${esc(sh.cap.toUpperCase())}<animate attributeName="opacity" values="${vals}" keyTimes="${kt}" calcMode="discrete" dur="${TOTAL}s" repeatCount="indefinite"/></text>`); });
   // particles
   const near = dark ? mix(c.accent, c.mint, 0.2) : mix(c.deep, c.accent, 0.2), far = dark ? mix(c.accent, c.bg, 0.45) : mix(c.accent, c.bg, 0.4);
-  for (let i = 0; i < N; i++) { const f = frames(i), fill = i % 17 === 0 ? c.mint : i % 2 ? near : mix(near, far, 0.5); p.push(`<circle r="${i % 7 === 0 ? 2.8 : 2.1}" fill="${fill}" opacity="${f.op}"><animate attributeName="cx" values="${f.xs.join(';')}" keyTimes="${keyTimes}" dur="${TOTAL}s" repeatCount="indefinite"/><animate attributeName="cy" values="${f.ys.join(';')}" keyTimes="${keyTimes}" dur="${TOTAL}s" repeatCount="indefinite"/></circle>`); }
-  if (dark) p.push(`<circle cx="${cx}" cy="${cy}" r="230" fill="${c.accent}" opacity=".05"><animate attributeName="r" values="220;240;220" dur="9s" repeatCount="indefinite"/></circle>`);
+  for (let i = 0; i < N; i++) { const f = frames(i), fill = i % 17 === 0 ? c.mint : i % 2 ? near : mix(near, far, 0.5); p.push(`<circle r="${i % 7 === 0 ? 3 : 2.3}" fill="${fill}" opacity="${f.op}"><animate attributeName="cx" values="${f.xs.join(';')}" keyTimes="${keyTimes}" dur="${TOTAL}s" repeatCount="indefinite"/><animate attributeName="cy" values="${f.ys.join(';')}" keyTimes="${keyTimes}" dur="${TOTAL}s" repeatCount="indefinite"/></circle>`); }
   p.push('</svg>');
   return p.join('\n');
 }

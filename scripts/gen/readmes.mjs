@@ -4,7 +4,7 @@
 import { writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, catalogue as C, esc } from './lib.mjs';
-import { TECH, ACHIEVEMENTS } from './badges.mjs';
+import { TECH, ACHIEVEMENTS, slug } from './badges.mjs';
 
 const args = process.argv.slice(2);
 const rootPick = args.includes('--root') ? Number(args[args.indexOf('--root') + 1]) : null;
@@ -317,32 +317,49 @@ ${allProjects()}
 };
 
 
-// ─── v2 helpers: badges, cards, achievements ───
-const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-const BADGE_LINK = { 'PyTorch': 'memory-lab', 'scikit-learn': 'evident', 'DeepChem': 'tox21', 'Hugging Face': 'evident', 'continual learning': 'memory-lab', 'model evaluation': 'evident', 'Python': 'memory-lab', 'SQL': 'fincore', 'TypeScript': 'argo', 'R': 'eeg', 'pandas': 'tierra', 'NumPy': 'eeg', 'PySpark': 'rag-agent', 'PostgreSQL': 'matchkey', 'DuckDB': 'atmospheric', 'RDKit': 'casmi', 'MNE': 'eeg', 'PyMOL': 'memory-lab', 'bioinformatics': 'eeg', 'enzyme kinetics': 'memory-lab', 'Ollama': 'insular', 'RAG': 'seil', 'FAISS': 'rag-agent', 'MediaPipe': 'repmint', 'FastAPI': 'fincore', 'Next.js': 'argo', 'React': 'seil', 'Supabase': 'repmint', 'pgvector': 'argo', 'Docker': 'matchkey', 'Git': 'memory-lab', 'pytest': 'atmospheric', 'DCF': 'briefly', 'comparables': 'briefly', 'portfolio optimisation': 'briefly', 'Monte Carlo': 'briefly', 'MILP': 'tierra' };
-const bpic = (rel, name, alt) => `<picture><source media="(prefers-color-scheme: dark)" srcset="${rel}badges/${name}-dark.svg"><img alt="${esc(alt)}" src="${rel}badges/${name}-light.svg" height="28"></picture>`;
+// ─── v2 helpers: brand badges, cards, achievements (theme-neutral single SVGs, so GitHub lays them out inline) ───
+const BADGE_LINK = { 'PyTorch': 'memory-lab', 'scikit-learn': 'evident', 'Hugging Face': 'evident', 'DeepChem': 'tox21', 'Ollama': 'evident', 'RAG': 'seil', 'FAISS': 'rag-agent', 'MediaPipe': 'repmint', 'Python': 'memory-lab', 'TypeScript': 'argo', 'R': 'eeg', 'SQL': 'fincore', 'NumPy': 'eeg', 'pandas': 'tierra', 'PySpark': 'rag-agent', 'PostgreSQL': 'matchkey', 'DuckDB': 'atmospheric', 'Jupyter': 'tox21', 'React': 'seil', 'Next.js': 'argo', 'FastAPI': 'fincore', 'Supabase': 'repmint', 'Docker': 'matchkey', 'Git': 'memory-lab', 'pytest': 'atmospheric', 'GitHub Actions': 'atmospheric', 'RDKit': 'casmi', 'MNE': 'eeg', 'PyMOL': 'memory-lab', 'SciPy': 'tierra', 'enzyme kinetics': 'memory-lab', 'structural biology': 'memory-lab', 'DCF': 'briefly', 'comparables': 'briefly', 'financial modelling': 'argo', 'portfolio optimisation': 'briefly', 'Monte Carlo': 'briefly', 'MILP': 'tierra' };
+const img = (rel, file, alt, h = 30) => `<img alt="${esc(alt)}" src="${rel}badges/${file}.svg" height="${h}">`;
+const linked = (href, inner) => (href ? `<a href="${href}">${inner}</a>` : inner);
+const projHref = (s) => (s && P[s] ? P[s].links.caseStudy : null);
 function toolkit2(rel) {
-  return Object.entries(TECH).map(([group, items]) => `**${group}**<br>\n` + items.map((t) => { const s = BADGE_LINK[t]; const href = s && P[s] ? P[s].links.caseStudy : null; const b = bpic(rel, slug(t), t); return href ? `<a href="${href}">${b}</a>` : b; }).join('\n')).join('\n\n');
+  return Object.entries(TECH).map(([group, items]) => `<p><b>${esc(group)}</b><br>\n${items.map(([label]) => linked(projHref(BADGE_LINK[label]), img(rel, slug(label), label))).join('\n')}</p>`).join('\n\n');
 }
-function navRow(rel) { return ['Projects', 'Research', 'Activity', 'Toolkit', 'Contact'].map((t) => `<a href="#${t.toLowerCase()}">${bpic(rel, `nav-${t.toLowerCase()}`, t)}</a>`).join('\n'); }
-function achievements2(rel) { return ACHIEVEMENTS.map((a) => bpic(rel, `ach-${slug(a.text)}`, a.text)).join('\n'); }
+const navRow = (rel) => ['Projects', 'Now', 'Research', 'Activity', 'Toolkit', 'Contact'].map((t) => `<a href="#${t.toLowerCase()}">${img(rel, `nav-${t.toLowerCase()}`, t)}</a>`).join('\n');
+function achievements2(rel) {
+  const row = (list) => `<p>\n${list.map((a) => { const b = img(rel, `ach-${slug(a.text)}`, a.text); return a.slug && P[a.slug] ? `<a href="${P[a.slug].links.caseStudy}">${b}</a>` : b; }).join('\n')}</p>`;
+  const tech = ACHIEVEMENTS.filter((a) => a.kind !== 'biz'), biz = ACHIEVEMENTS.filter((a) => a.kind === 'biz');
+  return `${row(tech)}\n<sub>Hackathons and industry challenges, all team results; each badge opens the project.</sub>\n\n${row(biz)}\n<sub>Business simulations during the Master in Management (capstone: team; Citi game: attribution to confirm).</sub>`;
+}
 function card2(rel, s) {
   const p = P[s]; const m = p.metrics.slice(0, 2).map((x) => `<b>${esc(x.value)}</b> ${esc(x.label)}`).join(' · ');
-  return `<td width="50%" valign="top">\n<a href="${p.links.caseStudy}"><img src="${rel}cards/${s}.jpg" alt="${esc(p.title)}"></a>\n<p><sub>${esc(p.categories.join(' · '))}${p.recognition ? ' · ' + esc(p.recognition.split(' (')[0]) : ''}</sub><br><b><a href="${p.links.caseStudy}">${esc(p.title)}</a></b><br>${esc(p.oneLiner)}<br>${m ? `<sub>${m}</sub><br>` : ''}<sub>${esc(p.stack.slice(0, 4).join(' · '))}</sub><br><sub>${hlinks(p)}</sub></p>\n</td>`;
+  const tag = [p.categories.join(' · '), p.recognition ? esc(p.recognition) : null].filter(Boolean).join(' · ');
+  const l = [p.links.live && `<a href="${p.links.live}">Live demo</a>`, `<a href="${p.links.caseStudy}">Case study</a>`, p.links.code && `<a href="${p.links.code}">Code</a>`].filter(Boolean).join(' · ');
+  return `<td width="50%" valign="top">\n<a href="${p.links.caseStudy}"><img src="${rel}cards/${s}.jpg" alt="${esc(p.title)}"></a>\n<p><sub>${tag}</sub><br><b><a href="${p.links.caseStudy}">${esc(p.title)}</a></b><br>${esc(p.oneLiner)}<br>${m ? `<sub>${m}</sub><br>` : ''}<sub>${esc(p.stack.slice(0, 4).join(' · '))}</sub><br><sub>${l}</sub></p>\n</td>`;
 }
 function cards2(rel, slugs) { const rows = []; for (let i = 0; i < slugs.length; i += 2) rows.push(`<tr>\n${slugs.slice(i, i + 2).map((s) => card2(rel, s)).join('\n')}\n</tr>`); return `<table>\n${rows.join('\n')}\n</table>`; }
 function archive2() { const six = new Set(['memory-lab', 'evident', 'seil', 'argo', 'sentinel', 'tierra']); return `| Project | What it is | Status | Links |\n|---|---|---|---|\n` + C.projects.filter((p) => !six.has(p.slug)).map((p) => `| **${esc(p.title)}** | ${esc(p.oneLiner)} | ${p.status} | ${links(p)} |`).join('\n'); }
+function research2() {
+  const rows = ['memory-lab', 'casmi', 'eeg', 'tox21', 'smiles-iupac'].map((s) => { const p = P[s]; const m = p.metrics[0] ? `**${esc(p.metrics[0].value)}** ${esc(p.metrics[0].label)}` : '';
+    return `| **${esc(p.title)}** | ${esc(p.oneLiner)} | ${m} | ${links(p)} |`; });
+  return `| Project | What | Result | Links |\n|---|---|---|---|\n${rows.join('\n')}`;
+}
+const nowCompact = () => C.projects.filter((p) => p.status === 'In progress').map((p) => `**[${esc(p.title)}](${p.links.caseStudy})** · ${esc(p.oneLiner)}`).join('  \n');
 function v2(theme, h, a) {
-  const entrance = theme === 'dark'
-    ? `<a href="${site}"><img alt="Jack Sangster. Connecting science, computation and finance." src="${a}entrance-banner.svg" width="100%"></a>`
-    : `<a href="${site}">${pic(a, 'entrance', 'Jack Sangster. Connecting science, computation and finance.').replace('entrance-dark.svg', 'entrance-banner.svg')}</a>`;
+  const entrance = `<a href="${site}"><img alt="Jack Sangster. Machine learning for science, health and finance." src="${a}entrance-${theme === 'dark' ? 'banner' : 'light'}.svg" width="100%"></a>`;
   return `${entrance}
 
 <p align="center">\n${navRow(a)}\n</p>
 
-Biochemistry at Imperial College London, then two master's degrees at IE University in Madrid: management with a finance focus, now computer science. I build and evaluate machine-learning systems for science, health and finance, and I keep the write-ups honest.
+Biochemistry at Imperial College London, then two master's degrees at IE University in Madrid: management with a finance focus, now computer science. I build and evaluate machine-learning systems for science, health and finance.
 
-<p align="center"><a href="${site}"><b>jacksangster03.github.io</b></a> &nbsp;·&nbsp; <a href="${C.profile.linkedin}">LinkedIn</a> &nbsp;·&nbsp; <a href="${C.profile.cv}">CV</a> &nbsp;·&nbsp; <a href="mailto:${C.profile.email}">${C.profile.email}</a></p>
+<p align="center">\n<a href="${site}">${img(a, 'icon-globe', 'Portfolio', 36)}</a>\n<a href="${C.profile.linkedin}">${img(a, 'icon-linkedin', 'LinkedIn', 36)}</a>\n<a href="https://github.com/jacksangster03">${img(a, 'icon-github', 'GitHub', 36)}</a>\n<a href="mailto:${C.profile.email}">${img(a, 'icon-gmail', 'Email', 36)}</a>\n<a href="${C.profile.cv}">${img(a, 'icon-file', 'CV', 36)}</a>\n</p>
+
+## Now
+
+<!-- now:start -->
+${nowCompact()}
+<!-- now:end -->
 
 ## Projects
 
@@ -355,63 +372,29 @@ ${archive2()}
 
 </details>
 
-## Now
-
-<!-- now:start -->
-${now}
-<!-- now:end -->
-
 ## Research
 
-${rowList(['casmi', 'eeg', 'tox21', 'smiles-iupac', 'atmospheric'])}
-
-## How it connects
-
-${pic(a, 'pathway', 'Pathway map: degrees as substrates, tools as enzymes, projects as products.')}
+${research2()}
 
 ## Activity
 
 ${achievements2(a)}
 
-<sub>Team results unless stated. Full archive with dates and photographs on <a href="${site}/activity/">the activity page</a>.</sub>
+Full archive with dates and photographs on <a href="${site}/activity/">the activity page</a>.
 
 ## Toolkit
 
-<details open>
-<summary><b>Machine learning &amp; AI</b> · continual learning, NLP, model evaluation, computer vision, RAG, local LLM inference</summary>
+${toolkit2(a)}
 
-${toolkit2(a).split('\n\n')[0]}
-
-${toolkit2(a).split('\n\n')[3]}
-
-</details>
-
-<details>
-<summary><b>Scientific computing</b> · molecules, EEG, structural biology</summary>
-
-${toolkit2(a).split('\n\n')[2]}
-
-</details>
-
-<details>
-<summary><b>Programming, data and finance</b></summary>
-
-${toolkit2(a).split('\n\n')[1]}
-
-${toolkit2(a).split('\n\n')[4]}
-
-</details>
+<sub>Each badge opens a project that used it.</sub>
 
 ## GitHub
 
-<!-- charts:start -->
-${pic(a, 'contributions', 'Contributions in the last twelve months')}
-${pic(a, 'languages', 'Languages across public repositories')}
-<!-- charts:end -->
+${pic(a, 'languages', 'Languages across public repositories, by bytes')}
 
 ## Contact
 
-<p><a href="mailto:${C.profile.email}"><b>${C.profile.email}</b></a> · <a href="${C.profile.linkedin}">LinkedIn</a> · <a href="${site}">Portfolio</a></p>
+<p>\n<a href="mailto:${C.profile.email}">${img(a, 'icon-gmail', 'Email', 36)}</a>\n<a href="${C.profile.linkedin}">${img(a, 'icon-linkedin', 'LinkedIn', 36)}</a>\n<a href="${site}">${img(a, 'icon-globe', 'Portfolio', 36)}</a>\n<a href="${C.profile.cv}">${img(a, 'icon-file', 'CV', 36)}</a>\n&nbsp; <a href="mailto:${C.profile.email}"><b>${C.profile.email}</b></a>\n</p>
 `;
 }
 concepts[6] = (h, a) => v2('dark', h, a);
