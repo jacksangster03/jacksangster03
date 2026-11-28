@@ -1,5 +1,5 @@
 // README entrance, hybrid: particles gather into each object (1.2 s), the structure fades in over them
-// (0.6 s), holds for 6 s with the particles kept as fine dots on the surface, then dissolves (1.2 s) while
+// (0.6 s), holds for 6 s with the particles faded out, then dissolves (1.2 s) while
 // the particles drift to the next object. Six objects, 54 s loop. Adaptive palettes: 'light' (pale sage)
 // and 'dark' (forest), chosen through <picture>. No captions: the README's alt text describes the objects.
 import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
@@ -66,7 +66,7 @@ function build(theme) {
   // particles: one set that travels object to object; dimmer while a structure is shown
   const near = theme === 'dark' ? o.mint : o.deep, far = theme === 'dark' ? o.accent : o.accent;
   const opT = [], opV = [];
-  OBJECTS.forEach((_, k) => { const t0 = k * CYCLE; opT.push(t0, t0 + FORM, t0 + FORM + REVEAL, t0 + FORM + REVEAL + HOLD, t0 + FORM + REVEAL + HOLD + 0.6); opV.push(1, 1, 0.42, 0.42, 1); });
+  OBJECTS.forEach((_, k) => { const t0 = k * CYCLE; opT.push(t0, t0 + FORM, t0 + FORM + REVEAL, t0 + FORM + REVEAL + HOLD, t0 + FORM + REVEAL + HOLD + 0.6); opV.push(1, 1, 0, 0, 1); });
   opT.push(TOTAL); opV.push(1);
   p.push(`<g><animate attributeName="opacity" values="${opV.join(';')}" keyTimes="${opT.map(kt).join(';')}" dur="${TOTAL}s" repeatCount="indefinite"/>`);
   for (let i = 0; i < N; i++) {
