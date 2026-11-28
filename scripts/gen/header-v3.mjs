@@ -23,14 +23,27 @@ function build(theme) {
   p.push(`<text x="78" y="118" font-family="${MONO}" font-size="12.5" letter-spacing="3" fill="${c.accentInk}">SCIENCE · AI · FINANCE</text>`);
   p.push(`<text x="76" y="236" font-family="${SANS}" font-size="104" font-weight="800" letter-spacing="-4" fill="${c.ink}">Jack<animate attributeName="opacity" values="0;1" dur=".9s" fill="freeze"/></text>`);
   p.push(`<text x="76" y="336" font-family="${SANS}" font-size="104" font-weight="800" letter-spacing="-4" fill="${c.ink}">Sangster<animate attributeName="opacity" values="0;1" dur=".9s" begin=".15s" fill="freeze"/></text>`);
-  // typing: the text is forced to the measured width (textLength), so the clip and the cursor end exactly where the glyphs do
+  // typing: the text is forced to the measured width (textLength), so the clip and the cursor end exactly where the glyphs do.
+  // Discrete opacity keyframes hold each value until the next key, so the cursor must switch to 0 at the end of the delete, not at the loop end.
   const TYPE = 2.2, HOLDT = 2.6, DEL = 0.8, GAP = 0.3, PER = TYPE + HOLDT + DEL + GAP, TT = PER * LINES.length;
   LINES.forEach((line, i) => {
-    const w = Math.round(textW(line, 22) * 0.93), t0 = i * PER;
-    const kt = [0, t0, t0 + TYPE, t0 + TYPE + HOLDT, t0 + TYPE + HOLDT + DEL, TT].map((t) => (t / TT).toFixed(4)).join(';');
-    p.push(`<clipPath id="ty${i}"><rect x="76" y="360" height="40" width="0"><animate attributeName="width" values="0;0;${w + 4};${w + 4};0;0" keyTimes="${kt}" dur="${TT}s" repeatCount="indefinite"/></rect></clipPath>`);
+    // character-stepped reveal: the clip and the cursor jump one glyph at a time (discrete keyframes), so a
+    // half-revealed first letter can never read as a second cursor, and the cursor always sits after the
+    // last whole character. Cursor hidden outside this line's window.
+    const n = line.length, w = Math.round(textW(line, 22) * 0.93), cw = w / n, t0 = i * PER;
+    const vals = [], times = [];
+    const push = (t, k) => { times.push(t); vals.push(k); };
+    push(0, 0); push(t0, 0);
+    for (let k = 1; k <= n; k++) push(t0 + (k / n) * TYPE, k);
+    push(t0 + TYPE + HOLDT, n);
+    for (let k = n - 1; k >= 0; k--) push(t0 + TYPE + HOLDT + ((n - k) / n) * DEL, k);
+    push(TT, 0);
+    const kt = times.map((t) => (t / TT).toFixed(5)).join(';');
+    const widths = vals.map((k) => (k === n ? w + 4 : Math.round(k * cw))).join(';'), xs = vals.map((k) => Math.round(80 + k * cw)).join(';');
+    const vis = times.map((t) => (t >= t0 && t < t0 + TYPE + HOLDT + DEL ? 1 : 0)); vis[vis.length - 1] = 0;
+    p.push(`<clipPath id="ty${i}"><rect x="76" y="360" height="40" width="0"><animate attributeName="width" values="${widths}" keyTimes="${kt}" calcMode="discrete" dur="${TT}s" repeatCount="indefinite"/></rect></clipPath>`);
     p.push(`<text clip-path="url(#ty${i})" x="78" y="388" font-family="${SANS}" font-size="22" font-weight="500" textLength="${w}" lengthAdjust="spacingAndGlyphs" fill="${c.muted}">${esc(line)}</text>`);
-    p.push(`<rect y="369" width="2" height="25" fill="${c.accent}" opacity="0"><animate attributeName="x" values="80;80;${80 + w};${80 + w};80;80" keyTimes="${kt}" dur="${TT}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;1;1;0" keyTimes="${kt}" calcMode="discrete" dur="${TT}s" repeatCount="indefinite"/></rect>`);
+    p.push(`<rect y="369" width="2" height="25" fill="${c.accent}" opacity="0"><animate attributeName="x" values="${xs}" keyTimes="${kt}" calcMode="discrete" dur="${TT}s" repeatCount="indefinite"/><animate attributeName="opacity" values="${vis.join(';')}" keyTimes="${kt}" calcMode="discrete" dur="${TT}s" repeatCount="indefinite"/></rect>`);
   });
   p.push(`<text x="78" y="446" font-family="${SANS}" font-size="14.5" fill="${c.muted}">Imperial College London · IE Business School · IE School of Science &amp; Technology · Madrid</text>`);
 

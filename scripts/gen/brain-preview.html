@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;font:600 14px -apple-system,Helvetica,sans-serif}.row{display:flex}.cell{position:relative;width:460px;height:460px}.cell span{position:absolute;left:12px;top:10px;opacity:.7}.light{background:#f3f7f4;color:#0e2a22}.dark{background:#0e2a22;color:#f2f7f4}canvas{display:block}</style></head><body>
+<div class="row light"><div class="cell"><canvas id="l1" width="460" height="460"></canvas><span>1 · realistic</span></div><div class="cell"><canvas id="l2" width="460" height="460"></canvas><span>2 · translucent emerald</span></div><div class="cell"><canvas id="l3" width="460" height="460"></canvas><span>3 · scientific illustration</span></div></div>
+<div class="row dark"><div class="cell"><canvas id="d1" width="460" height="460"></canvas><span>1 · realistic</span></div><div class="cell"><canvas id="d2" width="460" height="460"></canvas><span>2 · translucent emerald</span></div><div class="cell"><canvas id="d3" width="460" height="460"></canvas><span>3 · scientific illustration</span></div></div>
+<script type="module">
+import { createBrain2 } from './brain-gl2.js';
+const q = new URLSearchParams(location.search); const ry = +(q.get('ry') || 1.42), rx = +(q.get('rx') || 0.1);
+for (const t of ['light', 'dark']) for (const m of [1, 2, 3]) { const c = document.getElementById(t[0] + m); const r = await createBrain2(c, '../../data/brain6.bin'); r.render({ mode: m, theme: t, ry, rx, scale: 230, objScale: 1.0 }); }
+document.title = 'done';
+</script></body></html>
