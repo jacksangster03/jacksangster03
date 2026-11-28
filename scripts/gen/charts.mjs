@@ -48,7 +48,8 @@ function nowMd() {
   const own = events.filter((e) => e.repo.startsWith('jacksangster03/') && e.repo !== 'jacksangster03/jacksangster03').slice(0, 3);
   const lines = inProgress.map((p) => `**[${p.title}](${p.links.caseStudy})** · ${p.oneLiner}  `);
   const act = own.map((e) => `[${e.repo.split('/')[1]}](https://github.com/${e.repo})`).join(' · ');
-  return `${lines.join('\n')}\n\n<sub>Recent public activity: ${act || 'none in the last 90 days'}. Updated ${catalogue.generated}.</sub>\n`;
+  // Lines only, so the scheduled splice matches the generated README exactly (no activity footer).
+  return `${lines.join('\n')}\n`;
 }
 
 for (const t of ['light', 'dark']) { writeFileSync(join(out, `languages-${t}.svg`), langs(t)); writeFileSync(join(out, `contributions-${t}.svg`), strip(t)); }
