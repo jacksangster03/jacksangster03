@@ -34,6 +34,10 @@ jobs:
           gh api "users/${{ github.repository_owner }}/events/public?per_page=100" \
             --jq '[.[] | {type, repo: .repo.name, created_at}] | group_by(.repo) | map({repo: .[0].repo, n: length, last: (map(.created_at) | max)}) | sort_by(.last) | reverse' > data/github/events.json
           gh api graphql -f query='{ user(login:"${{ github.repository_owner }}"){ contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } } } }' > data/github/contrib.json
+      - name: Guard, no private repository data
+        run: |
+          ! grep -q '"private": true' data/github/repos.json
+          node -e 'const r=require("./data/github/repos.json"); if (r.some(x=>x.private)) { console.error("private repo in data"); process.exit(1); }'
       - name: Regenerate charts and fragments
         run: |
           node scripts/gen/charts.mjs

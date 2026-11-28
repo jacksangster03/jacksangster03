@@ -15,12 +15,12 @@ export const TECH = {
   'Finance & quantitative methods': [['DCF', null], ['comparables', null], ['financial modelling', null], ['portfolio optimisation', null], ['Monte Carlo', null], ['MILP', null]],
 };
 export const ACHIEVEMENTS = [
-  { text: '1st · Amazon Shipping Industry Challenge', kind: 'gold', slug: 'argo', team: 'team of 5' },
-  { text: '1st · IE AI Module Demo Day', kind: 'gold', slug: 'repmint', team: 'team build' },
+  { text: '1st · Amazon Shipping Industry Challenge, 240+ students', kind: 'gold', slug: 'argo', team: 'team of 5' },
+  { text: '1st · IE AI Module Demo Day, 240+ students', kind: 'gold', slug: 'repmint', team: 'team build' },
   { text: '2nd · AstraZeneca × IE Tech Impact Lab, 24 teams', kind: 'silver', slug: 'seil', team: 'team' },
-  { text: '2nd · IE Cursor AI Hackathon', kind: 'silver', slug: 'sentinel', team: 'team' },
+  { text: '2nd · IE Cursor AI Hackathon, 300+ competitors', kind: 'silver', slug: 'sentinel', team: 'team' },
   { text: 'Finalist · Tech Venture Bootcamp', kind: 'bronze', slug: 'pathout', team: 'team' },
-  { text: 'Finalist · GDG TechRoulette', kind: 'bronze', slug: 'arcadia', team: 'team' },
+  { text: 'Finalist · GDG TechRoulette, top 9 of 32 teams', kind: 'bronze', slug: 'arcadia', team: 'team' },
   { text: 'Finalist · Accenture GenAI Mavericks', kind: 'bronze', slug: 'matchkey', team: 'team' },
   { text: '1st · Citi Corporate Banking Game', kind: 'biz', slug: null, team: '' },
   { text: '1st · MiM capstone simulation', kind: 'biz', slug: null, team: 'team' },

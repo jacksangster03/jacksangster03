@@ -105,12 +105,12 @@ Biochemistry at Imperial College London, then two master's degrees at IE Univers
 ## Activity
 
 <p>
-<a href="https://jacksangster03.github.io/work/argo/"><img alt="1st · Amazon Shipping Industry Challenge" src="../../assets/badges/ach-1st-amazon-shipping-industry-challenge.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/repmint/"><img alt="1st · IE AI Module Demo Day" src="../../assets/badges/ach-1st-ie-ai-module-demo-day.svg" height="30"></a>
+<a href="https://jacksangster03.github.io/work/argo/"><img alt="1st · Amazon Shipping Industry Challenge, 240+ students" src="../../assets/badges/ach-1st-amazon-shipping-industry-challenge-240-students.svg" height="30"></a>
+<a href="https://jacksangster03.github.io/work/repmint/"><img alt="1st · IE AI Module Demo Day, 240+ students" src="../../assets/badges/ach-1st-ie-ai-module-demo-day-240-students.svg" height="30"></a>
 <a href="https://jacksangster03.github.io/work/seil/"><img alt="2nd · AstraZeneca × IE Tech Impact Lab, 24 teams" src="../../assets/badges/ach-2nd-astrazeneca-ie-tech-impact-lab-24-teams.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/work/sentinel/"><img alt="2nd · IE Cursor AI Hackathon" src="../../assets/badges/ach-2nd-ie-cursor-ai-hackathon.svg" height="30"></a>
+<a href="https://jacksangster03.github.io/work/sentinel/"><img alt="2nd · IE Cursor AI Hackathon, 300+ competitors" src="../../assets/badges/ach-2nd-ie-cursor-ai-hackathon-300-competitors.svg" height="30"></a>
 <a href="https://jacksangster03.github.io/projects/?project=pathout"><img alt="Finalist · Tech Venture Bootcamp" src="../../assets/badges/ach-finalist-tech-venture-bootcamp.svg" height="30"></a>
-<a href="https://jacksangster03.github.io/projects/?project=arcadia"><img alt="Finalist · GDG TechRoulette" src="../../assets/badges/ach-finalist-gdg-techroulette.svg" height="30"></a>
+<a href="https://jacksangster03.github.io/projects/?project=arcadia"><img alt="Finalist · GDG TechRoulette, top 9 of 32 teams" src="../../assets/badges/ach-finalist-gdg-techroulette-top-9-of-32-teams.svg" height="30"></a>
 <a href="https://jacksangster03.github.io/projects/?project=matchkey"><img alt="Finalist · Accenture GenAI Mavericks" src="../../assets/badges/ach-finalist-accenture-genai-mavericks.svg" height="30"></a></p>
 <sub>Hackathons and industry challenges, all team results; each badge opens the project.</sub>
 
