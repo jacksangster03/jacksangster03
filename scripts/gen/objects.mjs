@@ -165,7 +165,7 @@ export function brainMeshSVG(S, theme, view = { ry: 1.42, rx: 0.08 }, edges = tr
       const facing = -nz; if (facing < 0) continue;
       const light = Math.max(0, Math.min(1, 0.22 + 0.78 * (-nx * 0.3 + ny * 0.45 + facing * 0.75)));
       const su = (hm.sulc[a] + hm.sulc[b] + hm.sulc[d]) / 3; const sul = Math.max(0, Math.min(1, (su + 0.4) / 1.4));
-      const base = mix(theme === 'dark' ? c.mint : c.pale, c.accent, 0.15 + sul * 0.75); const col = mix(mix(c.deep, base, 0.35), base, light);
+      const base = mix(theme === 'dark' ? c.mint : c.pale, theme === 'dark' ? c.deep : c.accent, 0.1 + sul * 0.95); const col = mix(mix(c.deep, base, 0.25), base, Math.pow(light, 0.8));
       const P = [V[a], V[b], V[d]]; const z = (P[0].z + P[1].z + P[2].z) / 3;
       tris.push({ z, s: `<polygon points="${r1(P[0].x)},${r1(P[0].y)} ${r1(P[1].x)},${r1(P[1].y)} ${r1(P[2].x)},${r1(P[2].y)}" fill="${col}"${edges ? ` stroke="${col}" stroke-width=".6"` : ''}/>` });
     }
@@ -176,7 +176,6 @@ export function brainMeshSVG(S, theme, view = { ry: 1.42, rx: 0.08 }, edges = tr
 
 export const OBJECTS = [
   { key: 'brain', caption: 'The brain', svg: brainMeshSVG },
-  { key: 'brain-splat', caption: 'The brain (splats)', svg: brainSVG },
   { key: 'dna', caption: 'DNA', svg: dnaSVG },
   { key: 'dopamine', caption: 'Dopamine', svg: dopamineSVG },
   { key: 'protein', caption: 'Choline kinase β, PDB 3FEG', svg: proteinSVG },
