@@ -6,6 +6,7 @@ import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, THEMES, SANS, MONO, esc, r1, rng, svgOpen, mix } from './lib.mjs';
 import { OBJECTS, networkLayout, lossPathSVG, OBJ_PAL } from './objects.mjs';
+import { readFileSync } from 'node:fs';
 import { textW } from './badges.mjs';
 
 const W = 1400, H = 560, S = 420, N = 440;
@@ -44,6 +45,14 @@ function build(theme) {
     const vals = ['0', '0', '1', '1', '0', '0'];
     if (k === 0) { times.splice(1, 0, 0.0001); vals.splice(1, 0, '0'); }
     let inner = ob.svg(S, theme);
+    if (ob.key === 'brain') {
+      // pre-rendered WebGL frames (same renderer as the website), one WebP strip stepping through 36 views over the hold
+      const strip = readFileSync(join(ROOT, 'data', 'frames', `brain-strip-${theme}.txt`), 'utf8').trim(); const NF = 36, BS = Math.round(S * 1.12), off = Math.round((S - BS) / 2);
+      const xs = Array.from({ length: NF }, (_, k) => off - k * BS).join(';'), kts = Array.from({ length: NF }, (_, k) => (k / NF).toFixed(4)).join(';');
+      inner = `<clipPath id="brainclip"><rect x="${off}" y="${off}" width="${BS}" height="${BS}"/></clipPath><g clip-path="url(#brainclip)"><image href="${strip}" x="${off}" y="${off}" width="${BS * NF}" height="${BS}" preserveAspectRatio="none"><animate attributeName="x" values="${xs}" keyTimes="${kts}" calcMode="discrete" dur="${HOLD + REVEAL}s" repeatCount="indefinite"/></image></g>`;
+    }
+    // subtle motion while the molecules hold: a slow sway about the centre
+    if (ob.key === 'dna' || ob.key === 'dopamine' || ob.key === 'protein') inner = `<g><animateTransform attributeName="transform" type="rotate" values="-2.5 ${S / 2} ${S / 2};2.5 ${S / 2} ${S / 2};-2.5 ${S / 2} ${S / 2}" dur="7s" repeatCount="indefinite"/>${inner}</g>`;
     if (ob.key === 'network') { // signals travelling along a few connections
       const nodes = networkLayout(S); const sig = []; let n = 0;
       for (let li = 0; li < nodes.length - 1 && n < 14; li++) for (const a of nodes[li]) for (const b of nodes[li + 1]) { if (rand() < 0.09 && n < 14) { n++; sig.push(`<circle r="${r1(S * 0.011)}" fill="${o.white}" stroke="${o.accent}" stroke-width="${r1(S * 0.004)}"><animateMotion dur="${(1.4 + rand() * 1.2).toFixed(2)}s" begin="${(rand() * 2).toFixed(2)}s" repeatCount="indefinite" path="M${r1(a.x)} ${r1(a.y)} L${r1(b.x)} ${r1(b.y)}"/></circle>`); } }
