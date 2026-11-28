@@ -46,7 +46,7 @@ function strip(theme) {
 function nowMd() {
   const inProgress = catalogue.projects.filter((p) => p.status === 'In progress');
   const own = events.filter((e) => e.repo.startsWith('jacksangster03/') && e.repo !== 'jacksangster03/jacksangster03').slice(0, 3);
-  const lines = inProgress.map((p) => `- **${p.title}**: ${p.oneLiner} [→](${p.links.caseStudy})`);
+  const lines = inProgress.map((p) => `**[${p.title}](${p.links.caseStudy})** · ${p.oneLiner}  `);
   const act = own.map((e) => `[${e.repo.split('/')[1]}](https://github.com/${e.repo})`).join(' · ');
   return `${lines.join('\n')}\n\n<sub>Recent public activity: ${act || 'none in the last 90 days'}. Updated ${catalogue.generated}.</sub>\n`;
 }
