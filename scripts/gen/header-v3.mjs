@@ -60,7 +60,7 @@ function build(theme) {
     let inner = ob.svg(S, theme);
     if (ob.key === 'brain') {
       // the translucent brain render (data/frames/brain-{theme}.webp, transparent), floating: a slow drift and a gentle breathing scale
-      const b64 = readFileSync(join(ROOT, 'data', 'frames', `brain-${theme}.webp`)).toString('base64'); const BS = Math.round(S * 1.08 * 0.8), off = Math.round((S - BS) / 2);
+      const b64 = readFileSync(join(ROOT, 'data', 'frames', `brain-${theme}.webp`)).toString('base64'); const BS = Math.round(S * 0.93 * 0.8), off = Math.round((S - BS) / 2);
       inner = `<g><animateTransform attributeName="transform" type="translate" values="0 0;4 -7;-3 5;0 0" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/><image href="data:image/webp;base64,${b64}" x="${off}" y="${off}" width="${BS}" height="${BS}"><animateTransform attributeName="transform" type="scale" additive="sum" values="1;1.012;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></image></g>`;
     }
     // subtle motion while the molecules hold: a slow sway about the centre
