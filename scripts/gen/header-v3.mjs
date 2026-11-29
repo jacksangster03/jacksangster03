@@ -60,7 +60,7 @@ function build(theme) {
     let inner = ob.svg(S, theme);
     if (ob.key === 'brain') {
       // the translucent brain render (data/frames/brain-{theme}.webp, transparent), floating: a slow drift and a gentle breathing scale
-      const b64 = readFileSync(join(ROOT, 'data', 'frames', `brain-${theme}.webp`)).toString('base64'); const BS = Math.round(S * 1.08), off = Math.round((S - BS) / 2);
+      const b64 = readFileSync(join(ROOT, 'data', 'frames', `brain-${theme}.webp`)).toString('base64'); const BS = Math.round(S * 1.08 * 0.8), off = Math.round((S - BS) / 2);
       inner = `<g><animateTransform attributeName="transform" type="translate" values="0 0;4 -7;-3 5;0 0" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/><image href="data:image/webp;base64,${b64}" x="${off}" y="${off}" width="${BS}" height="${BS}"><animateTransform attributeName="transform" type="scale" additive="sum" values="1;1.012;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></image></g>`;
     }
     // subtle motion while the molecules hold: a slow sway about the centre
@@ -89,7 +89,7 @@ function build(theme) {
       ts.push(t0, t0 + FORM, t0 + FORM + REVEAL + HOLD, t0 + CYCLE); xs.push(s0.x, a.x, a.x, s1.x); ys.push(s0.y, a.y, a.y, s1.y); });
     const X = xs.map((v) => Math.round(v)).join(';'), Y = ys.map((v) => Math.round(v)).join(';'), K = ts.map(kt).join(';');
     const d = anchors[0][i].d; const fill = i % 13 === 0 ? (theme === 'dark' ? o.white : o.accent) : mix(far, near, 0.3 + d * 0.5);
-    p.push(`<circle r="${i % 5 === 0 ? 2.6 : 1.9}" fill="${fill}" opacity="${(0.55 + d * 0.4).toFixed(2)}"><animate attributeName="cx" values="${X}" keyTimes="${K}" dur="${TOTAL}s" repeatCount="indefinite"/><animate attributeName="cy" values="${Y}" keyTimes="${K}" dur="${TOTAL}s" repeatCount="indefinite"/></circle>`);
+    p.push(`<circle r="${i % 5 === 0 ? 2.1 : 1.6}" fill="${fill}" opacity="${(0.55 + d * 0.4).toFixed(2)}"><animate attributeName="cx" values="${X}" keyTimes="${K}" dur="${TOTAL}s" repeatCount="indefinite"/><animate attributeName="cy" values="${Y}" keyTimes="${K}" dur="${TOTAL}s" repeatCount="indefinite"/></circle>`);
   }
   p.push('</g></g></svg>');
   return p.join('\n');
