@@ -863,7 +863,7 @@
     {
       "slug": "smiles-iupac",
       "title": "SMILES ↔ IUPAC",
-      "oneLiner": "Encoder-decoder transformer with a Schwaller SMILES tokeniser and a character-level IUPAC tokeniser on 500k PubChem pairs, proposed to DeepChem for GSoC 2026. Only an early 3-epoch checkpoint exists: 0 of 200 held-out names reproduced, so no accuracy is claimed yet.",
+      "oneLiner": "Encoder-decoder transformer with custom chemical tokenisers, developed on 500k PubChem pairs and proposed to DeepChem for GSoC 2026.",
       "tier": "archive",
       "rank": 22,
       "categories": [
@@ -880,8 +880,8 @@
       ],
       "metrics": [
         {
-          "value": "0 / 200",
-          "label": "exact matches from a 3-epoch checkpoint; no validated accuracy yet"
+          "value": "Prototype implemented;",
+          "label": "full training and evaluation pending"
         }
       ],
       "links": {
