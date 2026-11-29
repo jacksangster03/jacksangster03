@@ -23,7 +23,7 @@ export const ACHIEVEMENTS = [
   { result: 'Finalist', kind: 'plain', event: 'IE Tech Venture Bootcamp', detail: 'Pathout', slug: 'pathout' },
   { result: 'Finalist', kind: 'plain', event: 'Accenture GenAI Mavericks', detail: 'MatchKey', slug: 'matchkey' },
   { result: 'Finalist', kind: 'plain', event: "Queen's Tower Capital stock pitch", detail: 'Long ARE, 24% implied upside', slug: null },
-  { result: '1st place', kind: 'gold', event: 'Citi Corporate Banking Game', detail: 'IE Business School', slug: null },
+  { result: '1st place', kind: 'gold', event: 'Citi Corporate Banking Game', detail: 'IE Business School · team', slug: null },
   { result: '1st place', kind: 'gold', event: 'IE MiM capstone simulation', detail: 'Team', slug: null },
 ];
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');

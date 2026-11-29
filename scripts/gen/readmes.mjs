@@ -356,7 +356,7 @@ function v2(theme, h, a) {
 
 <p align="center">${navRow()}</p>
 
-Biochemistry at Imperial College London, then two master's degrees at IE University in Madrid: management with a finance focus, now computer science. I build and evaluate machine-learning systems for science, health and finance.
+Biochemistry at Imperial College London, followed by a dual degree at IE University in Madrid in Management (Finance & Investments) and Computer Science & Business Technology. I build and evaluate machine learning systems for science, health and finance.
 
 <p align="center">\n${contactIcons(a)}\n</p>
 

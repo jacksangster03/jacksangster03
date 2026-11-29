@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28",
+  "generated": "2026-11-29",
   "profile": {
     "name": "Jack Sangster",
     "tagline": "Applied AI, machine learning and scientific computing.",
@@ -51,7 +51,8 @@
     {
       "result": "1st",
       "event": "Citi Corporate Banking Game",
-      "detail": "IE Business School"
+      "detail": "IE Business School",
+      "team": "Team"
     },
     {
       "result": "1st",
@@ -159,8 +160,8 @@
     "English (native)",
     "Spanish (native)",
     "German (intermediate)",
-    "French (beginner)",
-    "Russian (beginner)"
+    "Russian (basic)",
+    "French (basic)"
   ],
   "projects": [
     {
@@ -1112,10 +1113,10 @@
     {
       "slug": "citi-banking-game-2026",
       "title": "Citi Corporate Banking Game",
-      "result": "1st place",
+      "result": "1st place · team",
       "date": "2026",
       "sort": "2026-05",
-      "text": "Corporate lending and client portfolio simulation at IE Business School.",
+      "text": "Corporate lending and client portfolio simulation at IE Business School. Team result.",
       "kind": "competition"
     },
     {

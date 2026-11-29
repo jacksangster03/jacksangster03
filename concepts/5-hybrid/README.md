@@ -71,7 +71,7 @@
 |---|---|---|---|
 | **1st** | IE × Amazon Shipping Industry Challenge 2026 | Team of 5 | [Argo](https://jacksangster03.github.io/work/argo/) |
 | **1st** | IE AI Module Demo Day 2026 | Team build | [RepMint](https://jacksangster03.github.io/work/repmint/) |
-| **1st** | Citi Corporate Banking Game |  | IE Business School |
+| **1st** | Citi Corporate Banking Game | Team | IE Business School |
 | **1st** | IE MiM Capstone Simulation |  | Cross-functional business simulation |
 | **2nd** | AstraZeneca × IE Tech Impact Lab 2026 | Team | [SEIL](https://jacksangster03.github.io/work/seil/) |
 | **2nd** | IE Cursor AI Hackathon 2026 | Team | [Sentinel](https://jacksangster03.github.io/work/sentinel/) |
@@ -112,7 +112,7 @@
 - **Master in Management, Finance &amp; Investments**, IE Business School, IE University, 2025 – 2026
 - **BSc Biochemistry**, Imperial College London, 2022 – 2025
 
-**Languages:** English (native) · Spanish (native) · German (intermediate) · French (beginner) · Russian (beginner)
+**Languages:** English (native) · Spanish (native) · German (intermediate) · Russian (basic) · French (basic)
 
 <details>
 <summary><b>Appendix A. All 27 projects</b></summary>

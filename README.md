@@ -2,7 +2,7 @@
 
 <p align="center"><a href="#current-work">Current work</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="#research">Research</a> &nbsp;·&nbsp; <a href="#activity">Activity</a> &nbsp;·&nbsp; <a href="#toolkit">Toolkit</a> &nbsp;·&nbsp; <a href="#contact">Contact</a></p>
 
-Biochemistry at Imperial College London, then two master's degrees at IE University in Madrid: management with a finance focus, now computer science. I build and evaluate machine-learning systems for science, health and finance.
+Biochemistry at Imperial College London, followed by a dual degree at IE University in Madrid in Management (Finance & Investments) and Computer Science & Business Technology. I build and evaluate machine learning systems for science, health and finance.
 
 <p align="center">
 <a href="https://jacksangster03.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/icon-globe-dark.svg"><img alt="Portfolio" src="assets/badges/icon-globe-light.svg" height="28"></picture></a>
@@ -110,7 +110,7 @@ Biochemistry at Imperial College London, then two master's degrees at IE Univers
 <tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/res-finalist-dark.svg"><img alt="Finalist" src="assets/badges/res-finalist-light.svg" height="22"></picture></td><td><a href="https://jacksangster03.github.io/projects/?project=pathout"><b>IE Tech Venture Bootcamp</b></a></td><td><sub>Pathout</sub></td></tr>
 <tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/res-finalist-dark.svg"><img alt="Finalist" src="assets/badges/res-finalist-light.svg" height="22"></picture></td><td><a href="https://jacksangster03.github.io/projects/?project=matchkey"><b>Accenture GenAI Mavericks</b></a></td><td><sub>MatchKey</sub></td></tr>
 <tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/res-finalist-dark.svg"><img alt="Finalist" src="assets/badges/res-finalist-light.svg" height="22"></picture></td><td><b>Queen's Tower Capital stock pitch</b></td><td><sub>Long ARE, 24% implied upside</sub></td></tr>
-<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/res-1st-place-dark.svg"><img alt="1st place" src="assets/badges/res-1st-place-light.svg" height="22"></picture></td><td><b>Citi Corporate Banking Game</b></td><td><sub>IE Business School</sub></td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/res-1st-place-dark.svg"><img alt="1st place" src="assets/badges/res-1st-place-light.svg" height="22"></picture></td><td><b>Citi Corporate Banking Game</b></td><td><sub>IE Business School · team</sub></td></tr>
 <tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/res-1st-place-dark.svg"><img alt="1st place" src="assets/badges/res-1st-place-light.svg" height="22"></picture></td><td><b>IE MiM capstone simulation</b></td><td><sub>Team</sub></td></tr>
 </table>
 
