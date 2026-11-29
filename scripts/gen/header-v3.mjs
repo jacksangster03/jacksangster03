@@ -1,6 +1,4 @@
-// README entrance, hybrid: particles gather into each object (1.2 s), the animated structure fades in over them
-// (0.6 s), holds for 6 s with the particles faded out, then dissolves (1.2 s) while
-// the particles drift to the next object. Six objects, 54 s loop. Adaptive palettes: 'light' (pale sage)
+// README entrance: six animated objects, each held 6 s, joined by continuous 1.8 s particle transformations (46.8 s loop). Adaptive palettes: 'light' (pale sage)
 // and 'dark' (forest), chosen through <picture>. No captions: the README's alt text describes the objects.
 import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
@@ -12,7 +10,11 @@ import { dnaAnim, dopamineAnim, networkAnim, lossAnim, proteinAnim, brainAnim } 
 
 const W = 1400, H = 560, S = 420, N = 440;
 const OX = 1040 - S / 2, OY = 268 - S / 2;
-const FORM = 1.2, REVEAL = 0.6, HOLD = 6, DISSOLVE = 1.2, CYCLE = FORM + REVEAL + HOLD + DISSOLVE, TOTAL = CYCLE * OBJECTS.length;
+// Timeline: each object holds for HOLD s, then one continuous T s transformation carries its particles into the next
+// object: the outgoing structure dissolves over 0–35 %, particles fly 15–80 % (each a little offset, on a bent path),
+// the incoming structure materialises 55–100 %, the last particles settle and fade 80–100 %. Loop opens on the first
+// object fully formed and closes with the last transition back into it, so the seam is invisible.
+const HOLD = 6, T = 1.8, CYCLE = HOLD + T, TOTAL = CYCLE * OBJECTS.length, DISS = 0.35, FLY0 = 0.15, FLY1 = 0.8, IN0 = 0.55, SETTLE = 0.8, JIT = 0.14;
 const LINES = ['Machine learning for science, health and finance.', 'Exploring how machines learn and forget.', 'From molecular structures to predictive models.', 'Building and evaluating applied AI systems.'];
 const ALT = 'Jack Sangster. Six scientific objects assembled from particles in turn: the human brain, a DNA double helix, dopamine, choline kinase beta (PDB 3FEG), a neural network and gradient descent on a loss surface.';
 
@@ -52,32 +54,34 @@ function build(theme) {
   const anchors = OBJECTS.map((ob) => ob.particles(S, N, rand));
   const kt = (t) => (t / TOTAL).toFixed(4);
   p.push(`<g transform="translate(${OX} ${OY})">`);
-  // structures, each with its opacity window
+  // structures: hold k runs from Hk to Hk+HOLD; the transition k→k+1 follows. Materialise during the end of the
+  // previous transition (Hk-0.45T..Hk), dissolve at the start of the next (Hk+HOLD..+0.35T). Object 0 wraps.
+  const T0 = (1 - IN0) * T; // motion phase at which the designed view is shown (hold start), see motion.mjs
   OBJECTS.forEach((ob, k) => {
-    const t0 = k * CYCLE;
-    const times = [0, t0 + FORM, t0 + FORM + REVEAL, t0 + FORM + REVEAL + HOLD, t0 + FORM + REVEAL + HOLD + 0.6, TOTAL];
-    const vals = ['0', '0', '1', '1', '0', '0'];
-    if (k === 0) { times.splice(1, 0, 0.0001); vals.splice(1, 0, '0'); }
-    // animated objects (motion.mjs): keyframed rotations on the 9 s cycle, the designed view at the start of the hold
-    const T0 = FORM + REVEAL;
+    const Hk = k * CYCLE, times = [], vals = [];
+    if (k === 0) { times.push(0, HOLD, HOLD + DISS * T, TOTAL - T0, TOTAL); vals.push(1, 1, 0, 0, 1); }
+    else { times.push(0, Hk - T0, Hk, Hk + HOLD, Hk + HOLD + DISS * T, TOTAL); vals.push(0, 0, 1, 1, 0, 0); }
     const inner = ob.key === 'brain' ? brainAnim(S, theme) : ob.key === 'dna' ? dnaAnim(S, theme, CYCLE, T0) : ob.key === 'dopamine' ? dopamineAnim(S, theme, CYCLE, T0) : ob.key === 'protein' ? proteinAnim(S, theme) : ob.key === 'network' ? networkAnim(S, theme, CYCLE, T0, rand) : lossAnim(S, theme, CYCLE, T0);
-    p.push(`<g opacity="0"><animate attributeName="opacity" values="${vals.join(';')}" keyTimes="${times.map(kt).join(';')}" dur="${TOTAL}s" repeatCount="indefinite"/>${inner}</g>`);
+    // the object's own animations run on the object cycle, offset so that phase 0 is where it begins to materialise and the designed view (phase T0) lands on the hold start
+    const innerT = inner.replace(/repeatCount="indefinite"/g, `begin="-${T0.toFixed(2)}s" repeatCount="indefinite"`);
+    p.push(`<g opacity="${k === 0 ? 1 : 0}"><animate attributeName="opacity" values="${vals.join(';')}" keyTimes="${times.map(kt).join(';')}" calcMode="spline" keySplines="${times.slice(1).map(() => '.4 0 .6 1').join(';')}" dur="${TOTAL}s" repeatCount="indefinite"/>${innerT}</g>`);
   });
-  // particles: one set that travels object to object; dimmer while a structure is shown
-  const near = theme === 'dark' ? o.mint : o.deep, far = theme === 'dark' ? o.accent : o.accent;
-  const opT = [], opV = [];
-  OBJECTS.forEach((_, k) => { const t0 = k * CYCLE; opT.push(t0, t0 + FORM, t0 + FORM + REVEAL, t0 + FORM + REVEAL + HOLD, t0 + FORM + REVEAL + HOLD + 0.6); opV.push(1, 1, 0, 0, 1); });
-  opT.push(TOTAL); opV.push(1);
-  p.push(`<g><animate attributeName="opacity" values="${opV.join(';')}" keyTimes="${opT.map(kt).join(';')}" dur="${TOTAL}s" repeatCount="indefinite"/>`);
+  // particles: one persistent set. Hidden on each hold; during transition k→k+1 they appear on the dissolving object,
+  // leave with a small per-particle delay along a gently bent path, and fade as the incoming structure takes over.
+  const near = theme === 'dark' ? o.mint : o.deep, far = o.accent;
+  const opT = [0], opV = [0];
+  OBJECTS.forEach((_, k) => { const t0 = k * CYCLE + HOLD; opT.push(t0, t0 + DISS * 0.9 * T, t0 + SETTLE * T, t0 + T); opV.push(0, 1, 1, 0); });
+  p.push(`<g opacity="0"><animate attributeName="opacity" values="${opV.join(';')}" keyTimes="${opT.map(kt).join(';')}" dur="${TOTAL}s" repeatCount="indefinite"/>`);
+  const EASE = '.42 0 .58 1', LIN = '0 0 1 1';
   for (let i = 0; i < N; i++) {
-    const xs = [], ys = [], ts = [];
-    const scatter = (k) => { const a = anchors[k][i], b = anchors[(k + 1) % OBJECTS.length][i]; const ang = rand() * Math.PI * 2, r = 40 + rand() * 90; return { x: (a.x + b.x) / 2 + Math.cos(ang) * r, y: (a.y + b.y) / 2 + Math.sin(ang) * r }; };
-    const scat = OBJECTS.map((_, k) => scatter(k));
-    OBJECTS.forEach((_, k) => { const t0 = k * CYCLE, a = anchors[k][i], s0 = scat[(k + OBJECTS.length - 1) % OBJECTS.length], s1 = scat[k];
-      ts.push(t0, t0 + FORM, t0 + FORM + REVEAL + HOLD, t0 + CYCLE); xs.push(s0.x, a.x, a.x, s1.x); ys.push(s0.y, a.y, a.y, s1.y); });
-    const X = xs.map((v) => Math.round(v)).join(';'), Y = ys.map((v) => Math.round(v)).join(';'), K = ts.map(kt).join(';');
+    const j = rand(), bend = (rand() - 0.5) * 0.24; const xs = [], ys = [], ts = [], sp = [];
+    OBJECTS.forEach((_, k) => { const a = anchors[k][i], b = anchors[(k + 1) % OBJECTS.length][i]; const t0 = k * CYCLE + HOLD, s0 = t0 + (FLY0 + JIT * j) * T, s1 = t0 + (FLY1 - JIT * 0.5 + JIT * j) * T, sm = (s0 + s1) / 2;
+      const dx = b.x - a.x, dy = b.y - a.y; const mxp = a.x + dx / 2 - dy * bend, myp = a.y + dy / 2 + dx * bend;
+      ts.push(k * CYCLE, s0, sm, s1); xs.push(a.x, a.x, mxp, b.x); ys.push(a.y, a.y, myp, b.y); sp.push(LIN, EASE, EASE, LIN); });
+    ts.push(TOTAL); xs.push(anchors[0][i].x); ys.push(anchors[0][i].y);
+    const X = xs.map((v) => Math.round(v)).join(';'), Y = ys.map((v) => Math.round(v)).join(';'), K = ts.map(kt).join(';'), KS = sp.join(';');
     const d = anchors[0][i].d; const fill = i % 13 === 0 ? (theme === 'dark' ? o.white : o.accent) : mix(far, near, 0.3 + d * 0.5);
-    p.push(`<circle r="${i % 5 === 0 ? 2.1 : 1.6}" fill="${fill}" opacity="${(0.55 + d * 0.4).toFixed(2)}"><animate attributeName="cx" values="${X}" keyTimes="${K}" dur="${TOTAL}s" repeatCount="indefinite"/><animate attributeName="cy" values="${Y}" keyTimes="${K}" dur="${TOTAL}s" repeatCount="indefinite"/></circle>`);
+    p.push(`<circle r="${i % 5 === 0 ? 2.1 : 1.6}" fill="${fill}" opacity="${(0.55 + d * 0.4).toFixed(2)}"><animate attributeName="cx" values="${X}" keyTimes="${K}" calcMode="spline" keySplines="${KS}" dur="${TOTAL}s" repeatCount="indefinite"/><animate attributeName="cy" values="${Y}" keyTimes="${K}" calcMode="spline" keySplines="${KS}" dur="${TOTAL}s" repeatCount="indefinite"/></circle>`);
   }
   p.push('</g></g></svg>');
   return p.join('\n');

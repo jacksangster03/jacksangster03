@@ -16,6 +16,7 @@ const K = 24;
 const phases = (cycle, k = K) => Array.from({ length: k + 1 }, (_, i) => (i / k) * cycle);
 const r0 = (n) => Math.round(n);
 const vals = (arr) => arr.map((v) => (typeof v === 'number' ? r0(v) : v)).join(';');
+// every object animation shares the object cycle; the hold begins T0 into it, so the designed view sits at phase t0
 const anim = (attr, values, cycle, extra = '') => `<animate attributeName="${attr}" values="${vals(values)}" dur="${cycle}s" repeatCount="indefinite"${extra}/>`;
 
 // ─── DNA: a genuine turn about the helix axis (18 s per revolution), strands as chunked polylines with
