@@ -184,10 +184,11 @@ export function brainMeshSVG(S, theme, view = { ry: 1.42, rx: 0.08 }, particles 
 // ─── Particle anchors: 2-D points on each finished structure (same views and scales as the renderers), so the
 // particle layer can gather onto the structure and stay on it as fine dots ───
 function pick(arr, n, rand) { const out = []; for (let i = 0; i < n; i++) out.push(arr[Math.floor(rand() * arr.length)]); return out; }
-export function brainParticles(S, n, rand, view = { ry: 1.42, rx: 0.08 }) {
-  const cx = S / 2, cy = S / 2, sc = S * 0.47, out = [];
-  for (let i = 0; i < brainData.n && out.length < n * 3; i++) { const nr = rot(brainData.nrm[i], view.ry, view.rx); if (-nr[2] < 0.1) continue; const q = project(brainData.pts[i], view.ry, view.rx, cx, cy, sc); out.push({ x: q.x, y: q.y, d: q.depth }); }
-  return pick(out, n, rand);
+export const brainAnchors = JSON.parse(readFileSync(join(ROOT, 'data', 'brain-anchors.json'), 'utf8'));
+export function brainParticles(S, n, rand) {
+  // anchors sampled from the brain image's silhouette (unit square, y up), placed where the image sits in the box
+  const BS = S * 1.08, cx = S / 2, cy = S / 2; const pts = brainAnchors.pts;
+  return Array.from({ length: n }, () => { const p = pts[Math.floor(rand() * pts.length)]; return { x: cx + p[0] * BS / 2, y: cy - p[1] * BS / 2, d: 0.5 + rand() * 0.5 }; });
 }
 export function dnaParticles(S, n, rand, view = { ry: 0.35, rx: 0.12 }) {
   const cx = S / 2, cy = S / 2, sc = S * 0.46, turns = 1.9, R = 0.3, H = 1.55, out = [];

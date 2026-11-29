@@ -59,10 +59,9 @@ function build(theme) {
     if (k === 0) { times.splice(1, 0, 0.0001); vals.splice(1, 0, '0'); }
     let inner = ob.svg(S, theme);
     if (ob.key === 'brain') {
-      // pre-rendered WebGL frames (same renderer as the website), one WebP strip stepping through 36 views over the hold
-      const strip = readFileSync(join(ROOT, 'data', 'frames', `brain-strip-${theme}.txt`), 'utf8').trim(); const NF = 36, BS = Math.round(S * 1.12), off = Math.round((S - BS) / 2);
-      const xs = Array.from({ length: NF }, (_, k) => off - k * BS).join(';'), kts = Array.from({ length: NF }, (_, k) => (k / NF).toFixed(4)).join(';');
-      inner = `<clipPath id="brainclip"><rect x="${off}" y="${off}" width="${BS}" height="${BS}"/></clipPath><g clip-path="url(#brainclip)"><image href="${strip}" x="${off}" y="${off}" width="${BS * NF}" height="${BS}" preserveAspectRatio="none"><animate attributeName="x" values="${xs}" keyTimes="${kts}" calcMode="discrete" dur="${HOLD + REVEAL}s" repeatCount="indefinite"/></image></g>`;
+      // the translucent brain render (data/frames/brain-{theme}.webp, transparent), floating: a slow drift and a gentle breathing scale
+      const b64 = readFileSync(join(ROOT, 'data', 'frames', `brain-${theme}.webp`)).toString('base64'); const BS = Math.round(S * 1.08), off = Math.round((S - BS) / 2);
+      inner = `<g><animateTransform attributeName="transform" type="translate" values="0 0;4 -7;-3 5;0 0" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/><image href="data:image/webp;base64,${b64}" x="${off}" y="${off}" width="${BS}" height="${BS}"><animateTransform attributeName="transform" type="scale" additive="sum" values="1;1.012;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></image></g>`;
     }
     // subtle motion while the molecules hold: a slow sway about the centre
     if (ob.key === 'dna' || ob.key === 'dopamine' || ob.key === 'protein') inner = `<g><animateTransform attributeName="transform" type="rotate" values="-2.5 ${S / 2} ${S / 2};2.5 ${S / 2} ${S / 2};-2.5 ${S / 2} ${S / 2}" dur="7s" repeatCount="indefinite"/>${inner}</g>`;
