@@ -347,7 +347,8 @@ function research2() {
   return `| Project | What | Result | Links |\n|---|---|---|---|\n${rows.join('\n')}`;
 }
 const nowCompact = () => C.projects.filter((p) => p.status === 'In progress').map((p) => `**[${esc(p.title)}](${p.links.caseStudy})** · ${esc(p.oneLiner)}`).join('  \n');
-const contactIcons = (rel) => [[site, 'globe', 'Portfolio'], [C.profile.linkedin, 'linkedin', 'LinkedIn'], ['https://github.com/jacksangster03', 'github', 'GitHub'], [`mailto:${C.profile.email}`, 'gmail', 'Email'], [C.profile.cv, 'file', 'CV']].map(([h, k, alt]) => `<a href="${h}">${bimg(rel, `icon-${k}`, alt, 28)}</a>`).join('\n&nbsp;&nbsp;\n');
+// no GitHub icon: the README already lives on the profile
+const contactIcons = (rel) => [[site, 'globe', 'Portfolio'], [C.profile.linkedin, 'linkedin', 'LinkedIn'], [`mailto:${C.profile.email}`, 'gmail', 'Email'], [C.profile.cv, 'file', 'CV']].map(([h, k, alt]) => `<a href="${h}">${bimg(rel, `icon-${k}`, alt, 28)}</a>`).join('\n&nbsp;&nbsp;\n');
 
 function v2(theme, h, a) {
   // single line on purpose: GitHub's renderer ejects a multi-line <picture> out of an inline link

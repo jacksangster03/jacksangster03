@@ -834,7 +834,7 @@
     {
       "slug": "tox21",
       "title": "Tox21 toxicity prediction",
-      "oneLiner": "Multitask neural networks against a random forest across 12 toxicity assays.",
+      "oneLiner": "DeepChem multitask network against a per-task random forest on 12 Tox21 assays, scaffold split: mean test ROC-AUC 0.69 vs 0.70, so no multitask gain.",
       "tier": "archive",
       "rank": 21,
       "categories": [
@@ -849,7 +849,12 @@
         "DeepChem",
         "PyTorch"
       ],
-      "metrics": [],
+      "metrics": [
+        {
+          "value": "0.69",
+          "label": "mean test ROC-AUC; per-task random forest 0.70"
+        }
+      ],
       "links": {
         "code": "https://github.com/jacksangster03/tox21-deepchem",
         "caseStudy": "https://jacksangster03.github.io/projects/?project=tox21"
@@ -858,7 +863,7 @@
     {
       "slug": "smiles-iupac",
       "title": "SMILES ↔ IUPAC",
-      "oneLiner": "Transformer prototype with custom chemical tokenisers; GSoC 2026 proposal to DeepChem.",
+      "oneLiner": "Encoder-decoder transformer with a Schwaller SMILES tokeniser and a character-level IUPAC tokeniser on 500k PubChem pairs, proposed to DeepChem for GSoC 2026. Only an early 3-epoch checkpoint exists: 0 of 200 held-out names reproduced, so no accuracy is claimed yet.",
       "tier": "archive",
       "rank": 22,
       "categories": [
@@ -873,7 +878,12 @@
         "PyTorch",
         "DeepChem"
       ],
-      "metrics": [],
+      "metrics": [
+        {
+          "value": "0 / 200",
+          "label": "exact matches from a 3-epoch checkpoint; no validated accuracy yet"
+        }
+      ],
       "links": {
         "code": "https://github.com/jacksangster03/smiles-iupac",
         "caseStudy": "https://jacksangster03.github.io/projects/?project=smiles-iupac"

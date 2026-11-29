@@ -9,8 +9,6 @@ Biochemistry at Imperial College London, followed by a dual degree at IE Univers
 &nbsp;&nbsp;
 <a href="https://www.linkedin.com/in/jacksangster/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/icon-linkedin-dark.svg"><img alt="LinkedIn" src="assets/badges/icon-linkedin-light.svg" height="28"></picture></a>
 &nbsp;&nbsp;
-<a href="https://github.com/jacksangster03"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/icon-github-dark.svg"><img alt="GitHub" src="assets/badges/icon-github-light.svg" height="28"></picture></a>
-&nbsp;&nbsp;
 <a href="mailto:jacksangster.033@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/icon-gmail-dark.svg"><img alt="Email" src="assets/badges/icon-gmail-light.svg" height="28"></picture></a>
 &nbsp;&nbsp;
 <a href="https://jacksangster03.github.io/cv/Jack_Sangster_CV.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/icon-file-dark.svg"><img alt="CV" src="assets/badges/icon-file-light.svg" height="28"></picture></a>
@@ -78,8 +76,8 @@ Biochemistry at Imperial College London, followed by a dual degree at IE Univers
 | **EEG motor-imagery decoding** | CSP + LDA brain-computer-interface pipeline across all 109 PhysioNet subjects. | Built | [Case study](https://jacksangster03.github.io/projects/?project=eeg) · [Code](https://github.com/jacksangster03/eeg-motor-imagery-decoding) |
 | **Atmospheric Intelligence** | Multi-model forecast ingestion and station verification for Madrid. | In progress | [Case study](https://jacksangster03.github.io/projects/?project=atmospheric) |
 | **CASMI 2026 structure identification** | Molecular structure identification from tandem mass spectra: data audit, leakage-safe folds and a reproduced FPNet baseline. | In progress | [Case study](https://jacksangster03.github.io/projects/?project=casmi) |
-| **Tox21 toxicity prediction** | Multitask neural networks against a random forest across 12 toxicity assays. | Built | [Case study](https://jacksangster03.github.io/projects/?project=tox21) · [Code](https://github.com/jacksangster03/tox21-deepchem) |
-| **SMILES ↔ IUPAC** | Transformer prototype with custom chemical tokenisers; GSoC 2026 proposal to DeepChem. | Prototype | [Case study](https://jacksangster03.github.io/projects/?project=smiles-iupac) · [Code](https://github.com/jacksangster03/smiles-iupac) |
+| **Tox21 toxicity prediction** | DeepChem multitask network against a per-task random forest on 12 Tox21 assays, scaffold split: mean test ROC-AUC 0.69 vs 0.70, so no multitask gain. | Built | [Case study](https://jacksangster03.github.io/projects/?project=tox21) · [Code](https://github.com/jacksangster03/tox21-deepchem) |
+| **SMILES ↔ IUPAC** | Encoder-decoder transformer with a Schwaller SMILES tokeniser and a character-level IUPAC tokeniser on 500k PubChem pairs, proposed to DeepChem for GSoC 2026. Only an early 3-epoch checkpoint exists: 0 of 200 held-out names reproduced, so no accuracy is claimed yet. | Prototype | [Case study](https://jacksangster03.github.io/projects/?project=smiles-iupac) · [Code](https://github.com/jacksangster03/smiles-iupac) |
 | **Ethereum Escrow** | Solidity escrow with unit, fuzz and invariant tests in Foundry. | Built | [Case study](https://jacksangster03.github.io/projects/?project=ethereum-escrow) |
 | **MatchKey** | AI job matching with an HR copilot and a multi-agent MCP backend. | Prototype | [Case study](https://jacksangster03.github.io/projects/?project=matchkey) |
 | **Arcadia** | Puzzle-gated secret-society platform built for GDG Tech Roulette. | Live | [Live](https://arcadiatechroulette.vercel.app) · [Case study](https://jacksangster03.github.io/projects/?project=arcadia) · [Code](https://github.com/jacksangster03/ArcadiaTechRoulette) |
@@ -96,8 +94,8 @@ Biochemistry at Imperial College London, followed by a dual degree at IE Univers
 | **AI Memory Lab** | Reproducible experiments on catastrophic forgetting, developed for [YOU] on AI + X (IE University × UC Berkeley). | **60** stored, reproducible runs | [Live](https://ai-memory-lab-iota.vercel.app) · [Case study](https://jacksangster03.github.io/work/memory-lab/) |
 | **CASMI 2026 structure identification** | Molecular structure identification from tandem mass spectra: data audit, leakage-safe folds and a reproduced FPNet baseline. | **0.51** reproduced NP-panel MRR | [Case study](https://jacksangster03.github.io/projects/?project=casmi) |
 | **EEG motor-imagery decoding** | CSP + LDA brain-computer-interface pipeline across all 109 PhysioNet subjects. | **0.62** mean AUC | [Case study](https://jacksangster03.github.io/projects/?project=eeg) · [Code](https://github.com/jacksangster03/eeg-motor-imagery-decoding) |
-| **Tox21 toxicity prediction** | Multitask neural networks against a random forest across 12 toxicity assays. |  | [Case study](https://jacksangster03.github.io/projects/?project=tox21) · [Code](https://github.com/jacksangster03/tox21-deepchem) |
-| **SMILES ↔ IUPAC** | Transformer prototype with custom chemical tokenisers; GSoC 2026 proposal to DeepChem. |  | [Case study](https://jacksangster03.github.io/projects/?project=smiles-iupac) · [Code](https://github.com/jacksangster03/smiles-iupac) |
+| **Tox21 toxicity prediction** | DeepChem multitask network against a per-task random forest on 12 Tox21 assays, scaffold split: mean test ROC-AUC 0.69 vs 0.70, so no multitask gain. | **0.69** mean test ROC-AUC; per-task random forest 0.70 | [Case study](https://jacksangster03.github.io/projects/?project=tox21) · [Code](https://github.com/jacksangster03/tox21-deepchem) |
+| **SMILES ↔ IUPAC** | Encoder-decoder transformer with a Schwaller SMILES tokeniser and a character-level IUPAC tokeniser on 500k PubChem pairs, proposed to DeepChem for GSoC 2026. Only an early 3-epoch checkpoint exists: 0 of 200 held-out names reproduced, so no accuracy is claimed yet. | **0 / 200** exact matches from a 3-epoch checkpoint; no validated accuracy yet | [Case study](https://jacksangster03.github.io/projects/?project=smiles-iupac) · [Code](https://github.com/jacksangster03/smiles-iupac) |
 
 ## Activity
 
@@ -172,8 +170,6 @@ Full archive with dates and photographs on <a href="https://jacksangster03.githu
 <a href="https://jacksangster03.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/icon-globe-dark.svg"><img alt="Portfolio" src="assets/badges/icon-globe-light.svg" height="28"></picture></a>
 &nbsp;&nbsp;
 <a href="https://www.linkedin.com/in/jacksangster/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/icon-linkedin-dark.svg"><img alt="LinkedIn" src="assets/badges/icon-linkedin-light.svg" height="28"></picture></a>
-&nbsp;&nbsp;
-<a href="https://github.com/jacksangster03"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/icon-github-dark.svg"><img alt="GitHub" src="assets/badges/icon-github-light.svg" height="28"></picture></a>
 &nbsp;&nbsp;
 <a href="mailto:jacksangster.033@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/icon-gmail-dark.svg"><img alt="Email" src="assets/badges/icon-gmail-light.svg" height="28"></picture></a>
 &nbsp;&nbsp;
