@@ -95,8 +95,8 @@ export function networkSVG(S, theme, signals = true) {
   // small solid nodes, fine connections, generous margins
   const c = OBJ_PAL[theme], rand = rng(7), nodes = networkLayout(S);
   const edges = [], sig = [];
-  for (let li = 0; li < nodes.length - 1; li++) for (const a of nodes[li]) for (const b of nodes[li + 1]) { const w = rand(); edges.push(`<line x1="${r1(a.x)}" y1="${r1(a.y)}" x2="${r1(b.x)}" y2="${r1(b.y)}" stroke="${mix(c.sage, c.deep, theme === 'dark' ? w * 0.4 : w)}" stroke-width="${r1(S * (0.0012 + 0.0016 * w))}" opacity="${(0.3 + 0.35 * w).toFixed(2)}"/>`); if (signals && rand() < 0.07) { const t = 0.25 + rand() * 0.5; sig.push(`<circle cx="${r1(a.x + (b.x - a.x) * t)}" cy="${r1(a.y + (b.y - a.y) * t)}" r="${r1(S * 0.006)}" fill="${c.soft}"/>`); } }
-  const nd = nodes.flat().map((p) => `<circle cx="${r1(p.x)}" cy="${r1(p.y)}" r="${r1(S * 0.011)}" fill="${c.accent}"/>`);
+  for (let li = 0; li < nodes.length - 1; li++) for (const a of nodes[li]) for (const b of nodes[li + 1]) { const w = rand(); edges.push(`<line x1="${r1(a.x)}" y1="${r1(a.y)}" x2="${r1(b.x)}" y2="${r1(b.y)}" stroke="${theme === 'dark' ? mix(c.soft, c.mint, w * 0.5) : mix(c.sage, c.deep, w)}" stroke-width="${r1(S * (theme === 'dark' ? 0.0016 + 0.002 * w : 0.0012 + 0.0016 * w))}" opacity="${(theme === 'dark' ? 0.45 + 0.4 * w : 0.3 + 0.35 * w).toFixed(2)}"/>`); if (signals && rand() < 0.07) { const t = 0.25 + rand() * 0.5; sig.push(`<circle cx="${r1(a.x + (b.x - a.x) * t)}" cy="${r1(a.y + (b.y - a.y) * t)}" r="${r1(S * 0.006)}" fill="${c.soft}"/>`); } }
+  const nd = nodes.flat().map((p) => `<circle cx="${r1(p.x)}" cy="${r1(p.y)}" r="${r1(S * 0.011)}" fill="${theme === 'dark' ? c.soft : c.accent}"/>`);
   return `<g>${edges.join('')}${sig.join('')}${nd.join('')}</g>`;
 }
 
@@ -113,12 +113,12 @@ export function lossSVG(S, theme, view = { ry: 0.75, rx: 0.62 }) {
   const c = OBJ_PAL[theme], cx = S / 2, cy = S / 2 + S * 0.05, sc = S * 0.3 * OBJ_SCALE, n = 30;
   const grid = []; for (let r = 0; r <= n; r++) { grid.push([]); for (let k = 0; k <= n; k++) { const x = (k / n - 0.5) * 2.3, z = (r / n - 0.5) * 2.3; grid[r].push({ q: project([x, lossF(x, z) * 1.4, z], view.ry, view.rx, cx, cy, sc), h: lossF(x, z) }); } }
   const quads = [];
-  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) { const a = grid[r][k], b = grid[r][k + 1], d = grid[r + 1][k + 1], e = grid[r + 1][k]; const z = (a.q.z + b.q.z + d.q.z + e.q.z) / 4, h = (a.h + b.h + d.h + e.h) / 4; const t = Math.min(1, Math.max(0, (h + 0.45) / 0.9)); quads.push({ z, s: `<polygon points="${r1(a.q.x)},${r1(a.q.y)} ${r1(b.q.x)},${r1(b.q.y)} ${r1(d.q.x)},${r1(d.q.y)} ${r1(e.q.x)},${r1(e.q.y)}" fill="${mix(c.bg, theme === 'dark' ? c.pale : c.mint, 0.3 + t * 0.6)}" stroke="${theme === 'dark' ? c.sage : mix(c.sage, c.deep, 0.4)}" stroke-width="${r1(S * (theme === 'dark' ? 0.0014 : 0.0011))}" stroke-opacity="${theme === 'dark' ? '.75' : '.5'}"/>` }); }
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) { const a = grid[r][k], b = grid[r][k + 1], d = grid[r + 1][k + 1], e = grid[r + 1][k]; const z = (a.q.z + b.q.z + d.q.z + e.q.z) / 4, h = (a.h + b.h + d.h + e.h) / 4; const t = Math.min(1, Math.max(0, (h + 0.45) / 0.9)); quads.push({ z, s: `<polygon points="${r1(a.q.x)},${r1(a.q.y)} ${r1(b.q.x)},${r1(b.q.y)} ${r1(d.q.x)},${r1(d.q.y)} ${r1(e.q.x)},${r1(e.q.y)}" fill="${mix(c.bg, theme === 'dark' ? c.pale : c.mint, 0.3 + t * 0.6)}" stroke="${theme === 'dark' ? c.soft : mix(c.sage, c.deep, 0.4)}" stroke-width="${r1(S * (theme === 'dark' ? 0.0018 : 0.0011))}" stroke-opacity="${theme === 'dark' ? '.9' : '.5'}"/>` }); }
   quads.sort((a, b) => b.z - a.z);
   const path = descentPath(140).map((p) => project([p[0], p[1] * 1.4, p[2]], view.ry, view.rx, cx, cy, sc));
   const d = path.map((p, i) => `${i ? 'L' : 'M'}${r1(p.x)} ${r1(p.y)}`).join(' ');
   const s0 = path[0], e0 = path[path.length - 1];
-  return `<g>${quads.map((q) => q.s).join('')}<path d="${d}" fill="none" stroke="${c.deep}" stroke-width="${r1(S * 0.0045)}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><circle cx="${r1(s0.x)}" cy="${r1(s0.y)}" r="${r1(S * 0.009)}" fill="${c.bg}" stroke="${c.deep}" stroke-width="${r1(S * 0.003)}"/><circle cx="${r1(e0.x)}" cy="${r1(e0.y)}" r="${r1(S * 0.008)}" fill="${c.deep}"/></g>`;
+  return `<g>${quads.map((q) => q.s).join('')}<path d="${d}" fill="none" stroke="${theme === 'dark' ? c.mint : c.deep}" stroke-width="${r1(S * 0.0045)}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><circle cx="${r1(s0.x)}" cy="${r1(s0.y)}" r="${r1(S * 0.009)}" fill="${c.bg}" stroke="${theme === 'dark' ? c.mint : c.deep}" stroke-width="${r1(S * 0.003)}"/><circle cx="${r1(e0.x)}" cy="${r1(e0.y)}" r="${r1(S * 0.008)}" fill="${theme === 'dark' ? c.mint : c.deep}"/></g>`;
 }
 
 
