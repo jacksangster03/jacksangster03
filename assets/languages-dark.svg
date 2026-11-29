@@ -3,15 +3,15 @@
 <text x="0" y="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" letter-spacing="2" fill="#6a8276">LANGUAGES · 11 PUBLIC REPOSITORIES · BY BYTES</text>
 <text x="0" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e8f1ec">Python</text>
 <rect x="190" y="50" width="780" height="18" rx="9" fill="#161b22"/>
-<rect x="190" y="50" width="510.1" height="18" rx="9" fill="#5bd3a0"><animate attributeName="width" values="4;510.1" dur=".7s" begin="0.00s" fill="freeze"/></rect>
-<text x="1100" y="64" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#9db3a8">65.4%</text>
+<rect x="190" y="50" width="510.7" height="18" rx="9" fill="#5bd3a0"><animate attributeName="width" values="4;510.7" dur=".7s" begin="0.00s" fill="freeze"/></rect>
+<text x="1100" y="64" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#9db3a8">65.5%</text>
 <text x="0" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e8f1ec">Jupyter Notebook</text>
 <rect x="190" y="84" width="780" height="18" rx="9" fill="#161b22"/>
-<rect x="190" y="84" width="80.4" height="18" rx="9" fill="#55c797"><animate attributeName="width" values="4;80.4" dur=".7s" begin="0.08s" fill="freeze"/></rect>
+<rect x="190" y="84" width="80.5" height="18" rx="9" fill="#55c797"><animate attributeName="width" values="4;80.5" dur=".7s" begin="0.08s" fill="freeze"/></rect>
 <text x="1100" y="98" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#9db3a8">10.3%</text>
 <text x="0" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e8f1ec">TypeScript</text>
 <rect x="190" y="118" width="780" height="18" rx="9" fill="#161b22"/>
-<rect x="190" y="118" width="71.1" height="18" rx="9" fill="#4fba8d"><animate attributeName="width" values="4;71.1" dur=".7s" begin="0.16s" fill="freeze"/></rect>
+<rect x="190" y="118" width="70.6" height="18" rx="9" fill="#4fba8d"><animate attributeName="width" values="4;70.6" dur=".7s" begin="0.16s" fill="freeze"/></rect>
 <text x="1100" y="132" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#9db3a8">9.1%</text>
 <text x="0" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e8f1ec">HTML</text>
 <rect x="190" y="152" width="780" height="18" rx="9" fill="#161b22"/>
@@ -23,6 +23,6 @@
 <text x="1100" y="200" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#9db3a8">2.9%</text>
 <text x="0" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e8f1ec">JavaScript</text>
 <rect x="190" y="220" width="780" height="18" rx="9" fill="#161b22"/>
-<rect x="190" y="220" width="15.6" height="18" rx="9" fill="#3d9571"><animate attributeName="width" values="4;15.6" dur=".7s" begin="0.40s" fill="freeze"/></rect>
-<text x="1100" y="234" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#9db3a8">2.0%</text>
+<rect x="190" y="220" width="15.2" height="18" rx="9" fill="#3d9571"><animate attributeName="width" values="4;15.2" dur=".7s" begin="0.40s" fill="freeze"/></rect>
+<text x="1100" y="234" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#9db3a8">1.9%</text>
 </svg>
