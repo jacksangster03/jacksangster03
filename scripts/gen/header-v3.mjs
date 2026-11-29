@@ -1,4 +1,4 @@
-// README entrance, hybrid: particles gather into each object (1.2 s), the structure fades in over them
+// README entrance, hybrid: particles gather into each object (1.2 s), the animated structure fades in over them
 // (0.6 s), holds for 6 s with the particles faded out, then dissolves (1.2 s) while
 // the particles drift to the next object. Six objects, 54 s loop. Adaptive palettes: 'light' (pale sage)
 // and 'dark' (forest), chosen through <picture>. No captions: the README's alt text describes the objects.
@@ -8,6 +8,7 @@ import { ROOT, THEMES, SANS, MONO, esc, r1, rng, svgOpen, mix } from './lib.mjs'
 import { OBJECTS, networkLayout, lossPathSVG, OBJ_PAL } from './objects.mjs';
 import { readFileSync } from 'node:fs';
 import { textW } from './badges.mjs';
+import { dnaAnim, dopamineAnim, networkAnim, lossAnim, proteinAnim, brainAnim } from './motion.mjs';
 
 const W = 1400, H = 560, S = 420, N = 440;
 const OX = 1040 - S / 2, OY = 268 - S / 2;
@@ -57,22 +58,9 @@ function build(theme) {
     const times = [0, t0 + FORM, t0 + FORM + REVEAL, t0 + FORM + REVEAL + HOLD, t0 + FORM + REVEAL + HOLD + 0.6, TOTAL];
     const vals = ['0', '0', '1', '1', '0', '0'];
     if (k === 0) { times.splice(1, 0, 0.0001); vals.splice(1, 0, '0'); }
-    let inner = ob.svg(S, theme);
-    if (ob.key === 'brain') {
-      // the translucent brain render (data/frames/brain-{theme}.webp, transparent), floating: a slow drift and a gentle breathing scale
-      const b64 = readFileSync(join(ROOT, 'data', 'frames', `brain-${theme}.webp`)).toString('base64'); const BS = Math.round(S * 0.93 * 0.8), off = Math.round((S - BS) / 2);
-      inner = `<g><animateTransform attributeName="transform" type="translate" values="0 0;4 -7;-3 5;0 0" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/><image href="data:image/webp;base64,${b64}" x="${off}" y="${off}" width="${BS}" height="${BS}"><animateTransform attributeName="transform" type="scale" additive="sum" values="1;1.012;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></image></g>`;
-    }
-    // subtle motion while the molecules hold: a slow sway about the centre
-    if (ob.key === 'dna' || ob.key === 'dopamine' || ob.key === 'protein') inner = `<g><animateTransform attributeName="transform" type="rotate" values="-2.5 ${S / 2} ${S / 2};2.5 ${S / 2} ${S / 2};-2.5 ${S / 2} ${S / 2}" dur="7s" repeatCount="indefinite"/>${inner}</g>`;
-    if (ob.key === 'network') { // signals travelling along a few connections
-      const nodes = networkLayout(S); const sig = []; let n = 0;
-      for (let li = 0; li < nodes.length - 1 && n < 14; li++) for (const a of nodes[li]) for (const b of nodes[li + 1]) { if (rand() < 0.09 && n < 14) { n++; sig.push(`<circle r="${r1(S * 0.011)}" fill="${o.white}" stroke="${o.accent}" stroke-width="${r1(S * 0.004)}"><animateMotion dur="${(1.4 + rand() * 1.2).toFixed(2)}s" begin="${(rand() * 2).toFixed(2)}s" repeatCount="indefinite" path="M${r1(a.x)} ${r1(a.y)} L${r1(b.x)} ${r1(b.y)}"/></circle>`); } }
-      inner = inner.replace(/<\/g>$/, sig.join('') + '</g>');
-    }
-    if (ob.key === 'loss') { // a point sliding down the trajectory
-      inner = inner.replace(/<\/g>$/, `<circle r="${r1(S * 0.016)}" fill="${theme === 'dark' ? o.mint : o.ink}"><animateMotion dur="5s" repeatCount="indefinite" path="${lossPathSVG(S)}"/></circle></g>`);
-    }
+    // animated objects (motion.mjs): keyframed rotations on the 9 s cycle, the designed view at the start of the hold
+    const T0 = FORM + REVEAL;
+    const inner = ob.key === 'brain' ? brainAnim(S, theme) : ob.key === 'dna' ? dnaAnim(S, theme, CYCLE, T0) : ob.key === 'dopamine' ? dopamineAnim(S, theme, CYCLE, T0) : ob.key === 'protein' ? proteinAnim(S, theme) : ob.key === 'network' ? networkAnim(S, theme, CYCLE, T0, rand) : lossAnim(S, theme, CYCLE, T0);
     p.push(`<g opacity="0"><animate attributeName="opacity" values="${vals.join(';')}" keyTimes="${times.map(kt).join(';')}" dur="${TOTAL}s" repeatCount="indefinite"/>${inner}</g>`);
   });
   // particles: one set that travels object to object; dimmer while a structure is shown

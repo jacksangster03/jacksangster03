@@ -18,7 +18,7 @@ const links = (p) => [p.links.live && `[Live](${p.links.live})`, `[Case study]($
 const hlinks = (p) => [p.links.live && `<a href="${p.links.live}">Live</a>`, `<a href="${p.links.caseStudy}">Case study</a>`, p.links.code && `<a href="${p.links.code}">Code</a>`].filter(Boolean).join(' · ');
 const rec = (p) => (p.recognition ? p.recognition.split(' (')[0] : p.status);
 const contactRow = `<a href="${site}">Portfolio</a> · <a href="${C.profile.linkedin}">LinkedIn</a> · <a href="${C.profile.cv}">CV</a> · <a href="mailto:${C.profile.email}">Email</a>`;
-const bio = `Biochemistry at Imperial College London, then two master's degrees at IE University in Madrid: Management (Finance & Investments) and now Computer Science & Business Technology. I build decision systems for science, health and finance, mostly through hackathons, company challenges and research projects.`;
+const bio = `Biochemistry at Imperial College London, followed by a dual degree at IE University in Madrid in Management (Finance & Investments) and Computer Science & Business Technology. I build decision systems for science, health and finance, mostly through hackathons, company challenges and research projects.`;
 
 function cardTable(rel, slugs, cols = 2) {
   const rows = [];
