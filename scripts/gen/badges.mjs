@@ -48,10 +48,13 @@ export const labelW = (text, size) => Math.ceil([...text].reduce((w, ch) => w + 
 // Official logo files that are not in simple-icons (data/toolkit.json `logo`), embedded so the badge stays one file.
 const logoData = (file) => `data:image/svg+xml;base64,${readFileSync(join(ROOT, 'assets', 'logos', file)).toString('base64')}`;
 
-export function techBadge(label, key, theme = 'light', logoFile = null) {
-  const c = PAL[theme], icon = key ? SI[key] : null, size = 12.5, tw = labelW(label, size), h = 26, pad = 9, iw = icon || logoFile ? 20 : 0, w = pad + iw + tw + pad;
+// Lucide line icon (data/toolkit.json `glyphs`) for skills without a permitted brand logo, muted or in the tool's tone.
+const glyphMark = (name, tone, theme, x) => { const col = tone ? TK.tones[tone][theme === 'dark' ? 1 : 0] : PAL[theme].muted; return `<g transform="translate(${x} 6) scale(0.5833)" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${TK.glyphs.icons[name]}</g>`; };
+
+export function techBadge(label, key, theme = 'light', logoFile = null, glyph = null) {
+  const c = PAL[theme], icon = key ? SI[key] : null, size = 12.5, tw = labelW(label, size), h = 26, pad = 9, iw = icon || logoFile || glyph ? 20 : 0, w = pad + iw + tw + pad;
   const fill = icon ? (theme === 'dark' && lum(icon.hex) < 70 ? c.onDark : theme === 'light' && lum(icon.hex) > 215 ? '#6e7781' : `#${icon.hex}`) : null;
-  const logo = icon ? `<g transform="translate(${pad} 6) scale(0.583)"><path d="${icon.path}" fill="${fill}"/></g>` : logoFile ? `<image x="${pad}" y="6" width="14" height="14" href="${logoData(logoFile)}"/>` : '';
+  const logo = icon ? `<g transform="translate(${pad} 6) scale(0.583)"><path d="${icon.path}" fill="${fill}"/></g>` : logoFile ? `<image x="${pad}" y="6" width="14" height="14" href="${logoData(logoFile)}"/>` : glyph ? glyphMark(glyph.name, glyph.tone, theme, pad) : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}"><rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="6" fill="${c.bg}" stroke="${c.rule}"/>${logo}<text x="${pad + iw + tw / 2}" y="17.2" text-anchor="middle" font-family="${SANS}" font-size="${size}" font-weight="500" fill="${c.ink}">${esc(label)}</text></svg>`;
 }
 export function resultBadge(text, kind, theme = 'light') {
@@ -76,7 +79,8 @@ if (process.argv[1] && process.argv[1].endsWith('badges.mjs')) {
   const out = join(ROOT, 'assets', 'badges'); rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
   let n = 0;
   for (const t of ['light', 'dark']) {
-    for (const items of Object.values(TECH)) for (const [label, key] of items) { const x = TOOL[label]; writeFileSync(join(out, `${x.id}-${t}.svg`), techBadge(label, key, t, x.logo ? x.logo.split('/').pop() : null)); n++; }
+    for (const items of Object.values(TECH)) for (const [label, key] of items) { const x = TOOL[label]; writeFileSync(join(out, `${x.id}-${t}.svg`), techBadge(label, key, t, x.logo ? x.logo.split('/').pop() : null, x.glyph ? { name: x.glyph, tone: x.tone } : null)); n++; }
+    writeFileSync(join(out, `icon-newspaper-${t}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${t === 'dark' ? '#7fbf9a' : '#1f6b45'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Publication">${TK.glyphs.icons.newspaper}</svg>`); n++;
     for (const [text, kind] of [['1st place', 'gold'], ['2nd place', 'silver'], ['Finalist', 'plain']]) { writeFileSync(join(out, `res-${slug(text)}-${t}.svg`), resultBadge(text, kind, t)); n++; }
     for (const k of ['github', 'gmail', 'globe', 'linkedin', 'file']) { writeFileSync(join(out, `icon-${k}-${t}.svg`), contactIcon(k, t)); n++; }
   }

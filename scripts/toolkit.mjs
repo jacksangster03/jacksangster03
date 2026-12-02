@@ -27,7 +27,7 @@ async function load(source) {
   if (!res.ok) throw new Error(`${source}: HTTP ${res.status}`);
   return res.json();
 }
-const canon = (doc) => JSON.stringify(doc.groups);
+const canon = (doc) => JSON.stringify([doc.groups, doc.tones ?? null, doc.glyphs?.icons ?? null]);
 const items = (doc) => doc.groups.flatMap((g) => g.items);
 
 function readmeProblems(doc) {

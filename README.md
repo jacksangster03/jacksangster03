@@ -4,7 +4,7 @@
 
 Biochemistry at Imperial College London, followed by a dual degree at IE University in Madrid in Management (Finance & Investments) and Computer Science & Business Technology. I build and evaluate machine learning systems for science, health and finance.
 
-<sub><a href="https://www.ie.edu/business-school/life-at-ie-business-school/humans-of-ie/jack-sangster/">Featured in Humans of IE</a> · IE Business School</sub>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/icon-newspaper-dark.svg"><img alt="" src="assets/badges/icon-newspaper-light.svg" height="16"></picture>&nbsp; <a href="https://www.ie.edu/business-school/life-at-ie-business-school/humans-of-ie/jack-sangster/"><b>Featured in Humans of IE</b></a> · published by IE Business School
 
 <p align="center">
 <a href="https://jacksangster03.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/icon-globe-dark.svg"><img alt="Portfolio" src="assets/badges/icon-globe-light.svg" height="28"></picture></a>
@@ -149,11 +149,20 @@ Full archive with dates and photographs on <a href="https://jacksangster03.githu
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/power-bi-dark.svg"><img alt="Power BI" src="assets/badges/power-bi-light.svg" height="26"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/tableau-dark.svg"><img alt="Tableau" src="assets/badges/tableau-light.svg" height="26"></picture></td></tr>
 <tr><td valign="top" width="190"><sub><b>Databases &amp; data engineering</b></sub></td><td><a href="https://jacksangster03.github.io/work/argo/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/postgresql-dark.svg"><img alt="PostgreSQL" src="assets/badges/postgresql-light.svg" height="26"></picture></a>
-<a href="https://jacksangster03.github.io/projects/?project=briefly"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/duckdb-dark.svg"><img alt="DuckDB" src="assets/badges/duckdb-light.svg" height="26"></picture></a>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/pyspark-dark.svg"><img alt="PySpark" src="assets/badges/pyspark-light.svg" height="26"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/mysql-dark.svg"><img alt="MySQL" src="assets/badges/mysql-light.svg" height="26"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/oracle-database-dark.svg"><img alt="Oracle Database" src="assets/badges/oracle-database-light.svg" height="26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/sqlite-dark.svg"><img alt="SQLite" src="assets/badges/sqlite-light.svg" height="26"></picture>
+<a href="https://jacksangster03.github.io/projects/?project=briefly"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/duckdb-dark.svg"><img alt="DuckDB" src="assets/badges/duckdb-light.svg" height="26"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/pyspark-dark.svg"><img alt="PySpark" src="assets/badges/pyspark-light.svg" height="26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/mysql-workbench-dark.svg"><img alt="MySQL Workbench" src="assets/badges/mysql-workbench-light.svg" height="26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/dbeaver-dark.svg"><img alt="DBeaver" src="assets/badges/dbeaver-light.svg" height="26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/relational-databases-dark.svg"><img alt="Relational databases" src="assets/badges/relational-databases-light.svg" height="26"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/data-modelling-dark.svg"><img alt="Data modelling" src="assets/badges/data-modelling-light.svg" height="26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/database-normalisation-dark.svg"><img alt="Database normalisation" src="assets/badges/database-normalisation-light.svg" height="26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/entity-relationship-diagrams-dark.svg"><img alt="Entity-relationship diagrams" src="assets/badges/entity-relationship-diagrams-light.svg" height="26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/dimensional-modelling-dark.svg"><img alt="Dimensional modelling" src="assets/badges/dimensional-modelling-light.svg" height="26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/window-functions-dark.svg"><img alt="Window functions" src="assets/badges/window-functions-light.svg" height="26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/database-triggers-dark.svg"><img alt="Database triggers" src="assets/badges/database-triggers-light.svg" height="26"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/etl-dark.svg"><img alt="ETL (Extract, transform, load)" title="Extract, transform, load" src="assets/badges/etl-light.svg" height="26"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/olap-dark.svg"><img alt="OLAP (Online analytical processing)" title="Online analytical processing" src="assets/badges/olap-light.svg" height="26"></picture></td></tr>
 <tr><td valign="top" width="190"><sub><b>Software engineering</b></sub></td><td><a href="https://jacksangster03.github.io/work/seil/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/react-dark.svg"><img alt="React" src="assets/badges/react-light.svg" height="26"></picture></a>

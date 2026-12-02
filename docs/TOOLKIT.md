@@ -33,10 +33,11 @@ node scripts/toolkit.mjs sync /tmp/tk/toolkit.json
 
 ## Logos and abbreviations
 
-- Brand logos come from simple-icons (`data/simple-icons.json`). Excel, Power BI, Tableau, Oracle Database and
-  MySQL stay text only: their owners' terms need a licence, or an unmodified logo linked to the vendor, for this
-  use. Matplotlib uses the icon shipped in the matplotlib package, under its licence
-  (`assets/logos/LICENSE-matplotlib.txt`).
+- Every badge carries one mark. Brand logos come from simple-icons (`data/simple-icons.json`) where the owner's
+  terms allow it; Matplotlib uses the icon shipped in the matplotlib package, under its licence
+  (`assets/logos/LICENSE-matplotlib.txt`). Concepts, and products whose logo terms need a licence (Excel, Power BI,
+  Tableau, Oracle Database, MySQL), use a generic Lucide line icon (ISC licence) from `glyphs` in
+  `data/toolkit.json`, drawn muted or in the tool's `tone`. They are semantic icons, not imitations of a logo.
 - Badge widths use measured glyph widths (`data/glyph-widths.json`) and the label is centred, so padding stays
   even on every system.
 - Abbreviations (DCF, MILP, RAG, ETL, OLAP, CI/CD, NLP) carry their expansion in the badge alt text and tooltip,

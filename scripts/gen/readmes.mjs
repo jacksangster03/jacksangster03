@@ -361,7 +361,7 @@ function v2(theme, h, a) {
 
 Biochemistry at Imperial College London, followed by a dual degree at IE University in Madrid in Management (Finance & Investments) and Computer Science & Business Technology. I build and evaluate machine learning systems for science, health and finance.
 
-<sub><a href="${HUMANS_OF_IE}">Featured in Humans of IE</a> · IE Business School</sub>
+<picture><source media="(prefers-color-scheme: dark)" srcset="${a}badges/icon-newspaper-dark.svg"><img alt="" src="${a}badges/icon-newspaper-light.svg" height="16"></picture>&nbsp; <a href="${HUMANS_OF_IE}"><b>Featured in Humans of IE</b></a> · published by IE Business School
 
 <p align="center">\n${contactIcons(a)}\n</p>
 
