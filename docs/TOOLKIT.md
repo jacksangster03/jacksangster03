@@ -37,7 +37,9 @@ node scripts/toolkit.mjs sync /tmp/tk/toolkit.json
   terms allow it; Matplotlib uses the icon shipped in the matplotlib package, under its licence
   (`assets/logos/LICENSE-matplotlib.txt`). Concepts, and products whose logo terms need a licence (Excel, Power BI,
   Tableau, Oracle Database, MySQL), use a generic Lucide line icon (ISC licence) from `glyphs` in
-  `data/toolkit.json`, drawn muted or in the tool's `tone`. They are semantic icons, not imitations of a logo.
+  `data/toolkit.json`, drawn in the tool's own colour from `tones` (a brand colour where the product has one,
+  otherwise a semantic choice; mapping and sources in the portfolio's `site/docs/toolkit-colours.md`). They are
+  semantic icons, not imitations of a logo.
 - Badge widths use measured glyph widths (`data/glyph-widths.json`) and the label is centred, so padding stays
   even on every system.
 - Abbreviations (DCF, MILP, RAG, ETL, OLAP, CI/CD, NLP) carry their expansion in the badge alt text and tooltip,

@@ -28,6 +28,7 @@
      "label": "DeepChem",
      "icon": null,
      "glyph": "flask-round",
+     "tone": "deepchem",
      "project": "tox21"
     },
     {
@@ -41,6 +42,7 @@
      "label": "RAG",
      "icon": null,
      "glyph": "file-search",
+     "tone": "turquoise",
      "project": "seil",
      "expand": "Retrieval-augmented generation"
     },
@@ -49,6 +51,7 @@
      "label": "FAISS",
      "icon": null,
      "glyph": "scan-search",
+     "tone": "faiss",
      "project": "rag-agent"
     },
     {
@@ -62,6 +65,7 @@
      "label": "NLP",
      "icon": null,
      "glyph": "message-square-text",
+     "tone": "purple",
      "project": "evident",
      "expand": "Natural language processing"
     },
@@ -70,6 +74,7 @@
      "label": "LLM evaluation",
      "icon": null,
      "glyph": "clipboard-check",
+     "tone": "teal",
      "project": "rag-agent"
     },
     {
@@ -77,6 +82,7 @@
      "label": "Deep learning",
      "icon": null,
      "glyph": "network",
+     "tone": "indigo",
      "project": "smiles-iupac"
     }
    ]
@@ -89,6 +95,7 @@
      "label": "Statistical modelling",
      "icon": null,
      "glyph": "chart-spline",
+     "tone": "blue",
      "project": "argo"
     },
     {
@@ -96,6 +103,7 @@
      "label": "Cross-validation",
      "icon": null,
      "glyph": "split",
+     "tone": "teal",
      "project": "argo"
     },
     {
@@ -103,6 +111,7 @@
      "label": "Hypothesis testing",
      "icon": null,
      "glyph": "scale",
+     "tone": "purple",
      "project": "evident"
     },
     {
@@ -110,6 +119,7 @@
      "label": "Model evaluation",
      "icon": null,
      "glyph": "gauge",
+     "tone": "green",
      "project": "evident"
     },
     {
@@ -117,6 +127,7 @@
      "label": "Experimental design",
      "icon": null,
      "glyph": "flask-conical",
+     "tone": "turquoise",
      "project": "memory-lab"
     },
     {
@@ -124,6 +135,7 @@
      "label": "Regression",
      "icon": null,
      "glyph": "trending-up",
+     "tone": "slate",
      "project": "evident"
     }
    ]
@@ -154,6 +166,7 @@
      "label": "SQL",
      "icon": null,
      "glyph": "code-xml",
+     "tone": "amber",
      "project": "fincore"
     },
     {
@@ -195,21 +208,21 @@
      "label": "Excel",
      "icon": null,
      "glyph": "sheet",
-     "tone": "green"
+     "tone": "excel"
     },
     {
      "id": "power-bi",
      "label": "Power BI",
      "icon": null,
      "glyph": "chart-column",
-     "tone": "gold"
+     "tone": "powerbi"
     },
     {
      "id": "tableau",
      "label": "Tableau",
      "icon": null,
      "glyph": "chart-scatter",
-     "tone": "blue"
+     "tone": "tableau"
     }
    ]
   },
@@ -227,20 +240,21 @@
      "label": "MySQL",
      "icon": null,
      "glyph": "database",
-     "tone": "blue"
+     "tone": "mysql"
     },
     {
      "id": "oracle-database",
      "label": "Oracle Database",
      "icon": null,
      "glyph": "database",
-     "tone": "red"
+     "tone": "oracle"
     },
     {
      "id": "sqlite",
      "label": "SQLite",
      "icon": null,
-     "glyph": "database"
+     "glyph": "database",
+     "tone": "sqlite"
     },
     {
      "id": "duckdb",
@@ -258,61 +272,70 @@
      "label": "MySQL Workbench",
      "icon": null,
      "glyph": "wrench",
-     "tone": "blue"
+     "tone": "mysql"
     },
     {
      "id": "dbeaver",
      "label": "DBeaver",
      "icon": null,
-     "glyph": "square-terminal"
+     "glyph": "square-terminal",
+     "tone": "dbeaver"
     },
     {
      "id": "relational-databases",
      "label": "Relational databases",
      "icon": null,
-     "glyph": "table-2"
+     "glyph": "table-2",
+     "tone": "blue"
     },
     {
      "id": "data-modelling",
      "label": "Data modelling",
      "icon": null,
-     "glyph": "boxes"
+     "glyph": "boxes",
+     "tone": "indigo"
     },
     {
      "id": "database-normalisation",
      "label": "Database normalisation",
      "icon": null,
-     "glyph": "table-cells-split"
+     "glyph": "table-cells-split",
+     "tone": "teal"
     },
     {
      "id": "entity-relationship-diagrams",
      "label": "Entity-relationship diagrams",
      "icon": null,
-     "glyph": "waypoints"
+     "glyph": "waypoints",
+     "tone": "purple"
     },
     {
      "id": "dimensional-modelling",
      "label": "Dimensional modelling",
      "icon": null,
-     "glyph": "axis-3d"
+     "glyph": "axis-3d",
+     "tone": "violet"
     },
     {
      "id": "window-functions",
      "label": "Window functions",
      "icon": null,
-     "glyph": "scan-line"
+     "glyph": "scan-line",
+     "tone": "cyan"
     },
     {
      "id": "database-triggers",
      "label": "Database triggers",
      "icon": null,
-     "glyph": "zap"
+     "glyph": "zap",
+     "tone": "amber"
     },
     {
      "id": "etl",
      "label": "ETL",
      "icon": null,
      "glyph": "route",
+     "tone": "orange",
      "expand": "Extract, transform, load"
     },
     {
@@ -320,6 +343,7 @@
      "label": "OLAP",
      "icon": null,
      "glyph": "box",
+     "tone": "indigo",
      "expand": "Online analytical processing"
     }
    ]
@@ -377,6 +401,7 @@
      "label": "REST APIs",
      "icon": null,
      "glyph": "plug",
+     "tone": "teal",
      "project": "today"
     },
     {
@@ -384,6 +409,7 @@
      "label": "CI/CD",
      "icon": null,
      "glyph": "workflow",
+     "tone": "green",
      "project": "signal",
      "expand": "Continuous integration and continuous delivery"
     }
@@ -413,13 +439,15 @@
      "id": "concurrency",
      "label": "Concurrency",
      "icon": null,
-     "glyph": "cpu"
+     "glyph": "cpu",
+     "tone": "violet"
     },
     {
      "id": "socket-programming",
      "label": "Socket programming",
      "icon": null,
-     "glyph": "cable"
+     "glyph": "cable",
+     "tone": "blue"
     }
    ]
   },
@@ -431,6 +459,7 @@
      "label": "RDKit",
      "icon": null,
      "glyph": "hexagon",
+     "tone": "rdkit",
      "project": "smiles-iupac"
     },
     {
@@ -438,6 +467,7 @@
      "label": "MNE",
      "icon": null,
      "glyph": "activity",
+     "tone": "mne",
      "project": "eeg"
     },
     {
@@ -450,31 +480,36 @@
      "id": "pymol",
      "label": "PyMOL",
      "icon": null,
-     "glyph": "orbit"
+     "glyph": "orbit",
+     "tone": "pymol"
     },
     {
      "id": "enzyme-kinetics",
      "label": "Enzyme kinetics",
      "icon": null,
-     "glyph": "timer"
+     "glyph": "timer",
+     "tone": "emerald"
     },
     {
      "id": "structural-biology",
      "label": "Structural biology",
      "icon": null,
-     "glyph": "component"
+     "glyph": "component",
+     "tone": "blue"
     },
     {
      "id": "molecular-modelling",
      "label": "Molecular modelling",
      "icon": null,
-     "glyph": "atom"
+     "glyph": "atom",
+     "tone": "teal"
     },
     {
      "id": "bioinformatics",
      "label": "Bioinformatics",
      "icon": null,
-     "glyph": "dna"
+     "glyph": "dna",
+     "tone": "purple"
     }
    ]
   },
@@ -486,38 +521,44 @@
      "label": "DCF",
      "icon": null,
      "glyph": "calculator",
+     "tone": "green",
      "expand": "Discounted cash flow"
     },
     {
      "id": "comparables",
      "label": "Comparables",
      "icon": null,
-     "glyph": "git-compare"
+     "glyph": "git-compare",
+     "tone": "slate"
     },
     {
      "id": "financial-modelling",
      "label": "Financial modelling",
      "icon": null,
      "glyph": "chart-candlestick",
+     "tone": "forest",
      "project": "argo"
     },
     {
      "id": "portfolio-optimisation",
      "label": "Portfolio optimisation",
      "icon": null,
-     "glyph": "chart-pie"
+     "glyph": "chart-pie",
+     "tone": "teal"
     },
     {
      "id": "monte-carlo",
      "label": "Monte Carlo",
      "icon": null,
-     "glyph": "dices"
+     "glyph": "dices",
+     "tone": "violet"
     },
     {
      "id": "milp",
      "label": "MILP",
      "icon": null,
      "glyph": "sigma",
+     "tone": "indigo",
      "project": "tierra",
      "expand": "Mixed-integer linear programming"
     },
@@ -525,27 +566,116 @@
      "id": "financial-statement-analysis",
      "label": "Financial statement analysis",
      "icon": null,
-     "glyph": "receipt-text"
+     "glyph": "receipt-text",
+     "tone": "steel"
     }
    ]
   }
  ],
  "tones": {
-  "green": [
-   "#3f7d55",
-   "#86c29c"
+  "excel": [
+   "#217346",
+   "#5fb98a"
   ],
-  "gold": [
-   "#94742a",
-   "#d6b66a"
+  "powerbi": [
+   "#a88400",
+   "#f2c811"
+  ],
+  "tableau": [
+   "#1f447e",
+   "#86a8dc"
+  ],
+  "mysql": [
+   "#4479a1",
+   "#86b3d8"
+  ],
+  "oracle": [
+   "#c74634",
+   "#e8887a"
+  ],
+  "sqlite": [
+   "#0f80cc",
+   "#78bee6"
+  ],
+  "dbeaver": [
+   "#7a5a44",
+   "#c9a98c"
+  ],
+  "deepchem": [
+   "#d05a12",
+   "#f8954f"
+  ],
+  "faiss": [
+   "#4067b1",
+   "#8fa9e0"
+  ],
+  "rdkit": [
+   "#4040d8",
+   "#a3a3ff"
+  ],
+  "mne": [
+   "#2864d8",
+   "#82a8ff"
+  ],
+  "pymol": [
+   "#3a8f3a",
+   "#7ed67e"
+  ],
+  "indigo": [
+   "#4f46b8",
+   "#a6a0f0"
+  ],
+  "violet": [
+   "#7048b0",
+   "#bba2ea"
+  ],
+  "purple": [
+   "#86509c",
+   "#cc9fdc"
+  ],
+  "teal": [
+   "#1e7f78",
+   "#6ccac0"
+  ],
+  "turquoise": [
+   "#11899a",
+   "#68ccd8"
+  ],
+  "cyan": [
+   "#0b7ea6",
+   "#6cc7e8"
   ],
   "blue": [
-   "#4a6c96",
-   "#93b4dc"
+   "#2f66b0",
+   "#8fb3ea"
   ],
-  "red": [
-   "#a3574e",
-   "#dc9a92"
+  "slate": [
+   "#52708f",
+   "#a2b8d2"
+  ],
+  "steel": [
+   "#3d7090",
+   "#8cbad6"
+  ],
+  "green": [
+   "#3a8a4c",
+   "#86cf96"
+  ],
+  "emerald": [
+   "#15875e",
+   "#62d0a3"
+  ],
+  "forest": [
+   "#2d6a3e",
+   "#86c596"
+  ],
+  "amber": [
+   "#b0701a",
+   "#e9b25e"
+  ],
+  "orange": [
+   "#c0602a",
+   "#f0a274"
   ]
  },
  "glyphs": {
