@@ -1,0 +1,434 @@
+{
+ "source": "https://jacksangster03.github.io/toolkit.json (site/src/data/toolkit.ts)",
+ "count": 67,
+ "groups": [
+  {
+   "group": "Machine learning & AI",
+   "items": [
+    {
+     "id": "pytorch",
+     "label": "PyTorch",
+     "icon": "pytorch",
+     "project": "memory-lab"
+    },
+    {
+     "id": "scikit-learn",
+     "label": "scikit-learn",
+     "icon": "scikitlearn",
+     "project": "evident"
+    },
+    {
+     "id": "hugging-face",
+     "label": "Hugging Face",
+     "icon": "huggingface",
+     "project": "evident"
+    },
+    {
+     "id": "deepchem",
+     "label": "DeepChem",
+     "icon": null,
+     "project": "tox21"
+    },
+    {
+     "id": "ollama",
+     "label": "Ollama",
+     "icon": "ollama",
+     "project": "evident"
+    },
+    {
+     "id": "rag",
+     "label": "RAG",
+     "icon": null,
+     "project": "seil",
+     "expand": "Retrieval-augmented generation"
+    },
+    {
+     "id": "faiss",
+     "label": "FAISS",
+     "icon": null,
+     "project": "rag-agent"
+    },
+    {
+     "id": "mediapipe",
+     "label": "MediaPipe",
+     "icon": "mediapipe",
+     "project": "repmint"
+    },
+    {
+     "id": "nlp",
+     "label": "NLP",
+     "icon": null,
+     "project": "evident",
+     "expand": "Natural language processing"
+    },
+    {
+     "id": "llm-evaluation",
+     "label": "LLM evaluation",
+     "icon": null,
+     "project": "rag-agent"
+    },
+    {
+     "id": "deep-learning",
+     "label": "Deep learning",
+     "icon": null,
+     "project": "smiles-iupac"
+    }
+   ]
+  },
+  {
+   "group": "Statistics & model evaluation",
+   "items": [
+    {
+     "id": "statistical-modelling",
+     "label": "Statistical modelling",
+     "icon": null,
+     "project": "argo"
+    },
+    {
+     "id": "cross-validation",
+     "label": "Cross-validation",
+     "icon": null,
+     "project": "argo"
+    },
+    {
+     "id": "hypothesis-testing",
+     "label": "Hypothesis testing",
+     "icon": null,
+     "project": "evident"
+    },
+    {
+     "id": "model-evaluation",
+     "label": "Model evaluation",
+     "icon": null,
+     "project": "evident"
+    },
+    {
+     "id": "experimental-design",
+     "label": "Experimental design",
+     "icon": null,
+     "project": "memory-lab"
+    },
+    {
+     "id": "regression",
+     "label": "Regression",
+     "icon": null,
+     "project": "evident"
+    }
+   ]
+  },
+  {
+   "group": "Programming & data analysis",
+   "items": [
+    {
+     "id": "python",
+     "label": "Python",
+     "icon": "python",
+     "project": "memory-lab"
+    },
+    {
+     "id": "typescript",
+     "label": "TypeScript",
+     "icon": "typescript",
+     "project": "argo"
+    },
+    {
+     "id": "r",
+     "label": "R",
+     "icon": "r",
+     "project": "eeg"
+    },
+    {
+     "id": "sql",
+     "label": "SQL",
+     "icon": null,
+     "project": "fincore"
+    },
+    {
+     "id": "numpy",
+     "label": "NumPy",
+     "icon": "numpy",
+     "project": "casmi"
+    },
+    {
+     "id": "pandas",
+     "label": "pandas",
+     "icon": "pandas",
+     "project": "evident"
+    },
+    {
+     "id": "jupyter",
+     "label": "Jupyter",
+     "icon": "jupyter",
+     "project": "eeg"
+    },
+    {
+     "id": "matplotlib",
+     "label": "Matplotlib",
+     "icon": null,
+     "logo": "/logos/matplotlib.svg"
+    },
+    {
+     "id": "plotly",
+     "label": "Plotly",
+     "icon": "plotly"
+    }
+   ]
+  },
+  {
+   "group": "Business intelligence & visualisation",
+   "items": [
+    {
+     "id": "excel",
+     "label": "Excel",
+     "icon": null
+    },
+    {
+     "id": "power-bi",
+     "label": "Power BI",
+     "icon": null
+    },
+    {
+     "id": "tableau",
+     "label": "Tableau",
+     "icon": null
+    }
+   ]
+  },
+  {
+   "group": "Databases & data engineering",
+   "items": [
+    {
+     "id": "postgresql",
+     "label": "PostgreSQL",
+     "icon": "postgresql",
+     "project": "argo"
+    },
+    {
+     "id": "duckdb",
+     "label": "DuckDB",
+     "icon": "duckdb",
+     "project": "briefly"
+    },
+    {
+     "id": "pyspark",
+     "label": "PySpark",
+     "icon": "apachespark"
+    },
+    {
+     "id": "mysql",
+     "label": "MySQL",
+     "icon": null
+    },
+    {
+     "id": "oracle-database",
+     "label": "Oracle Database",
+     "icon": null
+    },
+    {
+     "id": "data-modelling",
+     "label": "Data modelling",
+     "icon": null
+    },
+    {
+     "id": "etl",
+     "label": "ETL",
+     "icon": null,
+     "expand": "Extract, transform, load"
+    },
+    {
+     "id": "olap",
+     "label": "OLAP",
+     "icon": null,
+     "expand": "Online analytical processing"
+    }
+   ]
+  },
+  {
+   "group": "Software engineering",
+   "items": [
+    {
+     "id": "react",
+     "label": "React",
+     "icon": "react",
+     "project": "seil"
+    },
+    {
+     "id": "next-js",
+     "label": "Next.js",
+     "icon": "nextdotjs",
+     "project": "argo"
+    },
+    {
+     "id": "fastapi",
+     "label": "FastAPI",
+     "icon": "fastapi",
+     "project": "briefly"
+    },
+    {
+     "id": "supabase",
+     "label": "Supabase",
+     "icon": "supabase",
+     "project": "sentinel"
+    },
+    {
+     "id": "docker",
+     "label": "Docker",
+     "icon": "docker"
+    },
+    {
+     "id": "git",
+     "label": "Git",
+     "icon": "git"
+    },
+    {
+     "id": "pytest",
+     "label": "pytest",
+     "icon": "pytest",
+     "project": "fincore"
+    },
+    {
+     "id": "github-actions",
+     "label": "GitHub Actions",
+     "icon": "githubactions"
+    },
+    {
+     "id": "rest-apis",
+     "label": "REST APIs",
+     "icon": null,
+     "project": "today"
+    },
+    {
+     "id": "ci-cd",
+     "label": "CI/CD",
+     "icon": null,
+     "project": "signal",
+     "expand": "Continuous integration and continuous delivery"
+    }
+   ]
+  },
+  {
+   "group": "Systems & cloud",
+   "items": [
+    {
+     "id": "linux-unix",
+     "label": "Linux / Unix",
+     "icon": "linux"
+    },
+    {
+     "id": "bash",
+     "label": "Bash",
+     "icon": "gnubash",
+     "project": "insular"
+    },
+    {
+     "id": "cloudflare",
+     "label": "Cloudflare",
+     "icon": "cloudflare",
+     "project": "today"
+    },
+    {
+     "id": "concurrency",
+     "label": "Concurrency",
+     "icon": null
+    },
+    {
+     "id": "socket-programming",
+     "label": "Socket programming",
+     "icon": null
+    }
+   ]
+  },
+  {
+   "group": "Scientific computing & bioinformatics",
+   "items": [
+    {
+     "id": "rdkit",
+     "label": "RDKit",
+     "icon": null,
+     "project": "smiles-iupac"
+    },
+    {
+     "id": "mne",
+     "label": "MNE",
+     "icon": null,
+     "project": "eeg"
+    },
+    {
+     "id": "scipy",
+     "label": "SciPy",
+     "icon": "scipy",
+     "project": "casmi"
+    },
+    {
+     "id": "pymol",
+     "label": "PyMOL",
+     "icon": null
+    },
+    {
+     "id": "enzyme-kinetics",
+     "label": "Enzyme kinetics",
+     "icon": null
+    },
+    {
+     "id": "structural-biology",
+     "label": "Structural biology",
+     "icon": null
+    },
+    {
+     "id": "molecular-modelling",
+     "label": "Molecular modelling",
+     "icon": null
+    },
+    {
+     "id": "bioinformatics",
+     "label": "Bioinformatics",
+     "icon": null
+    }
+   ]
+  },
+  {
+   "group": "Finance & quantitative methods",
+   "items": [
+    {
+     "id": "dcf",
+     "label": "DCF",
+     "icon": null,
+     "expand": "Discounted cash flow"
+    },
+    {
+     "id": "comparables",
+     "label": "Comparables",
+     "icon": null
+    },
+    {
+     "id": "financial-modelling",
+     "label": "Financial modelling",
+     "icon": null,
+     "project": "argo"
+    },
+    {
+     "id": "portfolio-optimisation",
+     "label": "Portfolio optimisation",
+     "icon": null
+    },
+    {
+     "id": "monte-carlo",
+     "label": "Monte Carlo",
+     "icon": null
+    },
+    {
+     "id": "milp",
+     "label": "MILP",
+     "icon": null,
+     "project": "tierra",
+     "expand": "Mixed-integer linear programming"
+    },
+    {
+     "id": "financial-statement-analysis",
+     "label": "Financial statement analysis",
+     "icon": null
+    }
+   ]
+  }
+ ]
+}

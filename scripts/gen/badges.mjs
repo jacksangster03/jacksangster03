@@ -6,14 +6,12 @@ import { join } from 'node:path';
 import { ROOT, SANS, esc } from './lib.mjs';
 
 const SI = JSON.parse(readFileSync(join(ROOT, 'data', 'simple-icons.json'), 'utf8'));
-// label → simple-icons key (null = text only)
-export const TECH = {
-  'Machine learning & AI': [['PyTorch', 'pytorch'], ['scikit-learn', 'scikitlearn'], ['Hugging Face', 'huggingface'], ['DeepChem', null], ['Ollama', 'ollama'], ['RAG', null], ['FAISS', null], ['MediaPipe', null]],
-  'Programming & data': [['Python', 'python'], ['TypeScript', 'typescript'], ['R', 'r'], ['SQL', null], ['NumPy', 'numpy'], ['pandas', 'pandas'], ['PySpark', 'apachespark'], ['PostgreSQL', 'postgresql'], ['DuckDB', 'duckdb'], ['Jupyter', 'jupyter']],
-  'Software engineering': [['React', 'react'], ['Next.js', 'nextdotjs'], ['FastAPI', 'fastapi'], ['Supabase', 'supabase'], ['Docker', 'docker'], ['Git', 'git'], ['pytest', 'pytest'], ['GitHub Actions', 'githubactions']],
-  'Scientific computing': [['RDKit', null], ['MNE', null], ['PyMOL', null], ['SciPy', 'scipy'], ['enzyme kinetics', null], ['structural biology', null]],
-  'Finance & quantitative methods': [['DCF', null], ['comparables', null], ['financial modelling', null], ['portfolio optimisation', null], ['Monte Carlo', null], ['MILP', null]],
-};
+// The toolkit comes from the portfolio's single source (jacksangster03.github.io: site/src/data/toolkit.ts),
+// exported to data/toolkit.json by site/scripts/export-toolkit.mjs, so both lists always match.
+// TECH: group → [label, simple-icons key or null]; TOOL: label → { id, label, icon, project?, expand? }.
+const TK = JSON.parse(readFileSync(join(ROOT, 'data', 'toolkit.json'), 'utf8'));
+export const TECH = Object.fromEntries(TK.groups.map((g) => [g.group, g.items.map((x) => [x.label, x.icon])]));
+export const TOOL = Object.fromEntries(TK.groups.flatMap((g) => g.items.map((x) => [x.label, x])));
 export const ACHIEVEMENTS = [
   { result: '1st place', kind: 'gold', event: 'Amazon Shipping Industry Challenge', detail: '240+ students · Argo', slug: 'argo' },
   { result: '1st place', kind: 'gold', event: 'IE AI Module Demo Day', detail: '240+ students · RepMint', slug: 'repmint' },
@@ -42,11 +40,19 @@ export const PAL = {
 };
 const lum = (hex) => { const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 
-export function techBadge(label, key, theme = 'light') {
-  const c = PAL[theme], icon = key ? SI[key] : null, size = 12.5, tw = textW(label, size), h = 26, pad = 9, iw = icon ? 20 : 0, w = pad + iw + tw + pad;
+// Measured advance widths (em) of printable ASCII at weight 500, the mean of San Francisco and Arial, the fonts
+// GitHub viewers most often get from SANS (data/glyph-widths.json). The label is centred in its slot, so any
+// difference on another system splits evenly between both sides and the badge stays optically balanced.
+const GLYPH = JSON.parse(readFileSync(join(ROOT, 'data', 'glyph-widths.json'), 'utf8'));
+export const labelW = (text, size) => Math.ceil([...text].reduce((w, ch) => w + (GLYPH[ch] ?? 0.6), 0) * size);
+// Official logo files that are not in simple-icons (data/toolkit.json `logo`), embedded so the badge stays one file.
+const logoData = (file) => `data:image/svg+xml;base64,${readFileSync(join(ROOT, 'assets', 'logos', file)).toString('base64')}`;
+
+export function techBadge(label, key, theme = 'light', logoFile = null) {
+  const c = PAL[theme], icon = key ? SI[key] : null, size = 12.5, tw = labelW(label, size), h = 26, pad = 9, iw = icon || logoFile ? 20 : 0, w = pad + iw + tw + pad;
   const fill = icon ? (theme === 'dark' && lum(icon.hex) < 70 ? c.onDark : theme === 'light' && lum(icon.hex) > 215 ? '#6e7781' : `#${icon.hex}`) : null;
-  const logo = icon ? `<g transform="translate(${pad} 6) scale(0.583)"><path d="${icon.path}" fill="${fill}"/></g>` : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}"><rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="6" fill="${c.bg}" stroke="${c.rule}"/>${logo}<text x="${pad + iw}" y="17.2" font-family="${SANS}" font-size="${size}" font-weight="500" fill="${c.ink}">${esc(label)}</text></svg>`;
+  const logo = icon ? `<g transform="translate(${pad} 6) scale(0.583)"><path d="${icon.path}" fill="${fill}"/></g>` : logoFile ? `<image x="${pad}" y="6" width="14" height="14" href="${logoData(logoFile)}"/>` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}"><rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="6" fill="${c.bg}" stroke="${c.rule}"/>${logo}<text x="${pad + iw + tw / 2}" y="17.2" text-anchor="middle" font-family="${SANS}" font-size="${size}" font-weight="500" fill="${c.ink}">${esc(label)}</text></svg>`;
 }
 export function resultBadge(text, kind, theme = 'light') {
   const c = PAL[theme], size = 11.5, tw = textW(text, size), h = 22, w = tw + 20;
@@ -70,7 +76,7 @@ if (process.argv[1] && process.argv[1].endsWith('badges.mjs')) {
   const out = join(ROOT, 'assets', 'badges'); rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
   let n = 0;
   for (const t of ['light', 'dark']) {
-    for (const items of Object.values(TECH)) for (const [label, key] of items) { writeFileSync(join(out, `${slug(label)}-${t}.svg`), techBadge(label, key, t)); n++; }
+    for (const items of Object.values(TECH)) for (const [label, key] of items) { const x = TOOL[label]; writeFileSync(join(out, `${x.id}-${t}.svg`), techBadge(label, key, t, x.logo ? x.logo.split('/').pop() : null)); n++; }
     for (const [text, kind] of [['1st place', 'gold'], ['2nd place', 'silver'], ['Finalist', 'plain']]) { writeFileSync(join(out, `res-${slug(text)}-${t}.svg`), resultBadge(text, kind, t)); n++; }
     for (const k of ['github', 'gmail', 'globe', 'linkedin', 'file']) { writeFileSync(join(out, `icon-${k}-${t}.svg`), contactIcon(k, t)); n++; }
   }

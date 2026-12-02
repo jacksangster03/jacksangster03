@@ -56,3 +56,7 @@ jobs:
           git add -A data assets README.md concepts
           git diff --cached --quiet || git commit -m "Refresh profile data"
           git push
+      # Last, so the data refresh above is never blocked: a toolkit that no longer matches the portfolio fails the
+      # run visibly instead of drifting silently. Fix with `node scripts/toolkit.mjs sync` (docs/TOOLKIT.md).
+      - name: Check the toolkit matches the portfolio
+        run: node scripts/toolkit.mjs check

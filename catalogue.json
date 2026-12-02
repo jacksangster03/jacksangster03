@@ -805,7 +805,7 @@
     },
     {
       "slug": "casmi",
-      "title": "CASMI 2026 structure identification",
+      "title": "CASMI 2026",
       "oneLiner": "Molecular structure identification from tandem mass spectra: data audit, leakage-safe folds and a reproduced FPNet baseline.",
       "tier": "archive",
       "rank": 20,

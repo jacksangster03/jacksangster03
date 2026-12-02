@@ -4,13 +4,15 @@
 import { writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, catalogue as C, esc } from './lib.mjs';
-import { TECH, ACHIEVEMENTS, slug } from './badges.mjs';
+import { TECH, TOOL, ACHIEVEMENTS, slug } from './badges.mjs';
 
 const args = process.argv.slice(2);
 const rootPick = args.includes('--root') ? Number(args[args.indexOf('--root') + 1]) : null;
 const P = Object.fromEntries(C.projects.map((p) => [p.slug, p]));
 const now = readFileSync(join(ROOT, 'assets', 'now.md'), 'utf8').trim();
 const site = C.profile.site;
+// Profile published by IE Business School in its Humans of IE series (same URL as profile.humansOfIE on the portfolio).
+const HUMANS_OF_IE = 'https://www.ie.edu/business-school/life-at-ie-business-school/humans-of-ie/jack-sangster/';
 
 const pic = (rel, name, alt, width = '100%') => `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="${rel}${name}-dark.svg">\n  <img alt="${esc(alt)}" src="${rel}${name}-light.svg" width="${width}">\n</picture>`;
 const links = (p) => [p.links.live && `[Live](${p.links.live})`, `[Case study](${p.links.caseStudy})`, p.links.code && `[Code](${p.links.code})`].filter(Boolean).join(' · ');
@@ -318,15 +320,15 @@ ${allProjects()}
 
 
 // ─── v2 helpers: theme-adaptive badges through <picture>, cards, an editorial activity table ───
-const BADGE_LINK = { 'PyTorch': 'memory-lab', 'scikit-learn': 'evident', 'Hugging Face': 'evident', 'DeepChem': 'tox21', 'Ollama': 'evident', 'RAG': 'seil', 'FAISS': 'rag-agent', 'MediaPipe': 'repmint', 'Python': 'memory-lab', 'TypeScript': 'argo', 'R': 'eeg',
-  'SQL': 'fincore', 'NumPy': 'casmi', 'pandas': 'evident', 'PostgreSQL': 'argo', 'DuckDB': 'briefly', 'React': 'seil', 'Next.js': 'argo', 'FastAPI': 'briefly', 'Supabase': 'sentinel', 'pytest': 'fincore', 'RDKit': 'smiles-iupac', 'MNE': 'eeg', 'SciPy': 'casmi', 'financial modelling': 'argo', 'MILP': 'tierra', 'Jupyter': 'eeg' };
 // One image that follows the viewer's theme. GitHub keeps <picture> inline, so rows still flow horizontally.
-const bimg = (rel, file, alt, h) => `<picture><source media="(prefers-color-scheme: dark)" srcset="${rel}badges/${file}-dark.svg"><img alt="${esc(alt)}" src="${rel}badges/${file}-light.svg" height="${h}"></picture>`;
+const bimg = (rel, file, alt, h, title) => `<picture><source media="(prefers-color-scheme: dark)" srcset="${rel}badges/${file}-dark.svg"><img alt="${esc(alt)}"${title ? ` title="${esc(title)}"` : ''} src="${rel}badges/${file}-light.svg" height="${h}"></picture>`;
 const linked = (href, inner) => (href ? `<a href="${href}">${inner}</a>` : inner);
 const projHref = (s) => (s && P[s] ? P[s].links.caseStudy : null);
 function toolkit2(rel) {
-  const rows = Object.entries(TECH).map(([group, items]) => `<tr><td valign="top" width="190"><sub><b>${esc(group)}</b></sub></td><td>${items.map(([label]) => linked(projHref(BADGE_LINK[label]), bimg(rel, slug(label), label, 26))).join('\n')}</td></tr>`);
-  return `<table>\n${rows.join('\n')}\n</table>`;
+  const rows = Object.entries(TECH).map(([group, items]) => `<tr><td valign="top" width="190"><sub><b>${esc(group)}</b></sub></td><td>${items.map(([label]) => { const x = TOOL[label]; return linked(projHref(x.project), bimg(rel, x.id, x.expand ? `${label} (${x.expand})` : label, 26, x.expand)); }).join('\n')}</td></tr>`);
+  // Abbreviation key: the expansions are also in each badge's alt text and tooltip, but this line works on touch screens.
+  const key = Object.values(TOOL).filter((x) => x.expand).map((x) => `<b>${esc(x.label)}</b> ${esc(x.expand)}`).join(' · ');
+  return `<table>\n${rows.join('\n')}\n</table>\n\n<sub>${key}</sub>`;
 }
 const navRow = () => ['Current work', 'Projects', 'Research', 'Activity', 'Toolkit', 'Contact'].map((t) => `<a href="#${t.toLowerCase().replace(/ /g, '-')}">${t}</a>`).join(' &nbsp;·&nbsp; ');
 function achievements2(rel) {
@@ -358,6 +360,8 @@ function v2(theme, h, a) {
 <p align="center">${navRow()}</p>
 
 Biochemistry at Imperial College London, followed by a dual degree at IE University in Madrid in Management (Finance & Investments) and Computer Science & Business Technology. I build and evaluate machine learning systems for science, health and finance.
+
+<sub><a href="${HUMANS_OF_IE}">Featured in Humans of IE</a> · IE Business School</sub>
 
 <p align="center">\n${contactIcons(a)}\n</p>
 
