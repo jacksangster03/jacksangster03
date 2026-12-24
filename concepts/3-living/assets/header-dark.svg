@@ -71,5 +71,5 @@
 <rect x="888" y="260" width="12" height="2" rx="2" fill="#5bd3a0" opacity="0.27"><animate attributeName="height" values="2;2" dur=".6s" begin="1.02s" fill="freeze"/><animate attributeName="y" values="260;260" dur=".6s" begin="1.02s" fill="freeze"/></rect>
 <rect x="904" y="260" width="12" height="2" rx="2" fill="#5bd3a0" opacity="0.26"><animate attributeName="height" values="2;2" dur=".6s" begin="1.04s" fill="freeze"/><animate attributeName="y" values="260;260" dur=".6s" begin="1.04s" fill="freeze"/></rect>
 <line x1="72" y1="263" x2="920" y2="263" stroke="#263a31"/>
-<text x="72" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#6a8276">2025-12-21</text><text x="916" y="282" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#6a8276">2026-12-23</text>
+<text x="72" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#6a8276">2025-12-21</text><text x="916" y="282" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#6a8276">2026-12-24</text>
 </svg>
